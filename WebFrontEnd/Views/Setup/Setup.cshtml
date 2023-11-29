@@ -1,0 +1,103 @@
+﻿
+@{
+    ViewBag.Title = "Setup";
+}
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2>Setup...</h2>
+        <br />
+        <div class="card-group">
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-sort-alpha-down fa-3x"></i>
+                    @Html.ActionLink("Go", "ViewBerryGrades", "Setup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Berry Grades</h5>
+                    <p class="card-text">View, create, and edit Berry Grades.</p>
+                </div>
+            </div>
+            <div class="card border-dark">
+                <div class="card-body text-center">
+                    <i class="fas fa-boxes fa-3x"></i>
+                    @Html.ActionLink("Go", "BoxSizeList", "Production30Pound", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title text-center">Box Sizes</h5>
+                    <p class="card-text">View, create and delete Box Sizes.</p>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="card-group">
+            <div class="card border-dark">
+                <div class="card-body text-center">
+                    <i class="fab fa-500px fa-3x"></i>
+                    @Html.ActionLink("Go", "BagSizeList", "Production30Pound", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title text-center">Bag Sizes</h5>
+                    <p class="card-text">View, create and delete Bag Sizes.</p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-people-carry fa-3x"></i>
+                    @Html.ActionLink("Go", "ViewCarriers", "Setup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Carriers</h5>
+                    <p class="card-text">View, create, and edit Carriers.</p>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="card-group">
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-user-friends fa-3x"></i>
+                    @Html.ActionLink("Go", "ViewCustomers", "Setup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Customers</h5>
+                    <p class="card-text">View, create, and edit Customers.</p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-desktop fa-3x"></i>
+                    @Html.ActionLink("Go", "ViewDevices", "Setup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Devices</h5>
+                    <p class="card-text">View, create, and edit Devices.</p>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="card-group">
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-seedling fa-3x"></i>
+                    @Html.ActionLink("Go", "ProductAndProductCode", "Setup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Products and Product Codes</h5>
+                    <p class="card-text">View, create, and edit Products and Product Codes.</p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-id-card fa-3x"></i>
+                    @Html.ActionLink("Go", "ViewReceivers", "Setup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Receivers</h5>
+                    <p class="card-text">View, create, and edit Receivers.</p>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="card-group">
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-tractor fa-3x"></i>
+                    @Html.ActionLink("Go", "ViewSuppliers", "Setup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Suppliers</h5>
+                    <p class="card-text">View, create, and edit Suppliers.</p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="far fa-bell fa-3x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

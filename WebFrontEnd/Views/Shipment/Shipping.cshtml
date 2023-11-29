@@ -1,0 +1,23 @@
+﻿
+@{
+    ViewBag.Title = "Add Items to Order";
+}
+
+@using (Html.BeginForm())
+{
+    <div class="card border-dark">
+        <div class="card-body text-center">
+            @Html.ActionLink("Back", "OrderManagement", "Order", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+            <h2>Add Items to Shipment</h2>
+            @Html.DropDownList("transNo", new SelectList(ViewBag.Trailers, "TransNo", "TrailerNo"), new { @class = "form-control" })
+            <p class="text-danger">@ViewBag.Msg</p>
+            <input type="submit" value="Select Trailer" class="btn btn-dark">
+        </div>
+    </div>
+}
+<br />
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Create Shipment", "CreateOrder", null, new { @class = "btn btn-dark", @style = "display:block;" })
+    </div>
+</div>

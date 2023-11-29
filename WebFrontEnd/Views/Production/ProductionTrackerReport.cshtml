@@ -1,0 +1,72 @@
+﻿@using ReportViewerForMvc;
+@{
+    ViewBag.Title = "Production Tracker Report";
+}
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2 class="card-text text-center">Production Tracker Report</h2>
+        @Html.ActionLink("Change Fruit Type", "ChangeFruitType", "Home", null, new { @class = "btn btn-dark mt-3", @style = "display:block;" })
+    </div>
+</div>
+<br />
+<div class="card border-dark">
+    <div class="card-body">
+        <h5 class="card-text">Search by...</h5>
+    </div>
+</div>
+<div class="card-group">
+    <div class="card border-dark">
+        <div class="card-body">
+            <h5 class="card-title text-center">Date and Time</h5>
+            @Html.ActionLink("Go", "ProductionTrackerDateTime", "Production", null, new { @class = "btn btn-dark mt-3", @style = "display:block;" })
+        </div>
+    </div>
+    <div class="card border-dark">
+        <div class="card-body">
+            <h5 class="card-title text-center">Bin Number</h5>
+            @Html.ActionLink("Go", "ProductionTrackerBinNo", "Production", null, new { @class = "btn btn-dark mt-3", @style = "display:block;" })
+        </div>
+    </div>
+    <div class="card border-dark">
+        <div class="card-body">
+            <h5 class="card-title text-center">Lot Number</h5>
+            @Html.ActionLink("Go", "ProductionTrackerLotNumber", "Production", null, new { @class = "btn btn-dark mt-3", @style = "display:block;" })
+        </div>
+    </div>
+    @*<div class="card border-dark">
+            <div class="card-body">
+                <h5 class="card-title text-center">Product Code</h5>
+                @Html.ActionLink("Go", "ProductionTrackerProductCode", "Production", null, new { @class = "btn btn-dark mt-3", @style = "display:block;" })
+            </div>
+        </div>*@
+    <div class="card border-dark">
+        <div class="card-body">
+            <h5 class="card-title text-center">Customer</h5>
+            @Html.ActionLink("Go", "ProductionTrackerCustomer", "Production", null, new { @class = "btn btn-dark mt-3", @style = "display:block;" })
+        </div>
+    </div>
+</div>
+<br />
+<div class="card border-dark">
+    <div class="card-body text-center">
+        <h5 class="card-title text-center">See Season Totals</h5>
+        @Html.ActionLink("Go", "GetProductionSeasonTotals", "Production", null, new { @class = "btn btn-dark mt-3", @style = "display:block;" })
+    </div>
+</div>
+<br />
+@if ((int)ViewBag.Count > 0)
+{
+    <div class="text-center">
+        @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
+    </div>
+}
+else
+{
+    <div class="card border-dark">
+        <div class="card-body text-center">
+            <h3>There are no results.</h3>
+        </div>
+    </div>
+}

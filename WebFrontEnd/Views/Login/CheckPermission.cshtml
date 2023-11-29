@@ -1,0 +1,12 @@
+﻿
+@{
+    ViewBag.Title = "Check Permission";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        <div class="text-center">
+            <h2>You do not have permission to do that</h2>
+        </div>
+        @Html.ActionLink("Home", "Index", "Home", null, new { @class = "btn btn-danger" })
+    </div>
+</div>

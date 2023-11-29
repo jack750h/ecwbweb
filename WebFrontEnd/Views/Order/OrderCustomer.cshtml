@@ -1,0 +1,17 @@
+﻿
+@{
+    ViewBag.Title = "OrderCustomer";
+}
+
+@using (Html.BeginForm())
+{
+    <div class="card border-dark">
+        <div class="card-body text-center">
+            @Html.ActionLink("Back", "ViewAllOrders", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+            <h2>Search By Supplier</h2>
+            @Html.DropDownList("customerID", new SelectList(ViewBag.Customer, "CustomerID", "CustomerName"), new { @class = "form-control mb-3 mt-3" })
+            <p class="text-danger">@ViewBag.Msg</p>
+            <input type="submit" value="Search by Customer" class="btn btn-dark">
+        </div>
+    </div>
+}

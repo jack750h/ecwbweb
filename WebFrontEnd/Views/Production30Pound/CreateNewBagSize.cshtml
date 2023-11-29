@@ -1,0 +1,58 @@
+﻿@model Model.Bag
+
+@{
+    ViewBag.Title = "Create New Bag Size";
+}
+<script type="text/javascript">
+    function lbsConverter(valNum) {
+        document.getElementById("outputGrams").value = valNum / 2.2046;
+    }
+    function kgConverter(valNum) {
+        document.getElementById("outputPounds").value = valNum * 2.2046;
+    }
+</script>
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "BagSizeList", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2>Create New Bag Size</h2>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.BagName, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.BagName, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.BagWeightLB, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.BagWeightLB, new { htmlAttributes = new { @class = "form-control", id = "outputPounds", placeholder = "Pounds", oninput = "lbsConverter(this.value)", onchange = "lbsConverter(this.value)" } })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.BagWeightKG, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.BagWeightKG, new { htmlAttributes = new { @class = "form-control", id = "outputGrams", placeholder = "Kilograms", oninput = "kgConverter(this.value)", onchange = "kgConverter(this.value)" } })
+                    </div>
+                </div>
+                <br />
+                <div class="text-center text-danger">
+                    @ViewBag.Msg
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Create" class="btn btn-success" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

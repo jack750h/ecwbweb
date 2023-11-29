@@ -1,0 +1,89 @@
+﻿using Model;
+using Repository;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Service
+{
+    public class OrderService
+    {
+        private readonly OrderRepo repo;
+
+        public OrderService()
+        {
+            repo = new OrderRepo();
+        }
+
+        public int GetOrderCountForDay()
+        {
+            return repo.GetOrderCountForDay();
+        }
+
+        #region Order Production Report
+        public List<OrderProduction> GetOrderProductionReport()
+        {
+            return repo.GetOrderProductionReport();
+        }
+        #endregion
+
+        #region Order Management
+
+        public bool AddNewItem(OrderItem item)
+        {
+            return repo.AddNewItem(item);
+        }
+
+        public int DoesOrderExist(string orderNo)
+        {
+            return repo.DoesOrderExist(orderNo);
+        }
+
+        public List<Order> GetAllOrdersAndItems()
+        {
+            return repo.GetAllOrdersAndItems();
+        }
+
+        public List<Order> GetOrderAndItem(string orderNo)
+        {
+            return repo.GetOrderAndItem(orderNo);
+        }
+
+        public Order GetOrderDetails(string orderNo)
+        {
+            return repo.GetOrderDetails(orderNo);
+        }
+        
+        public OrderItem GetOrderItem(string orderNo, string ProdCodeID)
+        {
+            return repo.GetOrderItem(orderNo, ProdCodeID);
+        }
+
+        public List<Bin> GetAllOrderBins(string orderNo)
+        {
+            return repo.GetAllOrderBins(orderNo);
+        }
+
+        public bool CreateNewOrder(Order order, OrderItem item)
+        {
+            return repo.CreateNewOrder(order, item);
+        }
+        public List<Order> GetOrderAndItemForCustomer(string CustomerID) 
+        {
+            return repo.GetOrderAndItemForCustomer(CustomerID);
+        }
+        public List<Order> GetOrderAndItemForCompletedOrNot(string CompletedID)
+        {
+            return repo.GetOrderAndItemForCompletedOrNot(CompletedID);
+        }
+
+        public bool DeleteOrderItem(string orderNo, string prodCodeID)
+        {
+            return repo.DeleteOrderItem(orderNo, prodCodeID);
+        }
+
+        #endregion
+    }
+}

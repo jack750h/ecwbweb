@@ -1,0 +1,85 @@
+﻿
+@{
+    ViewBag.Title = "Home";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        <br />
+        <div class="card-group">
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-balance-scale-right fa-3x"></i>
+                    @Html.ActionLink("Go", "ReceivingScale", "Receiving", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Receiving Scale</h5>
+                    <p class="card-text">View, print, download and export data for the Receiving Scale.</p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-recycle fa-3x"></i>
+                    @Html.ActionLink("Go", "ByProducts", "ByProduct", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">By-Product Tracker</h5>
+                    <p class="card-text">View, print, download and export data for By-Product Production</p>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="card-group">
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-chart-line fa-3x"></i>
+                    @Html.ActionLink("Go", "ProductionTracker", "Production", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Fresh Production</h5>
+                    <p class="card-text">View, print, download and export data for Fresh Production</p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-chart-area fa-3x"></i>
+                    @Html.ActionLink("Go", "Production30Pound", "Production30Pound", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Frozen Production</h5>
+                    <p class="card-text">Setup box sizes and view, print, download and export data for Frozen Production.</p>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="card-group">
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-truck-loading fa-3x"></i>
+                    @Html.ActionLink("Go", "Index", "Shipment", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Outgoing Tracker</h5>
+                    <p class="card-text">View, print, download and export data for Outgoing loads.</p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-file-alt fa-3x"></i>
+                    @Html.ActionLink("Go", "OrderManagement", "Order", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Order Management</h5>
+                    <p class="card-text">View, create and reprint 30-Pound orders and shipments, view Order Production report.</p>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="card-group">
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-tools fa-3x"></i>
+                    @Html.ActionLink("Go", "Setup", "Setup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Setup Module</h5>
+                    <p class="card-text">Setup Products, Product Codes, Berry Grades, Box Sizes, Carriers, Suppliers, Customers, Devices, and Receivers</p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-project-diagram fa-3x"></i>
+                    @Html.ActionLink("Go", "Index", "SeasonReport", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Season Reports</h5>
+                    <p class="card-text">View, print, download and export data for the Season.</p>
+                </div>
+            </div>
+        </div>
+        <br />
+    </div>
+</div>

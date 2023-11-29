@@ -1,0 +1,70 @@
+﻿@model IEnumerable<Model.ProductCode>
+
+@{
+    ViewBag.Title = "View Product Codes";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "ProductAndProductCode", "Setup", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2>View Product Codes</h2>
+        @Html.ActionLink("Create New", "CreateProductCode", "Setup", null, new { @class = "btn btn-info mt-3 mb-3", @style = "display:block;" })
+        @Html.ActionLink("Load Product Codes to Scales", "LoadCodes", "Setup", null, new { @class = "btn btn-warning mt-3 mb-3", @style = "display:block;", onclick = "return confirm('Are you sure you want to load to the scale indicators?');" })
+        <table class="table table-striped table-dark">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.ProductName)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.UsedInName)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ProductCodeName)
+                </th>
+                @*<th>
+                    @Html.DisplayNameFor(model => model.BoxID)
+                </th>*@
+                <th>
+                    @Html.DisplayNameFor(model => model.BoxCodeName)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.BagCodeName)
+                </th>
+                @*<th>
+            @Html.DisplayNameFor(model => model.Enabledd)
+        </th>*@
+                <th></th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ProductName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UsedInName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ProductCodeName)
+            </td>
+            @*<td>
+                @Html.DisplayFor(modelItem => item.BoxID)
+            </td>*@
+            <td>
+                @Html.DisplayFor(modelItem => item.BoxCodeName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BagCodeName)
+            </td>
+            @*<td>
+            @Html.DisplayFor(modelItem => item.Enabledd)
+        </td>*@
+            <td>
+                @Html.ActionLink("Edit", "EditProductCode", new { id = item.ID }, new { @class = "btn btn-info" })
+            </td>
+        </tr>
+            }
+
+        </table>
+    </div>
+</div>

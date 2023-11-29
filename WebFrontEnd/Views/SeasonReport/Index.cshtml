@@ -1,0 +1,49 @@
+﻿
+@{
+    ViewBag.Title = "Season Reports";
+}
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2>Season Reports</h2>
+        <br />
+        <div class="card-group">
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-truck-moving fa-3x"></i>
+                    @Html.ActionLink("Go", "ViewSeasonReceivingReport", "SeasonReport", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">View Receiving Report</h5>
+                    <p class="card-text">View, print, download and export receiving data for the season.</p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-ship fa-3x"></i>
+                    @Html.ActionLink("Go", "ViewSeasonShipmentReport", "SeasonReport", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">View Shipment Report</h5>
+                    <p class="card-text">View, print, download and export shipment data for the season.</p>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="card-group">
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-leaf fa-3x"></i>
+                    @Html.ActionLink("Go", "ViewSeasonProductionReport", "SeasonReport", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">View Production Report</h5>
+                    <p class="card-text">View, print, download and export production data for the season.</p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-receipt fa-3x"></i>
+                    @Html.ActionLink("Go", "ViewSeasonGrowersReport", "SeasonReport", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">View Growers Report</h5>
+                    <p class="card-text">View, print, download and export grower's data for the season.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

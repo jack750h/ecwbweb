@@ -1,0 +1,33 @@
+﻿@using ReportViewerForMvc;
+@{
+    ViewBag.Title = "Season Receiving Report";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "SeasonReport", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2 class="card-text text-center">Season Receiving Report</h2>
+        @using (Html.BeginForm())
+        {
+            @Html.DropDownList("year", new SelectList(ViewBag.Years), new { @class = "form-control mb-3 mt-3", @onchange = "this.form.submit()" })
+        }
+    </div>
+</div>
+<br />
+@if ((int)ViewBag.Count > 0)
+{
+    <div class="card border-dark">
+        <div class="card-body text-center">
+            <div class="text-center">
+                @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card border-dark">
+        <div class="card-body text-center">
+            <h3>There are no results.</h3>
+        </div>
+    </div>
+}

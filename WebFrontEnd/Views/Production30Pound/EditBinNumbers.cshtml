@@ -1,0 +1,35 @@
+﻿@model IEnumerable<Model.Bin>
+
+@{
+    ViewBag.Title = "Edit Bin Numbers";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        <h2>Edit Bin Numbers for Pallet #@ViewBag.Pallet</h2>
+
+        <p>
+            @Html.ActionLink("Add New", "CreateBinNo", new { palletNo = ViewBag.Pallet }, new { @class = "btn btn-dark" })
+        </p>
+        <table class="table table-dark table-striped">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.LotNo)
+                </th>
+                <th></th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.LotNo)
+                    </td>
+                    <td>
+                        @Html.ActionLink("Delete", "DeleteBinNoo", new { binNo = item.LotNo, pallet = ViewBag.Pallet }, new { @class = "btn btn-danger" })
+                    </td>
+                </tr>
+            }
+
+        </table>
+    </div>
+</div>

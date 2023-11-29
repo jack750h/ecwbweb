@@ -1,0 +1,28 @@
+﻿@using ReportViewerForMvc;
+@{
+    ViewBag.Title = "Order Production Report";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "OrderManagement", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2 class="card-text text-center">Order Production Report</h2>
+    </div>
+</div>
+<br />
+<div class="card border-dark">
+    <br />
+    @if ((int)ViewBag.Count > 0)
+    {
+        <div class="text-center">
+            @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
+        </div>
+    }
+    else
+    {
+        <div class="card border-dark">
+            <div class="card-body text-center">
+                <h3>There are no results.</h3>
+            </div>
+        </div>
+    }
+</div>

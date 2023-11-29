@@ -1,0 +1,22 @@
+﻿@model Model.SeasonTotal
+
+@{
+    ViewBag.Title = "Receiving Scale Season Totals";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "ReceivingScale", "Receiving", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h3 class="card-text text-center">Receiving Scale Season Totals</h3>
+        <br />
+        @using (Html.BeginForm())
+        {
+            @Html.DropDownList("year", new SelectList(ViewBag.Years), new { @class = "form-control mb-3 mt-3", @onchange = "this.form.submit()" })
+        }
+        <br />
+        <div class="text-center">
+            <h5>Total Gross Weight for the Season: @Model.Gross.ToString("n") Lbs.</h5>
+            <h5>Total Tare Weight for the Season: @Model.Tare.ToString("n") Lbs.</h5>
+            <h5>Total Net Weight for the Season: @Model.Net.ToString("n") Lbs.</h5>
+        </div>
+    </div>
+</div>

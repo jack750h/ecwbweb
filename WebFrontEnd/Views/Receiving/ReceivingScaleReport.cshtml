@@ -1,0 +1,59 @@
+﻿@using ReportViewerForMvc;
+@{
+    ViewBag.Title = "Receiving Scale Report";
+}
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2 class="card-text text-center">Receiving Scale Report</h2>
+    </div>
+</div>
+<br />
+<div class="card border-dark">
+    <div class="card-body">
+        <h5 class="card-text">Search by...</h5>
+    </div>
+</div>
+<div class="card-group">
+    <div class="card border-dark">
+        <div class="card-body">
+            <h5 class="card-title text-center">Date and Time</h5>
+            @Html.ActionLink("Go", "ReceivingScaleDateTime", "Receiving", null, new { @class = "btn btn-dark mt-3", @style = "display:block;" })
+        </div>
+    </div>
+    <div class="card border-dark">
+        <div class="card-body">
+            <h5 class="card-title text-center">Lot Number</h5>
+            @Html.ActionLink("Go", "ReceivingScaleLotNumber", "Receiving", null, new { @class = "btn btn-dark mt-3", @style = "display:block;" })
+        </div>
+    </div>
+    <div class="card border-dark">
+        <div class="card-body">
+            <h5 class="card-title text-center">Supplier</h5>
+            @Html.ActionLink("Go", "ReceivingScaleSupplier", "Receiving", null, new { @class = "btn btn-dark mt-3", @style = "display:block;" })
+        </div>
+    </div>
+</div>
+<br />
+<div class="card border-dark">
+    <div class="card-body text-center">
+        <h5 class="card-title text-center">See Season Totals</h5>
+        @Html.ActionLink("Go", "GetReceivingScaleSeasonTotals", "Receiving", null, new { @class = "btn btn-dark mt-3", @style = "display:block;" })
+    </div>
+</div>
+<br />
+@if ((int)ViewBag.Count > 0)
+{
+    <div class="text-center">
+        @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
+    </div>
+}
+else
+{
+    <div class="card border-dark">
+        <div class="card-body text-center">
+            <h3>There are no results.</h3>
+        </div>
+    </div>
+}

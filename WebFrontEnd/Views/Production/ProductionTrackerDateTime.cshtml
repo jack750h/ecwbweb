@@ -1,0 +1,32 @@
+﻿
+@{
+    ViewBag.Title = "Search by Date and Time";
+}
+
+@using (Html.BeginForm())
+{
+    <div class="card border-dark">
+        <div class="card-body text-center">
+            @Html.ActionLink("Back", "ProductionTracker", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+            <h2>Search By Date and Time</h2>
+            <div class="container">
+                <div class="row">
+                    <div class="col">
+                        <div class="input-group mb-3 mt-3">
+                            <span class="input-group-text" id="basic-addon1">Start Date:</span>
+                            @Html.TextBox("startDate", (string)ViewBag.StartDate, new { @type = "datetime-local", @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="input-group mb-3 mt-3">
+                            <span class="input-group-text" id="basic-addon1">End Date:</span>
+                            @Html.TextBox("endDate", (string)ViewBag.EndDate, new { @type = "datetime-local", @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="text-danger">@ViewBag.Msg</p>
+            <input type="submit" value="Search by Date and Time" class="btn btn-dark">
+        </div>
+    </div>
+}

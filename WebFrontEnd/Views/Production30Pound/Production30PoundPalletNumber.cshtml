@@ -1,0 +1,17 @@
+﻿
+@{
+    ViewBag.Title = "Enter Pallet Number";
+}
+
+@using (Html.BeginForm())
+{
+    <div class="card border-dark">
+        <div class="card-body text-center">
+            @Html.ActionLink("Back", "Production30Pound", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+            <h2>Search By Pallet Number</h2>
+            @Html.TextBox("palletNo", null, new { @class = "form-control", placeholder = "Enter Pallet Number" })
+            <p class="text-danger">@ViewBag.Msg</p>
+            <input type="submit" value="Search by Pallet Number" class="btn btn-dark">
+        </div>
+    </div>
+}

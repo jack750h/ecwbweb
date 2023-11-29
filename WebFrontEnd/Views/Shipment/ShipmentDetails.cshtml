@@ -1,0 +1,31 @@
+﻿@using ReportViewerForMvc;
+@{
+    ViewBag.Title = "Shipment Report";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Shipment", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2 class="card-text text-center">Shipment Report</h2>
+        @Html.ActionLink("Add Item", "AddItemToShipment", new { trailerNumber = (string)ViewBag.TrailerNumber }, new { @class = "btn btn-info" })
+        @Html.ActionLink("Queue For Reprint", "QueueForReprint", new { trailerNumber = (string)ViewBag.TrailerNumber }, new { @class = "btn btn-dark", @onclick="return confirm('Are you sure you want to reprint this Shipment?');" })
+    </div>
+</div>
+<br />
+@if ((int)ViewBag.Count > 0)
+{
+    <div class="card border-dark">
+        <div class="card-body text-center">
+            <div class="text-center">
+                @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:50vh;width:100%;background-color:white;" })
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card border-dark">
+        <div class="card-body text-center">
+            <h3>There are no results.</h3>
+        </div>
+    </div>
+}

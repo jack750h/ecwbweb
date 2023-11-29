@@ -1,0 +1,424 @@
+﻿using DAL;
+using Model;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Types;
+
+namespace Repository
+{
+    public class OrderRepo
+    {
+        private readonly DataAccess db;
+
+        public OrderRepo()
+        {
+            db = new DataAccess();
+        }
+
+        public int DoesOrderExist(string orderNo)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@OrderNo", SqlDbType.VarChar, 50, orderNo, ParameterDirection.Input)
+            };
+
+            return (int)db.GetValue("spDoesOrderExist", parms);
+        }
+
+        public int GetOrderCountForDay()
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@Year", SqlDbType.VarChar, 10, DateTime.Now.Year, ParameterDirection.Input),
+                new ParmStruct("@Month", SqlDbType.VarChar, 10, DateTime.Now.Month.ToString().PadLeft(2, '0'), ParameterDirection.Input),
+                new ParmStruct("@Date", SqlDbType.VarChar, 10, DateTime.Now.Day.ToString().PadLeft(2, '0'), ParameterDirection.Input)
+            };
+
+            return (int)db.GetValue("spGetOrderCountForDay", parms);
+        }
+
+        #region Order Production Report
+        public List<OrderProduction> GetOrderProductionReport()
+        {
+            List<OrderProduction> orders = new List<OrderProduction>();
+
+            DataTable dt = db.GetData("GetOrderProductionReport");
+
+            foreach(DataRow row in dt.Rows)
+            {
+                orders.Add(
+                        PopulateOrderProductionObj(row)
+                    );
+            }
+
+            return orders;
+        }
+
+        private static OrderProduction PopulateOrderProductionObj(DataRow row)
+        {
+            return new OrderProduction
+            {
+                ProductionDate = Convert.ToDateTime(row["ProductionDate"]),
+                Customer = row["Name"].ToString(),
+                ShippedDate = row["ShippedDate"].ToString(),
+                FinishedLotCode = row["FinishedLotNo"].ToString(),
+                SemiFinishedLotCode = row["SemiFinishedLotCode"].ToString(),
+                CasesPerPallet = Convert.ToInt32(row["CasesPerPallet"]),
+                TotalCases = Convert.ToInt32(row["TotalCases"]),
+                OrderNo = row["OrderNo"].ToString(),
+                TotalOut = Convert.ToDouble(row["TotalOut"]),
+                Clumps = Convert.ToDouble(row["Clumps"]),
+                JuiceBerries = Convert.ToDouble(row["JuiceBerries"]),
+                Puree = Convert.ToDouble(row["Puree"]),
+                Rejects = Convert.ToDouble(row["Rejects"]),
+                Culls = row.IsNull("Culls") ? 0.0 : Convert.ToDouble(row["Culls"]),
+                Totes = Convert.ToDouble(row["Totes"]),
+                FirstPass = Convert.ToDouble(row["FirstPass"]),
+                Packed = Convert.ToDouble(row["Packed"]),
+                ClumpsPerc = Convert.ToDouble(row["ClumpsPerc"]),
+                JuiceBerriesPerc = Convert.ToDouble(row["JuiceBerriesPerc"]),
+                PureePerc = Convert.ToDouble(row["PureePerc"]),
+                RejectsPerc = Convert.ToDouble(row["RejectsPerc"]),
+                CullsPerc = Convert.ToDouble(row["CullsPerc"]),
+                TotesPerc = Convert.ToDouble(row["TotesPerc"]),
+                FirstPassPerc = Convert.ToDouble(row["FirstPassPerc"]),
+                PackedPerc = Convert.ToDouble(row["PackedPerc"]),
+                Total = Convert.ToDouble(row["Total"]),
+                Difference = Convert.ToDouble(row["Difference"]),
+                Yield = Convert.ToDouble(row["Yield"]),
+                Shrink = Convert.ToDouble(row["Shrink"])
+            };
+        }
+        #endregion
+
+        #region Order Management
+        public List<Order> GetAllOrdersAndItems()
+        {
+            List<Order> orders = new List<Order>();
+
+            DataTable dt = db.GetData("spGetAllOrders");
+
+            foreach(DataRow row in dt.Rows)
+            {
+                Order order = PopulateOrderObj(row);
+
+                order.OrderItems = new List<OrderItem>();
+
+                List<ParmStruct> itemParms = new List<ParmStruct>
+                {
+                    new ParmStruct("@OrderNo", SqlDbType.VarChar, 50, order.OrderNo, ParameterDirection.Input)
+                };
+
+                DataTable dtItems = db.GetData("spGetItemsForOrder", itemParms);
+
+                foreach (DataRow itemRow in dtItems.Rows)
+                {
+                    //each item
+                    order.OrderItems.Add(
+                            PopulateOrderItemObj(itemRow)
+                        );
+                }
+
+                orders.Add(order);
+            }
+
+            return orders;
+        }
+
+        public List<Order> GetOrderAndItem(string orderNo)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@OrderNo", SqlDbType.VarChar, 20, orderNo, ParameterDirection.Input)
+            };
+
+            List<Order> orders = new List<Order>();
+
+            DataTable dt = db.GetData("spGetAllOrder", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                Order order = PopulateOrderObj(row);
+
+                order.OrderItems = new List<OrderItem>();
+
+                List<ParmStruct> itemParms = new List<ParmStruct>
+                {
+                    new ParmStruct("@OrderNo", SqlDbType.VarChar, 50, order.OrderNo, ParameterDirection.Input)
+                };
+
+                DataTable dtItems = db.GetData("spGetItemsForOrder", itemParms);
+
+                foreach (DataRow itemRow in dtItems.Rows)
+                {
+                    //each item
+                    order.OrderItems.Add(
+                            PopulateOrderItemObj(itemRow)
+                        );
+                }
+
+                orders.Add(order);
+            }
+
+            return orders;
+        }
+
+        public Order GetOrderDetails(string orderNo)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@OrderNo", SqlDbType.VarChar, 50, orderNo, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetOrderDetails", parms);
+
+            //each order
+            Order order = PopulateOrderObj(dt.Rows[0]);
+
+            order.OrderItems = new List<OrderItem>();
+
+            List<ParmStruct> itemParms = new List<ParmStruct>
+            {
+                new ParmStruct("@OrderNo", SqlDbType.VarChar, 50, order.OrderNo, ParameterDirection.Input)
+            };
+
+            DataTable dtItems = db.GetData("spGetItemsForOrder", itemParms);
+
+            foreach (DataRow itemRow in dtItems.Rows)
+            {
+                //each item
+                order.OrderItems.Add(
+                        PopulateOrderItemObj(itemRow)
+                    );
+            }
+
+            return order;
+        }
+
+        public OrderItem GetOrderItem(string OrderNo, string ProdCodeID)
+        {
+
+            List<ParmStruct> itemParms = new List<ParmStruct>
+            {
+                new ParmStruct("@OrderNo", SqlDbType.VarChar, 20, OrderNo, ParameterDirection.Input),
+                new ParmStruct("@ProdCodeID", SqlDbType.Int, 20, ProdCodeID, ParameterDirection.Input)
+            };
+
+            DataTable dtItems = db.GetData("spGetThisItemForOrder", itemParms);
+
+
+            return PopulateOrderItemObj(dtItems.Rows[0]);
+        }
+
+        public List<Bin> GetAllOrderBins(string orderNo)
+        {
+            List<Bin> bins = new List<Bin>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@OrderNo", SqlDbType.VarChar, 50, orderNo, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetAllOrderBins", parms);
+
+            foreach(DataRow row in dt.Rows)
+            {
+                bins.Add(
+                        new Bin
+                        {
+                            LotNo = row["BinNo"].ToString(),
+                            PalletNo = row["PalletNo"].ToString()
+                        }
+                    );
+            }
+
+            return bins;
+        }
+
+        public List<Order> GetOrderAndItemForCustomer(string CustomerID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@CustomerID", SqlDbType.VarChar, 20, CustomerID, ParameterDirection.Input)
+            };
+
+            List<Order> orders = new List<Order>();
+
+            DataTable dt = db.GetData("spGetCustomerOrder", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                Order order = PopulateOrderObj(row);
+
+                order.OrderItems = new List<OrderItem>();
+
+                List<ParmStruct> itemParms = new List<ParmStruct>
+                {
+                    new ParmStruct("@OrderNo", SqlDbType.VarChar, 50, order.OrderNo, ParameterDirection.Input)
+                };
+
+                DataTable dtItems = db.GetData("spGetItemsForOrder", itemParms);
+
+                foreach (DataRow itemRow in dtItems.Rows)
+                {
+                    //each item
+                    order.OrderItems.Add(
+                            PopulateOrderItemObj(itemRow)
+                        );
+                }
+
+                orders.Add(order);
+            }
+
+            return orders;
+        }
+
+        public List<Order> GetOrderAndItemForCompletedOrNot(string CompletedID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@YesOrNoID", SqlDbType.VarChar, 20, CompletedID, ParameterDirection.Input)
+            };
+
+            List<Order> orders = new List<Order>();
+
+            DataTable dt = db.GetData("spGetCompletedOrNot_Order", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                Order order = PopulateOrderObj(row);
+
+                order.OrderItems = new List<OrderItem>();
+
+                List<ParmStruct> itemParms = new List<ParmStruct>
+                {
+                    new ParmStruct("@OrderNo", SqlDbType.VarChar, 50, order.OrderNo, ParameterDirection.Input)
+                };
+
+                DataTable dtItems = db.GetData("spGetItemsForOrder", itemParms);
+
+                foreach (DataRow itemRow in dtItems.Rows)
+                {
+                    //each item
+                    order.OrderItems.Add(
+                            PopulateOrderItemObj(itemRow)
+                        );
+                }
+
+                orders.Add(order);
+            }
+
+            return orders;
+        }
+        
+
+        public bool CreateNewOrder(Order order, OrderItem item)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@OrderNo", SqlDbType.VarChar, 50, order.OrderNo, ParameterDirection.Input),
+                new ParmStruct("@OrderBatch", SqlDbType.VarChar, 50, order.OrderBatch, ParameterDirection.Input),
+                new ParmStruct("@SemiLotCode", SqlDbType.VarChar, 50, order.SemiLotCode, ParameterDirection.Input),
+                new ParmStruct("@CustomerID", SqlDbType.Int, 0, order.CustomerID, ParameterDirection.Input),
+                new ParmStruct("@ProductionDate", SqlDbType.DateTime, 0, order.ProductionDate, ParameterDirection.Input),
+                new ParmStruct("@BestBeforeDate", SqlDbType.DateTime, 0, order.BestBeforeDate, ParameterDirection.Input),
+                new ParmStruct("@OrderCompleted", SqlDbType.VarChar, 1, order.OrderCompleted, ParameterDirection.Input),
+                new ParmStruct("@CreatedDate", SqlDbType.DateTime, 0, order.CreatedDate, ParameterDirection.Input),
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, item.ProductID, ParameterDirection.Input),
+                new ParmStruct("@ProductCode", SqlDbType.Int, 0 , item.ProductCode, ParameterDirection.Input),
+                new ParmStruct("@ProductGrade", SqlDbType.Int, 0, item.ProductGrade, ParameterDirection.Input),
+                new ParmStruct("@BoxSize", SqlDbType.Int, 0, item.BoxSize, ParameterDirection.Input),
+                new ParmStruct("@BagSize", SqlDbType.Int, 0, item.BagSize, ParameterDirection.Input),
+                new ParmStruct("@CasesPerPallet", SqlDbType.Int, 0, item.CasesPerPallet, ParameterDirection.Input),
+                new ParmStruct("@TotalCassesQty", SqlDbType.Int, 0, item.TotalCassesQty, ParameterDirection.Input),
+                new ParmStruct("@ItemCompleted", SqlDbType.VarChar, 1, item.ItemCompleted, ParameterDirection.Input),
+                new ParmStruct("@Notes", SqlDbType.VarChar, 500, order.Notes, ParameterDirection.Input)
+            };
+            
+            return db.SendData("spCreateOrder", parms) > 0;
+        }
+
+        public bool AddNewItem(OrderItem item)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@OrderNo", SqlDbType.VarChar, 50, item.OrderNo, ParameterDirection.Input),
+                new ParmStruct("@OrderBatch", SqlDbType.VarChar, 50, item.OrderBatch, ParameterDirection.Input),
+                new ParmStruct("@CreatedDate", SqlDbType.DateTime, 0, item.CreatedDate, ParameterDirection.Input),
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, item.ProductID, ParameterDirection.Input),
+                new ParmStruct("@ProductCode", SqlDbType.Int, 0, item.ProductCode, ParameterDirection.Input),
+                new ParmStruct("@ProductGrade", SqlDbType.Int, 0, item.ProductGrade, ParameterDirection.Input),
+                new ParmStruct("@BoxSize", SqlDbType.Int, 0, item.BoxSize, ParameterDirection.Input),
+                new ParmStruct("@BagSize", SqlDbType.Int, 0, item.BagSize, ParameterDirection.Input),
+                new ParmStruct("@CasesPerPallet", SqlDbType.Int, 0, item.CasesPerPallet, ParameterDirection.Input),
+                new ParmStruct("@TotalCassesQty", SqlDbType.Int, 0, item.TotalCassesQty, ParameterDirection.Input),
+                new ParmStruct("@ItemCompleted", SqlDbType.VarChar, 1, item.ItemCompleted, ParameterDirection.Input),
+                new ParmStruct("@CustomerItemCode", SqlDbType.VarChar, 50, item.CustomerItemCode, ParameterDirection.Input),
+                new ParmStruct("@CustomerMaterialDescription", SqlDbType.VarChar, 0, item.CustomerMaterialDescription, ParameterDirection.Input)
+            };
+
+            return db.SendData("spAddItem", parms) > 0;
+        }
+
+        private static Order PopulateOrderObj(DataRow row)
+        {
+            //each order
+            return new Order
+            {
+                OrderID = Convert.ToInt32(row["OrderID"]),
+                OrderNo = row["OrderNo"].ToString(),
+                OrderBatch = row["OrderBatch"].ToString(),
+                SemiLotCode = row["SemiFinishedLotCode"].ToString(),
+                CustomerID = Convert.ToInt32(row["CustomerID"]),
+                Customer = row["Name"].ToString(),
+                ProductionDate = Convert.ToDateTime(row["ProductionDate"]),
+                BestBeforeDate = Convert.ToDateTime(row["BestBeforeDate"]),
+                OrderCompleted = row["OrderCompleted"].ToString(),
+                CreatedDate = Convert.ToDateTime(row["CreatedDate"]),
+                Notes = row["Notes"].ToString()
+            };
+        }
+
+        private static OrderItem PopulateOrderItemObj(DataRow itemRow)
+        {
+            return new OrderItem
+            {
+                OrderItemsID = Convert.ToInt32(itemRow["OrderItemsID"]),
+                OrderNo = itemRow["OrderNo"].ToString(),
+                OrderBatch = itemRow["OrderBatch"].ToString(),
+                ProductID = Convert.ToInt32(itemRow["ProductID"]),
+                Product = itemRow["EnglishTitle"].ToString(),
+                ProductCode = Convert.ToInt32(itemRow["ProductCode"]),
+                ProductCodeName = itemRow["ProductCodeName"].ToString(),
+                ProductGrade = Convert.ToInt32(itemRow["ProductGrade"]),
+                ProductGradeName = itemRow["BerryGrade"].ToString(),
+                BoxSize = Convert.ToInt32(itemRow["BoxSize"]),
+                BoxSizeName = itemRow["BoxSizeName"].ToString(),
+                BagSizeName = itemRow["BagSizeName"].ToString(),
+                CasesPerPallet = Convert.ToInt32(itemRow["CasesPerPallet"]),
+                TotalCassesQty = Convert.ToInt32(itemRow["TotalCassesQty"]),
+                ItemCompleted = itemRow["ItemCompleted"].ToString(),
+                CreatedDate = Convert.ToDateTime(itemRow["CreatedDate"]),
+                CustomerItemCode = itemRow["CustomerItemCode"].ToString(),
+                CustomerMaterialDescription = itemRow["CustomerMaterialDescription"].ToString()
+            };
+        }
+
+        public bool DeleteOrderItem(string orderNo, string prodCodeID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+             {
+                 new ParmStruct("@OrderNo", SqlDbType.VarChar, 200, orderNo, ParameterDirection.Input),
+                 new ParmStruct("@ProdCodeID", SqlDbType.VarChar, 18, prodCodeID, ParameterDirection.Input)
+             };
+
+            return db.SendData("spDeleteItemToOrder", parms) > 0;
+        }
+
+        #endregion
+    }
+}

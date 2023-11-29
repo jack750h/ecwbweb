@@ -1,0 +1,37 @@
+﻿@model Model.BerryGrade
+
+@{
+    ViewBag.Title = "Edit Berry Grade";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "ViewBerryGrades", "Setup", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2>Edit Berry Grade</h2>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(model => model.GradeID)
+
+            <div class="form-horizontal">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.BerryGradeName, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.BerryGradeName, new { htmlAttributes = new { @class = "form-control" } })
+
+                    </div>
+                </div>
+                <br />
+                <div class="text-danger">
+                    @ViewBag.Msg
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Save" class="btn btn-success" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

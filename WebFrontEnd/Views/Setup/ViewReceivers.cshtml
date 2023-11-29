@@ -1,0 +1,40 @@
+﻿@model IEnumerable<Model.Receiver>
+
+@{
+    ViewBag.Title = "View Receivers";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Setup", "Setup", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2>View Receivers</h2>
+        @Html.ActionLink("Create New", "CreateReceiver", "Setup", null, new { @class = "btn btn-info mt-3 mb-3", @style = "display:block;" })
+        @Html.ActionLink("Load Receivers to Scales", "LoadReceivers", "Setup", null, new { @class = "btn btn-warning mt-3 mb-3", @style = "display:block;", onclick = "return confirm('Are you sure you want to load to the scale indicators?');" })
+        <table class="table table-striped table-dark">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.RecvID)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.RecvName)
+                </th>
+                <th></th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.RecvID)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.RecvName)
+                    </td>
+                    <td>
+                        @Html.ActionLink("Edit", "EditReceiver", new { id = item.RecvID }, new { @class = "btn btn-info" })
+                    </td>
+                </tr>
+            }
+
+        </table>
+    </div>
+</div>

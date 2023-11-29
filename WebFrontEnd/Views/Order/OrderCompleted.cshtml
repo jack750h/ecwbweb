@@ -1,0 +1,18 @@
+﻿
+@{
+    ViewBag.Title = "OrderCompleted";
+}
+
+@using (Html.BeginForm())
+{
+    <div class="card border-dark">
+        <div class="card-body text-center">
+            @Html.ActionLink("Back", "ViewAllOrders", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+            <h2>Search By Order Completed?</h2>
+            @Html.DropDownList("yesAndNoID", new SelectList(ViewBag.YesAndNo, "YesAndNoID", "YesAndNoName"), new { @class = "form-control mb-3 mt-3" })
+            <p class="text-danger">@ViewBag.Msg</p>
+            <input type="submit" value="Search by Completed?" class="btn btn-dark">
+        </div>
+    </div>
+}
+

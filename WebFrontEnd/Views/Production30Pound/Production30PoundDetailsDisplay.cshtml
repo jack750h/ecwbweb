@@ -1,0 +1,30 @@
+﻿@using ReportViewerForMvc;
+
+@model IEnumerable<Model.Bin>
+
+@{
+    ViewBag.Title = "Production 30-Pound Details";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Production30Pound", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2 class="card-text text-center">Bin Numbers for Pallet #@ViewBag.Pallet</h2>
+        @Html.ActionLink("Edit Bin Numbers", "EditBinNumbers", new { palletNo = ViewBag.Pallet }, new { @class = "btn btn-dark" })
+    </div>
+</div>
+<br />
+
+@if ((int)ViewBag.Count > 0)
+{
+    <div class="text-center">
+        @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
+    </div>
+}
+else
+{
+    <div class="card border-dark">
+        <div class="card-body text-center">
+            <h3>There are no results.</h3>
+        </div>
+    </div>
+}

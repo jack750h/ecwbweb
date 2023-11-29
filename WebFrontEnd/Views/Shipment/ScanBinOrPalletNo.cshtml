@@ -1,0 +1,41 @@
+﻿
+@{
+    ViewBag.Title = "Shipping";
+}
+
+<div class="card border-dark">
+    <div class="card-body text-center">
+        @Html.ActionLink("Back", "Shipping", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2>Enter Bin / Pallet Number to add to trailer: @ViewBag.TrailerNo</h2>
+        @using (Html.BeginForm())
+        {
+            @Html.Hidden("transNo", (int)ViewBag.TransNo)
+            @Html.Hidden("customerID", (int)ViewBag.CustomerID)
+            @Html.Hidden("trailerNo", (string)ViewBag.TrailerNo)
+            @Html.TextBox("scan", null, new { @class = "form-control mb-3", @autofocus = "autofocus", placeholder = "Enter Pallet # or Bin #" })
+            <p class="text-danger">@ViewBag.Msg</p>
+            <p class="text-success">@ViewBag.SMsg</p>
+            <input type="submit" value="Add to Order" class="btn btn-dark">
+        }
+    </div>
+</div>
+<br />
+<table class="table table-dark table-striped text-center">
+    <tr>
+        <th>
+            Pallet / Bin Already on Shipment
+        </th>
+        <th></th>
+    </tr>
+    @foreach (var item in ViewBag.Pallets)
+    {
+        <tr>
+            <td>
+                @item
+            </td>
+            <td>
+                @Html.ActionLink("Delete", "DeleteShippedItem", new { item }, new { @class = "btn btn-danger" })
+            </td>
+        </tr>
+    }
+</table>

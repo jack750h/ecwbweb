@@ -1,0 +1,101 @@
+﻿@model IEnumerable<Model.Outgoing>
+
+@{
+    ViewBag.Title = "Outgoing Details";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "OutgoingList", null, new { @class = "btn btn-danger" })
+        @Html.ActionLink("Queue for Reprint", "Reprint", new { transNo = (int)ViewBag.TransNo }, new { @class = "btn btn-dark" })
+        <h2>Outgoing Details</h2>
+        <h3>Shipped @ViewBag.ShippedDate</h3>
+        <br />
+        <table class="table table-dark table-striped">
+            <tr>
+                <th>
+                    Pallet Number
+                </th>
+                <th>
+                    Date / Time
+                </th>
+                <th>
+                    Seal Number
+                </th>
+                <th>
+                    Temperature Number
+                </th>
+                <th>
+                    BOL Number
+                </th>
+                <th>
+                    Container Tare Weight
+                </th>
+                <th>
+                    Trailer Number
+                </th>
+                <th>
+                    Customer Number
+                </th>
+                <th>
+                    Customer
+                </th>
+                <th>
+                    Lot Number
+                </th>
+                <th>
+                    Box Count
+                </th>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <th>Total Shipment Box Count:</th>
+                <td>@ViewBag.TotalBox</td>
+            </tr>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.PalletNo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.insDateTime)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.SealNo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TempNo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.BOLNo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ContainerTareWeight)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TrailerNo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.CustomerID)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Name)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.LotNo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TotalBox)
+                    </td>
+                </tr>
+            }
+        </table>
+        </div></div>

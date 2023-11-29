@@ -1,0 +1,36 @@
+﻿@model IEnumerable<Model.TrailerNumber>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <br />
+        @Html.ActionLink("Create New Shipment", "CreateShipment", null, new { @class = "btn btn-info mb-3 text-light", @style = "display:block;" })
+        <br />
+        <div style="height:60vh;overflow-y:scroll;">
+            <table class="table table-striped table-dark">
+                <tr>
+                    <th>
+                        Trailer Number
+                    </th>
+                    <th></th>
+                </tr>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.TrailerNo)
+                        </td>
+                        <td>
+                            @Html.ActionLink("Details", "ShipmentDetails", new { trailerNumber = item.TrailerNo }, new { @class = "btn btn-warning" })
+                        </td>
+                    </tr>
+                }
+            </table>
+        </div>
+    </div>
+</div>

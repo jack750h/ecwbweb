@@ -1,0 +1,94 @@
+﻿@using Model
+@model Model.SeasonTotal
+
+@{
+    ViewBag.Title = "By Product Season Totals";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "ByProducts", "ByProduct", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h3 class="card-text text-center">By Product Season Totals</h3>
+        <br />
+        @using (Html.BeginForm())
+        {
+            @Html.DropDownList("year", new SelectList(ViewBag.Years), new { @class = "form-control mb-3 mt-3", @onchange = "this.form.submit()" })
+        }
+        <br />
+        <div class="text-center">
+            <h5>Total Gross Weight for the Season: @Model.Gross.ToString("n") Lbs.</h5>
+            <h5>Total Tare Weight for the Season: @Model.Tare.ToString("n") Lbs.</h5>
+            <h5>Total Net Weight for the Season: @Model.Net.ToString("n") Lbs.</h5>
+        </div>
+        <br /><br />
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <h4 class="text-center">Total Produced</h4>
+                    <table class="table table-dark table-striped">
+                        <tr>
+                            <th>Gross</th>
+                            <th>Tare</th>
+                            <th>Net</th>
+                            <th>Amount</th>
+                            <th>Product Code</th>
+                        </tr>
+                        @foreach (var item in (List<ByProductTotals>)ViewBag.Totals)
+                        {
+                            <tr>
+                                <td>@item.Gross</td>
+                                <td>@item.Tare</td>
+                                <td>@item.Net</td>
+                                <td>@item.Amount</td>
+                                <td>@item.ProductCode</td>
+                            </tr>
+                        }
+                    </table>
+                </div>
+                <div class="col">
+                    <h4 class="text-center">Total Shipped</h4>
+                    <table class="table table-dark table-striped">
+                        <tr>
+                            <th>Gross</th>
+                            <th>Tare</th>
+                            <th>Net</th>
+                            <th>Amount</th>
+                            <th>Product Code</th>
+                        </tr>
+                        @foreach (var item in (List<ByProductTotals>)ViewBag.Shipped)
+                        {
+                            <tr>
+                                <td>@item.Gross</td>
+                                <td>@item.Tare</td>
+                                <td>@item.Net</td>
+                                <td>@item.Amount</td>
+                                <td>@item.ProductCode</td>
+                            </tr>
+                        }
+                    </table>
+                </div>
+                <div class="col">
+                    <h4 class="text-center">Total Available</h4>
+                    <table class="table table-dark table-striped">
+                        <tr>
+                            <th>Gross</th>
+                            <th>Tare</th>
+                            <th>Net</th>
+                            <th>Amount</th>
+                            <th>Product Code</th>
+                        </tr>
+                        @foreach (var item in (List<ByProductTotals>)ViewBag.Available)
+                        {
+                            <tr>
+                                <td>@item.Gross</td>
+                                <td>@item.Tare</td>
+                                <td>@item.Net</td>
+                                <td>@item.Amount</td>
+                                <td>@item.ProductCode</td>
+                            </tr>
+                        }
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

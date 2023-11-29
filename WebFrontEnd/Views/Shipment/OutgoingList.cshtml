@@ -1,0 +1,71 @@
+﻿
+@{
+    ViewBag.Title = "Outgoing List";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        <br />
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2>Outgoing List</h2>
+        <br />
+        <div class="container">
+            <div class="row">
+                <div class="col" style="overflow-y:scroll; height:50vh;">
+                    @if (ViewBag.Trailers.Count > 0)
+                    {
+                        <table class="table table-dark table-striped">
+                            <tr>
+                                <th>
+                                    Trailer Number
+                                </th>
+                                <th></th>
+                            </tr>
+                            @foreach (var item in ViewBag.Trailers)
+                            {
+                                <tr>
+                                    <td>
+                                        @item
+                                    </td>
+                                    <td>
+                                        @Html.ActionLink("Details", "OutgoingDetails", new { trailerNo = item }, new { @class = "btn btn-warning" })
+                                    </td>
+                                </tr>
+                            }
+                        </table>
+                    }
+                    else
+                    {
+                        <h3 class="text-center">There are no Trailers to display.</h3>
+                    }
+                </div>
+                <div class="col" style="overflow-y:scroll; height:50vh;">
+                    @if (ViewBag.Orders.Count > 0)
+                    {
+                        <table class="table table-dark table-striped">
+                            <tr>
+                                <th>
+                                    Order Number
+                                </th>
+                                <th></th>
+                            </tr>
+                            @foreach (var item in ViewBag.Orders)
+                            {
+                                <tr>
+                                    <td>
+                                        @item
+                                    </td>
+                                    <td>
+                                        @Html.ActionLink("Details", "OutgoingOrderDetails", new { orderNo = item }, new { @class = "btn btn-warning" })
+                                    </td>
+                                </tr>
+                            }
+                        </table>
+                    }
+                    else
+                    {
+                        <h3 class="text-center">There are no Orders to display.</h3>
+                    }
+                </div>
+            </div>
+        </div>
+        </div></div>

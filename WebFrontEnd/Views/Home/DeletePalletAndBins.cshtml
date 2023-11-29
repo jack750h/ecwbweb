@@ -1,0 +1,18 @@
+﻿
+@{
+    ViewBag.Title = "AdminPasswordScreen";
+}
+
+@using (Html.BeginForm())
+{
+    <div class="card border-dark">
+        <div class="card-body">
+            <h3 class="text-center">Enter Pallet Number to delete along with associated bins.</h3>
+            @Html.TextBox("palletNo", null, new { @class = "form-control" })
+            <br />
+            <div class="text-center text-danger">
+                @ViewBag.Msg
+            </div>
+        </div>
+    </div>
+}

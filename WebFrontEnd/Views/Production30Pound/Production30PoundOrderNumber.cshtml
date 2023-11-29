@@ -1,0 +1,17 @@
+﻿
+@{
+    ViewBag.Title = "Enter Order Number";
+}
+
+@using (Html.BeginForm())
+{
+    <div class="card border-dark">
+        <div class="card-body text-center">
+            @Html.ActionLink("Back", "Production30Pound", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+            <h2>Search By Order Number</h2>
+            @Html.TextBox("orderNumber", null, new { @class = "form-control", placeholder = "Enter Order Number" })
+            <p class="text-danger">@ViewBag.Msg</p>
+            <input type="submit" value="Search by Order Number" class="btn btn-dark">
+        </div>
+    </div>
+}

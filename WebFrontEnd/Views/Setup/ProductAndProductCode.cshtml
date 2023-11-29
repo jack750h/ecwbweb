@@ -1,0 +1,30 @@
+﻿
+@{
+    ViewBag.Title = "Product and Product Code";
+}
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Setup", "Setup", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2>Product and Product Codes</h2>
+        <br />
+        <div class="card-group">
+            <div class="card border-dark">
+                <div class="card-body text-center">
+                    <i class="fas fa-leaf fa-3x"></i>
+                    <h5 class="card-title text-center">Products</h5>
+                    <p class="card-text">View, create, and edit Products.</p>
+                    @Html.ActionLink("Go", "ViewProducts", "Setup", null, new { @class = "btn btn-dark" })
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-sort-numeric-down fa-3x"></i>
+                    <h5 class="card-title">Product Codes</h5>
+                    <p class="card-text">View, create, and edit Product Codes</p>
+                    @Html.ActionLink("Go", "ViewProductCodes", "Setup", null, new { @class = "btn btn-dark" })
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

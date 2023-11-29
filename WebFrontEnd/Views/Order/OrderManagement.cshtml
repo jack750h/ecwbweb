@@ -1,0 +1,49 @@
+﻿
+@{
+    ViewBag.Title = "Order Management";
+}
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2>Order Management</h2>
+        <br />
+        <div class="card-group">
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-book-reader fa-3x"></i>
+                    @Html.ActionLink("Go", "ViewAllOrders", "Order", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">View All Orders</h5>
+                    <p class="card-text">View all 30-Pound orders and details.</p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-edit fa-3x"></i>
+                    @Html.ActionLink("Go", "CreateNewOrder", "Order", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Create New Order</h5>
+                    <p class="card-text">Create a new 30-Pound order.</p>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="card-group">
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-object-group fa-3x"></i>
+                    @Html.ActionLink("Go", "ViewAllOrderBins", "Order", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">View All Bins</h5>
+                    <p class="card-text">Search all the bins used in a specified order number.</p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-file-invoice-dollar fa-3x"></i>
+                    @Html.ActionLink("Go", "OrderProduction", "Order", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Order Production Report</h5>
+                    <p class="card-text">View, download, and print the Order Production Report.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

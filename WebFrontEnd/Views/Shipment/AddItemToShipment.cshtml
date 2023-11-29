@@ -1,0 +1,34 @@
+﻿@{
+    ViewBag.Title = "AddItemToShipment";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "ShipmentDetails", "Shipment", new { trailerNumber = (string)ViewBag.TrailerNumber }, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2>Add Item To Trailer Number @ViewBag.TrailerNumber</h2>
+
+        @using (Html.BeginForm())
+        {
+            @Html.Hidden("trailerNumber", (string)ViewBag.TrailerNumber)
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                <div class="form-group">
+                    Bin ID or Pallet ID
+                    <div class="col">
+                        @Html.TextBox("scan", null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <br />
+                <div class="text-danger">
+                    @ViewBag.Msg
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Add Item" class="btn btn-success" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

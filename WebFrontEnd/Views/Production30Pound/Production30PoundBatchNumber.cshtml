@@ -1,0 +1,17 @@
+﻿
+@{
+    ViewBag.Title = "Enter Batch Number";
+}
+
+@using (Html.BeginForm())
+{
+    <div class="card border-dark">
+        <div class="card-body text-center">
+            @Html.ActionLink("Back", "Production30Pound", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+            <h2>Search By Batch Number</h2>
+            @Html.TextBox("batchNumber", null, new { @class = "form-control", placeholder = "Enter Batch Number" })
+            <p class="text-danger">@ViewBag.Msg</p>
+            <input type="submit" value="Search by Batch Number" class="btn btn-dark">
+        </div>
+    </div>
+}

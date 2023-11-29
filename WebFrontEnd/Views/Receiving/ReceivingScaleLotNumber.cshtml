@@ -1,0 +1,17 @@
+﻿
+@{
+    ViewBag.Title = "Enter Lot Number";
+}
+
+@using (Html.BeginForm())
+{
+    <div class="card border-dark">
+        <div class="card-body text-center">
+            @Html.ActionLink("Back", "ReceivingScale", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+            <h2>Search By Lot Number</h2>
+            @Html.TextBox("lotNumber", null, new { @class = "form-control", placeholder = "Enter Lot Number" })
+            <p class="text-danger">@ViewBag.Msg</p>
+            <input type="submit" value="Search by Lot Number" class="btn btn-dark">
+        </div>
+    </div>
+}

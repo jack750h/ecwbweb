@@ -1,0 +1,145 @@
+﻿@model Model.ViewModel
+@{
+    ViewBag.Title = "Create New Order";
+}
+<div class="card border-dark" >
+    <div class="card-body">
+        @Html.ActionLink("Back", "OrderManagement", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2>Create New Order</h2>
+        @using (Html.BeginForm("CreateNewOrder", "Order", FormMethod.Post))
+        {
+            @Html.Hidden("Order.OrderNo", (string)ViewBag.OrderNo)
+    <div class="form-horizontal">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Order.OrderNo, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Order.OrderNo, new { htmlAttributes = new { @class = "form-control", @Value = (string)ViewBag.OrderNo, @Disabled = "disabled" } })
+            </div>
+        </div>
+
+        <!--<div class="form-group">
+        @Html.LabelFor(model => model.Order.OrderBatch, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.Order.OrderBatch, new { htmlAttributes = new { @class = "form-control" } })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Order.SemiLotCode, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.Order.SemiLotCode, new { htmlAttributes = new { @class = "form-control" } })
+        </div>
+    </div>
+    -->
+        <div class="form-group">
+            @Html.LabelFor(model => model.Order.CustomerID, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("Order.CustomerID", new SelectList(ViewBag.Customers, "CustomerID", "CustomerName"), new { @class = "form-control mb-3", id = "CustID"})
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Order.ProductionDate, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Order.ProductionDate, new { htmlAttributes = new { @class = "form-control", @Value = ViewBag.ProdDate , @type = "date", id = "ProdDate" } })
+            </div>
+        </div>
+        <br />
+        <h2>Order Item</h2>
+        <div class="form-group">
+            @Html.LabelFor(model => model.OrderItem.ProductID, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("OrderItem.ProductID", new SelectList(ViewBag.Products, "ProductID", "EnglishTitle"), new { @class = "form-control mb-3", id = "ProdDropdown" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.OrderItem.ProductCode, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @*@Html.DropDownList("OrderItem.ProductCode", new SelectList(ViewBag.ProductCodes, "ProductID", "ProductCodeName"), new { @class = "form-control mb-3" })*@
+                @Html.DropDownList("OrderItem.ProductCode", new SelectList(ViewBag.ProductCodes, "ProductID", "ProductCodeName"), new { @class = "form-control mb-3", onchange = "doValidate(event)", id = "ProdCodeDropdown" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.OrderItem.ProductGrade, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("OrderItem.ProductGrade", new SelectList(ViewBag.ProductGrades, "GradeID", "BerryGradeName"), new { @class = "form-control mb-3" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.OrderItem.BoxSize, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("OrderItem.BoxSize", new SelectList(ViewBag.BoxSizes, "BoxID", "BoxName"), new { @class = "form-control mb-3" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.OrderItem.BagSize, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("OrderItem.BagSize", new SelectList(ViewBag.BagSizes, "BagID", "BagName"), new { @class = "form-control mb-3" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.OrderItem.CasesPerPallet, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.OrderItem.CasesPerPallet, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.OrderItem.TotalCassesQty, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.OrderItem.TotalCassesQty, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Order.Notes, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextAreaFor(model => model.Order.Notes, new { rows = 4, cols = 40 })
+            </div>
+        </div>
+
+        <br />
+        <div class="text-center text-danger">
+            @ViewBag.Msg
+        </div>
+        <br />
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" class="btn btn-success" />
+            </div>
+        </div>
+    </div>
+        }
+    </div>
+</div>
+<script type="text/javascript">
+    function doValidate() {
+        //window.alert("This OnChange Function Works");
+        var ProdDropdown = document.getElementById("ProdDropdown");
+        var Prod = ProdDropdown.value;
+
+        var ProdCodeDropdown = document.getElementById("ProdCodeDropdown");
+        var ProdCode = ProdCodeDropdown.value; 
+
+        var CustDropdown = document.getElementById("CustID");
+        var Cust_ID = CustDropdown.value;
+
+        var DatePicker = document.getElementById("ProdDate");
+        var ProdDate = DatePicker.value;
+
+        var orderNo = '@ViewBag.OrderNo';
+        var orderBatch = '@ViewBag.OrderBatch';
+
+        var link = '@Html.Raw(@Url.Action("SelectBoxBag2", "Order"))' + '?Prod=' + Prod + '?' + ProdCode + '?' + orderNo + '?' + Cust_ID + '?' + ProdDate;
+
+        window.location.href = link;
+
+    }
+
+
+</script>

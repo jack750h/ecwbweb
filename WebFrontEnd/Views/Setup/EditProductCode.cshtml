@@ -1,0 +1,59 @@
+﻿@model Model.ProductCode
+
+@{
+    ViewBag.Title = "Edit Product Code";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "ViewProductCodes", "Setup", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2>Edit Product Code</h2>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        @Html.HiddenFor(model => model.ID)
+        @Html.HiddenFor(model => model.ProductID)
+        <div class="form-group">
+            @Html.LabelFor(model => model.UsedIn, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("UsedIn", new SelectList(ViewBag.UsedIn, "UsedInID", "LocationName"), new { @class = "form-control mb-3 mt-3" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.ProductCodeName, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.ProductCodeName, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.BoxCodeName, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("BoxID", new SelectList(ViewBag.Boxes, "BoxID", "BoxName"), new { @class = "form-control mb-3 mt-3" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.BagCodeName, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("BagID", new SelectList(ViewBag.Bags, "BagID", "BagName"), new { @class = "form-control mb-3 mt-3" })
+            </div>
+        </div>
+
+        <br />
+        <div class="text-danger">
+            @ViewBag.Msg
+        </div>
+        <br />
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Save" class="btn btn-success" />
+            </div>
+        </div>
+    </div>
+        }
+    </div>
+</div>

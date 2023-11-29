@@ -1,0 +1,53 @@
+﻿@model IEnumerable<Model.Box>
+
+@{
+    ViewBag.Title = "Box Size List";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Setup", "Setup", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2>Box Size List</h2>
+        @Html.ActionLink("Create New", "CreateNewBoxSize", "Production30Pound", null, new { @class = "btn btn-info mt-3 mb-3", @style = "display:block;" })
+        <br />
+        @if (Model.Count() > 0)
+        {
+            <table class="table table-striped table-dark">
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.BoxName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.BoxWeightLB)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.BoxWeightKG)
+                    </th>
+                    <th></th>
+                </tr>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.BoxName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.BoxWeightLB)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.BoxWeightKG)
+                        </td>
+                        <td>
+                            @Html.ActionLink("Delete", "DeleteBoxSize", new { boxID = item.BoxID }, new { @class = "btn btn-danger" })
+                        </td>
+                    </tr>
+                }
+
+            </table>
+        }
+        else
+        {
+            <h2 class="text-center">There are no results!</h2>
+        }
+    </div>
+</div>
