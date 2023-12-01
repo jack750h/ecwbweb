@@ -34,14 +34,14 @@
         <div class="form-group">
             @Html.LabelFor(model => model.Order.CustomerID, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.DropDownList("Order.CustomerID", new SelectList(ViewBag.Customers, "CustomerID", "CustomerName"), new { @class = "form-control mb-3", id = "CustID"})
+                @Html.DropDownList("Order.CustomerID", new SelectList(ViewBag.Customers, "CustomerID", "CustomerName"), new { @class = "form-control mb-3", id = "CustID" })
             </div>
         </div>
 
         <div class="form-group">
             @Html.LabelFor(model => model.Order.ProductionDate, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.EditorFor(model => model.Order.ProductionDate, new { htmlAttributes = new { @class = "form-control", @Value = ViewBag.ProdDate , @type = "date", id = "ProdDate" } })
+                @Html.EditorFor(model => model.Order.ProductionDate, new { htmlAttributes = new { @class = "form-control", @Value = ViewBag.ProdDate, @type = "date", id = "ProdDate" } })
             </div>
         </div>
         <br />
@@ -100,6 +100,20 @@
             @Html.LabelFor(model => model.Order.Notes, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
                 @Html.TextAreaFor(model => model.Order.Notes, new { rows = 4, cols = 40 })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.OrderItem.CustomerItemCode, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.OrderItem.CustomerItemCode, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.OrderItem.CustomerMaterialDescription, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.OrderItem.CustomerMaterialDescription, new { htmlAttributes = new { @class = "form-control" } })
             </div>
         </div>
 

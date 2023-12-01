@@ -325,6 +325,9 @@ namespace WebFrontEnd.Controllers
                     return View(vm);
                 }
 
+                if (string.IsNullOrEmpty(order.Notes) || string.IsNullOrWhiteSpace(order.Notes))
+                    order.Notes = "";
+
                 string count = service.GetOrderCountForDay().ToString().PadLeft(3, '0');
 
                 order.OrderBatch = $"{GetNewFinishedLotCode(ViewBag.Products[1].EnglishTitle)}{count}";
