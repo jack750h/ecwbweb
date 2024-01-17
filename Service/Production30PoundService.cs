@@ -112,6 +112,11 @@ namespace Service
             repo.AddNewBin(scan, pallet, orderNo, orderBatch);
         }
 
+        public List<PalletInfo> GetPalletInfo(long pallet)
+        {
+            return repo.GetPalletInfo(pallet);
+        }
+
         #endregion
     }
 }

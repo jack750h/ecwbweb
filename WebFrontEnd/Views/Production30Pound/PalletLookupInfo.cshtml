@@ -1,0 +1,140 @@
+﻿@model IEnumerable<Model.PalletInfo>
+
+@{
+    ViewBag.Title = "PalletLookupInfo";
+}
+<style>
+    body {
+        margin-left: 50px !important;
+        padding-left: 0px !important;
+    }
+
+    .container {
+        margin-left: 0px !important;
+        padding-left: 0px !important;
+    }
+</style>
+<h2>PalletLookupInfo</h2>
+@Html.ActionLink("Back", "PalletLookup", "Production30Pound", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.PalletNo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.BatchNo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.LotNo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Tare)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Gross)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Net)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Unit)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.NumCases)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.OrderNo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ProductID)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ProductCode)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ProductGrade)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.BoxSize)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.RecDateTime)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ShippedDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ScannedAt)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TrailerNumber)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.BolNumber)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.PalletNo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BatchNo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LotNo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Tare)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Gross)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Net)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Unit)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NumCases)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrderNo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ProductID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ProductCode)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ProductGrade)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BoxSize)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RecDateTime)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ShippedDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ScannedAt)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TrailerNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BolNumber)
+            </td>
+            <td>
+            </td>
+        </tr>
+    }
+
+</table>

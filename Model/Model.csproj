@@ -49,6 +49,7 @@
     <Compile Include="Entities\Box.cs" />
     <Compile Include="Entities\ByProductTotals.cs" />
     <Compile Include="Entities\Carrier.cs" />
+    <Compile Include="Entities\PalletInfo.cs" />
     <Compile Include="Entities\UsedIn.cs" />
     <Compile Include="Entities\YesAndNo.cs" />
     <Compile Include="Entities\Customer.cs" />

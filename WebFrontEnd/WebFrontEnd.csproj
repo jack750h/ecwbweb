@@ -304,6 +304,8 @@
     <Content Include="Views\Production30Pound\BagSizeList.cshtml" />
     <Content Include="Views\Production30Pound\CreateNewBagSize.cshtml" />
     <Content Include="Views\Order\EditItem.cshtml" />
+    <Content Include="Views\Production30Pound\PalletLookup.cshtml" />
+    <Content Include="Views\Production30Pound\PalletLookupInfo.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

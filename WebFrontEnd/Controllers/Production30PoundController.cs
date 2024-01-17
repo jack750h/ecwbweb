@@ -132,6 +132,28 @@ namespace WebFrontEnd.Controllers
             }
         }
 
+        [HttpPost]
+        public ActionResult PalletLookup(long PalletNumber)
+        {
+            try
+            {
+                if (Session["Username"] == null)
+                {
+                    return RedirectToAction("Index", "Login");
+                }
+                else
+                {
+                    ViewBag.Pallet = PalletNumber;
+                    return View("PalletLookupInfo", service.GetPalletInfo(PalletNumber));
+                }
+            }
+            catch (SqlException err)
+            {
+                ViewBag.Msg = "Bin number is already in use.";
+                return View();
+            }
+        }
+
         public ActionResult Production30PoundDetails(string palletNo)
         {
             if (Session["Username"] == null)
@@ -222,7 +244,7 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        [HttpPost]
+      [HttpPost]
         public ActionResult Production30PoundPalletNumber(string palletNo)
         {
             if (Session["Username"] == null)
@@ -680,5 +702,18 @@ namespace WebFrontEnd.Controllers
 
             return reportViewer;
         }
+
+        public ActionResult PalletLookup()
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("Index", "Login");
+            }
+            else
+            {
+                return View();
+            }
+        }
+
     }
 }

@@ -379,6 +379,107 @@ namespace Repository
 
             return data;
         }
+
+        public List<PalletInfo> GetPalletInfo(long pallet)
+        {
+            List<PalletInfo> info = new List<PalletInfo>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@PalletNo", SqlDbType.BigInt, 0, pallet, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetPalletInfo", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulatePalletInfoObj(row));
+            }
+
+            return info;
+        }
+
+        private PalletInfo PopulatePalletInfoObj(DataRow row)
+        {
+            PalletInfo data = new PalletInfo();
+
+            if (row.IsNull("PalletNo"))
+                data.PalletNo = 0;
+            else
+                data.PalletNo = Convert.ToInt32(row["PalletNo"]);
+            if (row.IsNull("BatchNo"))
+                data.BatchNo = "";
+            else
+                data.BatchNo = row["BatchNo"].ToString();
+            if (row.IsNull("LotNo"))
+                data.LotNo = "";
+            else
+                data.LotNo = row["LotNo"].ToString();
+            if (row.IsNull("Tare"))
+                data.Tare = 0.00m;
+            else
+                data.Tare = Convert.ToDecimal(row["Tare"]);
+            if (row.IsNull("Gross"))
+                data.Gross = 0.00m;
+            else
+                data.Gross = Convert.ToDecimal(row["Gross"]);
+            if (row.IsNull("Net"))
+                data.Net = 0.00m;
+            else
+                data.Net = Convert.ToDecimal(row["Net"]);
+            if (row.IsNull("Unit"))
+                data.Unit = "";
+            else
+                data.Unit = row["Unit"].ToString();
+            if (row.IsNull("NumCases"))
+                data.NumCases = 0;
+            else
+                data.NumCases = Convert.ToInt32(row["NumCases"]);
+            if (row.IsNull("OrderNo"))
+                data.OrderNo = "";
+            else
+                data.OrderNo = row["OrderNo"].ToString();
+            if (row.IsNull("ProductID"))
+                data.ProductID = 0;
+            else
+                data.ProductID = Convert.ToInt32(row["ProductID"]);
+            if (row.IsNull("ProductCode"))
+                data.ProductCode = 0;
+            else
+                data.ProductCode = Convert.ToInt32(row["ProductCode"]);
+            if (row.IsNull("ProductGrade"))
+                data.ProductGrade = 0;
+            else
+                data.ProductGrade = Convert.ToInt32(row["ProductGrade"]);
+            if (row.IsNull("BoxSize"))
+                data.BoxSize = 0;
+            else
+                data.BoxSize = Convert.ToInt32(row["BoxSize"]);
+            if (row.IsNull("RecDateTime"))
+                data.RecDateTime = DateTime.Now;
+            else
+                data.RecDateTime = Convert.ToDateTime(row["RecDateTime"]);
+            if (row.IsNull("ShippedDate"))
+                data.ShippedDate = DateTime.Now;
+            else
+                data.ShippedDate = Convert.ToDateTime(row["ShippedDate"]);
+            if (row.IsNull("ScannedAt"))
+                data.ScannedAt = DateTime.Now;
+            else
+                data.ScannedAt = Convert.ToDateTime(row["ScannedAt"]);
+            if (row.IsNull("TrailerNumber"))
+                data.TrailerNumber = "";
+            else
+                data.TrailerNumber = row["TrailerNumber"].ToString();
+            if (row.IsNull("BolNumber"))
+                data.BolNumber = "";
+            else
+                data.BolNumber = row["BolNumber"].ToString();
+            return data;
+        }
         #endregion
+
+
+
     }
 }
