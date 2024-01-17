@@ -232,5 +232,81 @@ namespace WebFrontEnd.Controllers
 
             return reportViewer;
         }
+
+        public ActionResult ViewQF26BReport()
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("Index", "Login");
+            }
+            else
+            {
+                ViewBag.Count = 0;
+                return View();
+            }
+        }
+
+        [HttpPost]
+        public ActionResult ViewQF26BReport(string lotNo)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("Index", "Login");
+            }
+            else
+            {
+                List<QF26BReport> info = service.GetQF26BReport(lotNo);
+                ViewBag.Years = years;
+                ViewBag.Count = info.Count();
+                ViewBag.ReportViewer = GenerateQF26BReport(info);
+
+                return View();
+            }
+        }
+
+        private ReportViewer GenerateQF26BReport(List<QF26BReport> info)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            //List<QF26BReport> info = new List<QF26BReport>();
+
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\Frm_QF26B.rdlc";
+
+
+            ReportParameter[] pParam = new ReportParameter[19];
+
+            pParam[0] = new ReportParameter("pDate", info[0].strDt.ToString("MM/dd/yyy"));
+            pParam[1] = new ReportParameter("pCarrier", info[0].strCarrier);
+            pParam[2] = new ReportParameter("pSupplier", info[0].strSupplier);
+            pParam[3] = new ReportParameter("pProduct", info[0].strProduct);
+            pParam[4] = new ReportParameter("pIsVehiculeSealed", info[0].strIsVehiculeSealed);
+            pParam[5] = new ReportParameter("pIsSealIsLTL", info[0].strIsSealIsLTL);
+            pParam[6] = new ReportParameter("pIsSealNoMatchDoc", info[0].strIsSealNoMatchDoc);
+            pParam[7] = new ReportParameter("pIsDriverInfoRequired", info[0].strIsDriverInfoRequired);
+            pParam[8] = new ReportParameter("pIsOrderMatchBOL", info[0].strIsOrderMatchBOL);
+            pParam[9] = new ReportParameter("pIsDamageOdourFree", info[0].strIsDamageOdourFree);
+            pParam[10] = new ReportParameter("pIsBCPAllergenFree", info[0].strIsBCPAllergenFree);
+            pParam[11] = new ReportParameter("pIsProductClean", info[0].strIsProductClean);
+            pParam[12] = new ReportParameter("pIsCFIAApproved", info[0].strIsCFIAApproved);
+            pParam[13] = new ReportParameter("pTemperature", info[0].strTemperature);
+            pParam[14] = new ReportParameter("pIsShipmentAcceptable", info[0].strIsShipmentAcceptable);
+            pParam[15] = new ReportParameter("pLotNo", info[0].strLotNo);
+            pParam[16] = new ReportParameter("pSealNo", info[0].strSealNo);
+            pParam[17] = new ReportParameter("pReceiverName", info[0].strReceiver);
+            pParam[18] = new ReportParameter("pTime", info[0].strDt.ToString("hh:mm tt"));
+
+            reportViewer.LocalReport.SetParameters(pParam);
+
+            //reportViewer.LocalReport.SetParameters(pDate, pCarrier, pSupplier, pProduct, pIsVehiculeSealed, pIsSealIsLTL, pIsSealNoMatchDoc, pIsDriverInfoRequired,
+            //                    pIsOrderMatchBOL, pIsDamageOdourFree, pIsBCPAllergenFree, pIsProductClean, pIsCFIAApproved, pTemperature, pIsShipmentAcceptable, pLotNo, pSealNo, pReceiverName, pTime);
+
+            return reportViewer;
+        }
+
     }
 }

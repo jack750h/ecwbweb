@@ -11,5 +11,7 @@ namespace Model
         public string LotNo { get; set; }
 
         public string PalletNo { get; set; }
+
+        public decimal NetWeight { get; set; }
     }
 }

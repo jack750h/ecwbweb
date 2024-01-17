@@ -19,18 +19,24 @@
                         <th>
                             @Html.DisplayNameFor(model => model.PalletNo)
                         </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.NetWeight)
+                        </th>
                     </tr>
 
                     @foreach (var item in Model)
                     {
-                        <tr>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.LotNo)
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.PalletNo)
-                            </td>
-                        </tr>
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.LotNo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.PalletNo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NetWeight)
+                    </td>
+                </tr>
                     }
 
                 </table>

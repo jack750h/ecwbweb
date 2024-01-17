@@ -231,7 +231,8 @@ namespace Repository
                         new Bin
                         {
                             LotNo = row["BinNo"].ToString(),
-                            PalletNo = row["PalletNo"].ToString()
+                            PalletNo = row["PalletNo"].ToString(),
+                            NetWeight = Convert.ToDecimal(row["Net"])
                         }
                     );
             }

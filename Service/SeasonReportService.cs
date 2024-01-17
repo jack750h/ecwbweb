@@ -41,5 +41,9 @@ namespace Service
         {
             return repo.GetSeasonShipmentInfo(year);
         }
+        public List<QF26BReport> GetQF26BReport(string lotNo)
+        {
+            return repo.GetQF26BReport(lotNo);
+        }
     }
 }

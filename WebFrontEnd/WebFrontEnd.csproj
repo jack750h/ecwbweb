@@ -306,6 +306,7 @@
     <Content Include="Views\Order\EditItem.cshtml" />
     <Content Include="Views\Production30Pound\PalletLookup.cshtml" />
     <Content Include="Views\Production30Pound\PalletLookupInfo.cshtml" />
+    <Content Include="Views\SeasonReport\ViewQF26BReport.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -332,6 +333,7 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Reports\BinNumberReport.rdlc" />
+    <EmbeddedResource Include="Reports\Frm_QF26B.rdlc" />
     <EmbeddedResource Include="Reports\Production30PoundReport.rdlc" />
     <EmbeddedResource Include="Reports\ProductionTrackerReport.rdlc" />
     <EmbeddedResource Include="Reports\ReceivingScaleReport.rdlc" />

@@ -127,6 +127,50 @@ namespace Repository
             };
         }
 
+        public List<QF26BReport> GetQF26BReport(string lotNo)
+        {
+            List<QF26BReport> info = new List<QF26BReport>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@LotNo", SqlDbType.VarChar, 20, lotNo, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spQF26BReport", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateQF26BInfoObj(row));
+            }
+
+            return info;
+        }
+
+        private static QF26BReport PopulateQF26BInfoObj(DataRow row)
+        {
+            return new QF26BReport
+            {
+                strDt = Convert.ToDateTime(row["RecDateTime"]),
+                strCarrier = row["CarrierName"].ToString(),
+                strSupplier = row["SupplierName"].ToString(),
+                strProduct = row["ProductName"].ToString(),
+                strIsVehiculeSealed = row["isVehiculeSealed"].ToString(),
+                strIsSealIsLTL = row["isSealIsLTL"].ToString(),
+                strIsSealNoMatchDoc = row["isSealNoMatchDoc"].ToString(),
+                strIsDriverInfoRequired = row["isDriverInfoRequired"].ToString(),
+                strIsOrderMatchBOL = row["isOrderMatchBOL"].ToString(),
+                strIsDamageOdourFree = row["isDamageOdourFree"].ToString(),
+                strIsBCPAllergenFree = row["isBCPAllergenFree"].ToString(),
+                strIsProductClean = row["isProductClean"].ToString(),
+                strIsCFIAApproved = row["isCFIAApproved"].ToString(),
+                strTemperature = row["temperature"].ToString(),
+                strIsShipmentAcceptable = row["isShipmentAcceptable"].ToString(),
+                strLotNo = row["LotNo"].ToString(),
+                strSealNo = row["SealNo"].ToString(),
+                strReceiver = ""
+            };
+        }
+
         private static SeasonProductionReport PopulateProductionReportObj(DataRow row)
         {
             SeasonProductionReport info = new SeasonProductionReport
