@@ -14,13 +14,16 @@
                 <table class="table table-striped table-dark table-sm">
                     <tr>
                         <th>
-                            @Html.DisplayNameFor(model => model.LotNo)
+                            @Html.DisplayNameFor(model => model.BinNo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.BinNetWeight)
                         </th>
                         <th>
                             @Html.DisplayNameFor(model => model.PalletNo)
                         </th>
                         <th>
-                            @Html.DisplayNameFor(model => model.NetWeight)
+                            @Html.DisplayNameFor(model => model.PalletNetWeight)
                         </th>
                     </tr>
 
@@ -28,13 +31,16 @@
                     {
                 <tr>
                     <td>
-                        @Html.DisplayFor(modelItem => item.LotNo)
+                        @Html.DisplayFor(modelItem => item.BinNo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.BinNetWeight)
                     </td>
                     <td>
                         @Html.DisplayFor(modelItem => item.PalletNo)
                     </td>
                     <td>
-                        @Html.DisplayFor(modelItem => item.NetWeight)
+                        @Html.DisplayFor(modelItem => item.PalletNetWeight)
                     </td>
                 </tr>
                     }

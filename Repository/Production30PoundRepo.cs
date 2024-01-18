@@ -140,7 +140,7 @@ namespace Repository
                 bins.Add(
                         new Bin
                         {
-                            LotNo = row["BinNo"].ToString().ToUpper(),
+                            BinNo = row["BinNo"].ToString().ToUpper(),
                             PalletNo = row["OrderNo"].ToString()
                         }
                     );

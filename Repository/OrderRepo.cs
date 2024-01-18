@@ -230,9 +230,10 @@ namespace Repository
                 bins.Add(
                         new Bin
                         {
-                            LotNo = row["BinNo"].ToString(),
+                            BinNo = row["BinNo"].ToString(),
+                            BinNetWeight = Convert.ToDecimal(row["BinNet"]),
                             PalletNo = row["PalletNo"].ToString(),
-                            NetWeight = Convert.ToDecimal(row["Net"])
+                            PalletNetWeight = Convert.ToDecimal(row["PalletNet"])
                         }
                     );
             }
