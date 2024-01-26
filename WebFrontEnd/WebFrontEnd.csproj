@@ -332,17 +332,39 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Reports\BinNumberReport.rdlc" />
-    <EmbeddedResource Include="Reports\Frm_QF26B.rdlc" />
-    <EmbeddedResource Include="Reports\Production30PoundReport.rdlc" />
-    <EmbeddedResource Include="Reports\ProductionTrackerReport.rdlc" />
-    <EmbeddedResource Include="Reports\ReceivingScaleReport.rdlc" />
-    <EmbeddedResource Include="Reports\OrderProductionReport.rdlc" />
-    <EmbeddedResource Include="Reports\SeasonGrowersReport.rdlc" />
-    <EmbeddedResource Include="Reports\SeasonProductionReport.rdlc" />
-    <EmbeddedResource Include="Reports\SeasonReceivingReport.rdlc" />
-    <EmbeddedResource Include="Reports\SeasonShipmentReport.rdlc" />
-    <EmbeddedResource Include="Reports\Shipment.rdlc" />
+    <Content Include="Reports\BinNumberReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\Frm_QF26B.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\Production30PoundReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\ProductionTrackerReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\ReceivingScaleReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\OrderProductionReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\SeasonGrowersReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\SeasonProductionReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\SeasonReceivingReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\SeasonShipmentReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\Shipment.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
