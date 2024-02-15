@@ -13,7 +13,7 @@
         <table class="table table-dark table-striped">
             <tr>
                 <th>
-                    @Html.DisplayNameFor(model => model.LotNo)
+                    @Html.DisplayNameFor(model => model.BinNo)
                 </th>
                 <th></th>
             </tr>
@@ -22,10 +22,10 @@
             {
                 <tr>
                     <td>
-                        @Html.DisplayFor(modelItem => item.LotNo)
+                        @Html.DisplayFor(modelItem => item.BinNo)
                     </td>
                     <td>
-                        @Html.ActionLink("Delete", "DeleteBinNoo", new { binNo = item.LotNo, pallet = ViewBag.Pallet }, new { @class = "btn btn-danger" })
+                        @Html.ActionLink("Delete", "DeleteBinNoo", new { binNo = item.BinNo, pallet = ViewBag.Pallet }, new { @class = "btn btn-danger" })
                     </td>
                 </tr>
             }
