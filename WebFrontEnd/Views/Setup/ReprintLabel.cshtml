@@ -1,0 +1,17 @@
+﻿
+@{
+    ViewBag.Title = "Reprint Label";
+}
+
+@using (Html.BeginForm())
+{
+    <div class="card border-dark">
+        <div class="card-body text-center">
+            @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+            <h2>Reprint Label</h2>
+            @Html.TextBox("labelToReprint", null, new { @class = "form-control", placeholder = "Enter Bin or Pallet Number" })
+            <p class="text-danger">@ViewBag.Msg</p>
+            <input type="submit" value="Reprint Label" class="btn btn-dark">
+        </div>
+    </div>
+}

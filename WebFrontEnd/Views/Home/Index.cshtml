@@ -90,14 +90,22 @@
                     <p class="card-text">See pallet information here</p>
                 </div>
             </div>
-            @*<div class="card border-dark text-center">
+            <div class="card border-dark text-center">
                 <div class="card-body">
-                    <i class="fas fa-project-diagram fa-3x"></i>
-                    @Html.ActionLink("Go", "Index", "SeasonReport", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
-                    <h5 class="card-title">Season Reports</h5>
-                    <p class="card-text">View, print, download and export data for the Season.</p>
+                    <i class="fas fa-print fa-3x"></i>
+                    @Html.ActionLink("Go", "ReprintLabel", "Setup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Reprint Labels</h5>
+                    <p class="card-text">Set any label to reprint from here.</p>
                 </div>
-            </div>*@
+            </div>
+            @*<div class="card border-dark text-center">
+            <div class="card-body">
+                <i class="fas fa-project-diagram fa-3x"></i>
+                @Html.ActionLink("Go", "Index", "SeasonReport", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                <h5 class="card-title">Season Reports</h5>
+                <p class="card-text">View, print, download and export data for the Season.</p>
+            </div>
+        </div>*@
         </div>
         <br />
     </div>

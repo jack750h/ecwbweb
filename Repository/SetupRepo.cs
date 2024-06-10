@@ -31,6 +31,16 @@ namespace Repository
             }
         }
 
+        public void Reprint(string labelToReprint)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@Value", SqlDbType.VarChar, 20, labelToReprint, ParameterDirection.Input)
+            };
+
+            db.SendData("spReprintAnything", parms);
+        }
+
         #region Products
         //get products
         public List<Product> GetProducts()

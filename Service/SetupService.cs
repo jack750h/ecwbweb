@@ -22,6 +22,11 @@ namespace Service
             repo.InsertTXMessage(txHead, txStr);
         }
 
+        public void Reprint(string labelToReprint)
+        {
+            repo.Reprint(labelToReprint);
+        }
+
         #region Products
         //get products
         public List<Product> GetProducts()

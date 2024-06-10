@@ -37,6 +37,30 @@ namespace WebFrontEnd.Controllers
             }
         }
 
+        public ActionResult ReprintLabel()
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("Index", "Login");
+
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult ReprintLabel(string labelToReprint)
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("Index", "Login");
+
+            if (string.IsNullOrEmpty(labelToReprint) || string.IsNullOrWhiteSpace(labelToReprint) || labelToReprint.Length > 20)
+            {
+                ViewBag.Msg = "Label to Reprint is required and must not be more than 20 characters!";
+                return View();
+            }
+            service.Reprint(labelToReprint);
+
+            return RedirectToAction("ReprintLabel");
+        }
+
         #region Load To Scales
         public ActionResult LoadSuppliers()
         {
