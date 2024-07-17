@@ -1259,6 +1259,7 @@
                             <TextRun>
                               <Value>View Bin Numbers</Value>
                               <Style>
+                                <FontWeight>Bold</FontWeight>
                                 <TextDecoration>Underline</TextDecoration>
                                 <Color>Blue</Color>
                               </Style>
@@ -1273,7 +1274,7 @@
                       <ActionInfo>
                         <Actions>
                           <Action>
-                            <Hyperlink>="http://advatek.myftp.org/EastCoast/Production30Pound/Production30PoundDetails?palletNo=" + Fields!PalletNo.Value.ToString()</Hyperlink>
+                            <Hyperlink>="https://eastcoastwildblueberries.azurewebsites.net/Production30Pound/Production30PoundDetails?palletNo=" + Fields!PalletNo.Value.ToString()</Hyperlink>
                           </Action>
                         </Actions>
                       </ActionInfo>
@@ -1288,6 +1289,7 @@
                         <PaddingBottom>2pt</PaddingBottom>
                       </Style>
                     </Textbox>
+                    <rd:Selected>true</rd:Selected>
                   </CellContents>
                 </TablixCell>
               </TablixCells>
