@@ -4,7 +4,7 @@
     ViewBag.Title = "EditLot";
 }
 @Html.ActionLink("Back", "ReceivingScale", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
-<h2>Edit Receiving Lot</h2>
+<h2>Edit Receiving Lot: @ViewBag.LotNo</h2> 
 
 
 @using (Html.BeginForm())
@@ -15,7 +15,7 @@
 
 <div class="form-horizontal">
     @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-
+    
     <div class="form-group">
         @Html.LabelFor(model => model.SupplierID, htmlAttributes: new { @class = "control-label col-md-2" })
         <div class="col-md-10">

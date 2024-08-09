@@ -176,6 +176,7 @@ namespace WebFrontEnd.Controllers
             {
                 ViewBag.Supplier = lookupsService.GetAllSuppliers();
                 ViewBag.Carrier = lookupsService.GetAllCarriers();
+                ViewBag.LotNo = lotNumber;
                 return View(service.GetReceivingScaleLotByLotNumber(lotNumber));
             }
         }
@@ -195,7 +196,7 @@ namespace WebFrontEnd.Controllers
                     return View(info);
                 }
 
-                return View("ReceivingScale");
+                return RedirectToAction("ReceivingScale");
             }
         }
 
