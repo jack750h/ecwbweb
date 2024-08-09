@@ -46,5 +46,14 @@ namespace Service
         {
             return repo.GetReceivingScaleInfoBySupplier(supplierID);
         }
+        public ReceivingScale GetReceivingScaleLotByLotNumber(string lotNumber)
+        {
+            return repo.GetReceivingScaleLotByLotNumber(lotNumber);
+        }
+
+        public bool EditLot(ReceivingScale info, int pSupplierID, int pCarrierID)
+        {
+            return repo.EditLot(info, pSupplierID, pCarrierID);
+        }
     }
 }

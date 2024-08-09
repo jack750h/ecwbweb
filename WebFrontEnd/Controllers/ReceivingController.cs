@@ -128,6 +128,77 @@ namespace WebFrontEnd.Controllers
             }
         }
 
+
+        public ActionResult ReceivingScaleEditLot()
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("Index", "Login");
+            }
+            else
+            {
+                return View();
+            }
+        }
+
+        [HttpPost]
+        public ActionResult ReceivingScaleEditLot(string lotNumber)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("Index", "Login");
+            }
+            else
+            {
+                if (string.IsNullOrEmpty(lotNumber))
+                {
+                    ViewBag.Msg = "Lot Number is required.";
+                    return View();
+                }
+                if (lotNumber.Length > 10)
+                {
+                    ViewBag.Msg = "Lot Number is invalid.";
+                    return View();
+                }
+
+
+                return RedirectToAction("ReceivingScaleEditLotPage", new { lotNumber});
+            }
+        }
+
+        public ActionResult ReceivingScaleEditLotPage(string lotNumber)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("Index", "Login");
+            }
+            else
+            {
+                ViewBag.Supplier = lookupsService.GetAllSuppliers();
+                ViewBag.Carrier = lookupsService.GetAllCarriers();
+                return View(service.GetReceivingScaleLotByLotNumber(lotNumber));
+            }
+        }
+
+        [HttpPost]
+        public ActionResult ReceivingScaleEditLotPage(ReceivingScale info, int pSupplierID, int pCarrierID)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("Index", "Login");
+            }
+            else
+            {
+                if (!service.EditLot(info, pSupplierID, pCarrierID))
+                {
+                    ViewBag.Msg = "There was a problem editting this new Lot, please check your connection and try again or contact your system administrator.";
+                    return View(info);
+                }
+
+                return View("ReceivingScale");
+            }
+        }
+
         public ActionResult ReceivingScaleByLotNumber(string lotNumber)
         {
             if (Session["Username"] == null)

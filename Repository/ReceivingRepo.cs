@@ -108,6 +108,20 @@ namespace Repository
             return receivingScales;
         }
 
+        public ReceivingScale GetReceivingScaleLotByLotNumber(string lotNumber)
+        {
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@LotNumber", SqlDbType.VarChar, 10, lotNumber, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetReceivingScaleInfoByLotNumber", parms);
+
+
+            return PopulateReceivingScaleInfoObj(dt.Rows[0]);
+        }
+
         public List<ReceivingScale> GetReceivingScaleInfoBySupplier(int supplierID)
         {
             List<ReceivingScale> receivingScales = new List<ReceivingScale>();
@@ -205,6 +219,18 @@ namespace Repository
                 data.PalletWeight = Convert.ToDecimal(row["PalletWeight"]);
 
             return data;
+        }
+
+        public bool EditLot(ReceivingScale info, int pSupplierID, int pCarrierID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@LotNo", SqlDbType.VarChar, 20, info.LotNo, ParameterDirection.Input),
+                new ParmStruct("@SupplierID", SqlDbType.Int, 0, pSupplierID, ParameterDirection.Input),
+                new ParmStruct("@CarrierID", SqlDbType.Int, 0, pCarrierID, ParameterDirection.Input)
+            };
+
+            return db.SendData("spEditReceivingLot", parms) > 0;
         }
     }
 }

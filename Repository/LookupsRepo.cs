@@ -136,6 +136,27 @@ namespace Repository
             return suppliers;
         }
 
+        public List<Carrier> GetAllCarriers()
+        {
+            List<Carrier> carriers = new List<Carrier>();
+
+            DataTable dt = db.GetData("SELECT * FROM Carrier", null, CommandType.Text);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                carriers.Add(
+                        new Carrier
+                        {
+                            CarrierID = Convert.ToInt32(row["CarrierID"]),
+                            Name = row["Name"].ToString(),
+                            Address = row["Address"].ToString()
+                        }
+                    );
+            }
+
+            return carriers;
+        }
+
         public List<Customer> GetAllCustomers()
         {
             List<Customer> customers = new List<Customer>();

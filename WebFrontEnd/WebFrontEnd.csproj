@@ -310,6 +310,8 @@
     <Content Include="Views\Production30Pound\PalletLookupInfo.cshtml" />
     <Content Include="Views\SeasonReport\ViewQF26BReport.cshtml" />
     <Content Include="Views\Setup\ReprintLabel.cshtml" />
+    <Content Include="Views\Receiving\ReceivingScaleEditLot.cshtml" />
+    <Content Include="Views\Receiving\ReceivingScaleEditLotPage.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

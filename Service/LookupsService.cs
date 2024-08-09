@@ -41,6 +41,11 @@ namespace Service
         {
             return repo.GetAllSuppliers();
         }
+        
+        public List<Carrier> GetAllCarriers()
+        {
+            return repo.GetAllCarriers();
+        }
 
         public int GetProductIDForCode(int productCode)
         {
