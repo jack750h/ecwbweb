@@ -42,6 +42,12 @@
                 @Html.DropDownList("BagID", new SelectList(ViewBag.Bags, "BagID", "BagName"), new { @class = "form-control mb-3 mt-3" })
             </div>
         </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Enabledd, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("Enabled", new SelectList(ViewBag.Enabled, "Enable", "Enable"), new { @class = "form-control" })
+            </div>
+        </div>
 
         <br />
         <div class="text-danger">

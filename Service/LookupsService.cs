@@ -27,6 +27,11 @@ namespace Service
             return repo.GetBagSizes();
         }
 
+        public List<Enabled> GetEnabled()
+        {
+            return repo.GetEnabled();
+        }
+
         public List<Box> GetBoxSizesFromProdCodeName(string strProdCode)
         {
             return repo.GetBoxSizesFromProdCodeName(strProdCode);

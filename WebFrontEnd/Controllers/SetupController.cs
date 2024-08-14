@@ -291,6 +291,7 @@ namespace WebFrontEnd.Controllers
                 ViewBag.UsedIn = lookups.GetUsedInValues();
                 ViewBag.Boxes = lookups.GetBoxSizes();
                 ViewBag.Bags = lookups.GetBagSizes();
+                ViewBag.Enabled = lookups.GetEnabled();
 
                 return View(service.GetProductCode(id));
             }
@@ -387,6 +388,7 @@ namespace WebFrontEnd.Controllers
             }
             else
             {
+                ViewBag.Enabled = lookups.GetEnabled();
                 return View(service.GetBerryGrade(id));
             }
         }

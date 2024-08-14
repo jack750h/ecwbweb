@@ -285,6 +285,28 @@ namespace Repository
             return info;
         }
 
+        public List<Enabled> GetEnabled()
+        {
+            List<Enabled> info = new List<Enabled>();
+
+            //DataTable dt = db.GetData("spGetSuppliers");
+
+            info.Add(PopulateEnabledObj(0));
+            info.Add(PopulateEnabledObj(1));
+
+            //info.RemoveAt(0);
+
+            return info;
+        }
+
+        private Enabled PopulateEnabledObj(int asdf)
+        {
+            return new Enabled
+            {
+                Enable = Convert.ToInt32(asdf),
+            };
+        }
+
         public List<Bag> GetBagSizesFromProdCodeName(string strProdCode)
         {
             List<Bag> info = new List<Bag>();

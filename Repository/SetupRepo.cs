@@ -158,7 +158,8 @@ namespace Repository
                 new ParmStruct("@UsedIn", SqlDbType.Int, 0, item.UsedIn, ParameterDirection.Input),
                 new ParmStruct("@ProductCode", SqlDbType.VarChar, 50, item.ProductCodeName, ParameterDirection.Input),
                 new ParmStruct("@BoxID", SqlDbType.Int, 0, item.BoxID, ParameterDirection.Input),
-                new ParmStruct("@BagID", SqlDbType.Int, 0, item.BagID, ParameterDirection.Input)
+                new ParmStruct("@BagID", SqlDbType.Int, 0, item.BagID, ParameterDirection.Input),
+                new ParmStruct("@Enabled", SqlDbType.Int, 0, item.Enabledd, ParameterDirection.Input)
             };
 
             return db.SendData("spEditProductCode", parms) > 0;
@@ -214,7 +215,8 @@ namespace Repository
             List<ParmStruct> parms = new List<ParmStruct>
             {
                 new ParmStruct("@GradeID", SqlDbType.Int, 0, item.GradeID, ParameterDirection.Input),
-                new ParmStruct("@BerryGrade", SqlDbType.VarChar, 50, item.BerryGradeName, ParameterDirection.Input)
+                new ParmStruct("@BerryGrade", SqlDbType.VarChar, 50, item.BerryGradeName, ParameterDirection.Input),
+                new ParmStruct("@Enabled", SqlDbType.Int, 0, item.Enabled, ParameterDirection.Input)
             };
 
             return db.SendData("spEditBerryGrade", parms) > 0;
