@@ -299,11 +299,33 @@ namespace Repository
             return info;
         }
 
+        public List<Enabled_Y_N> GetEnabled_Y_N()
+        {
+            List<Enabled_Y_N> info = new List<Enabled_Y_N>();
+
+            //DataTable dt = db.GetData("spGetSuppliers");
+
+            info.Add(PopulateEnabled_Y_N_Obj("Y"));
+            info.Add(PopulateEnabled_Y_N_Obj("N"));
+
+            //info.RemoveAt(0);
+
+            return info;
+        }
+
         private Enabled PopulateEnabledObj(int asdf)
         {
             return new Enabled
             {
                 Enable = Convert.ToInt32(asdf),
+            };
+        }
+
+        private Enabled_Y_N PopulateEnabled_Y_N_Obj(string asdf)
+        {
+            return new Enabled_Y_N
+            {
+                Enabledd = asdf,
             };
         }
 

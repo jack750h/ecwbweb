@@ -159,7 +159,7 @@ namespace Repository
                 new ParmStruct("@ProductCode", SqlDbType.VarChar, 50, item.ProductCodeName, ParameterDirection.Input),
                 new ParmStruct("@BoxID", SqlDbType.Int, 0, item.BoxID, ParameterDirection.Input),
                 new ParmStruct("@BagID", SqlDbType.Int, 0, item.BagID, ParameterDirection.Input),
-                new ParmStruct("@Enabled", SqlDbType.Int, 0, item.Enabledd, ParameterDirection.Input)
+                new ParmStruct("@Enabled", SqlDbType.VarChar, 1, item.Enabledd, ParameterDirection.Input)
             };
 
             return db.SendData("spEditProductCode", parms) > 0;

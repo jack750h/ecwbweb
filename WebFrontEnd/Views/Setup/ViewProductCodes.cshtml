@@ -29,9 +29,9 @@
                 <th>
                     @Html.DisplayNameFor(model => model.BagCodeName)
                 </th>
-                @*<th>
-            @Html.DisplayNameFor(model => model.Enabledd)
-        </th>*@
+                <th>
+                    @Html.DisplayNameFor(model => model.Enabledd)
+                </th>
                 <th></th>
             </tr>
 
@@ -56,9 +56,9 @@
             <td>
                 @Html.DisplayFor(modelItem => item.BagCodeName)
             </td>
-            @*<td>
-            @Html.DisplayFor(modelItem => item.Enabledd)
-        </td>*@
+            <td>
+                @Html.DisplayFor(modelItem => item.Enabledd)
+            </td>
             <td>
                 @Html.ActionLink("Edit", "EditProductCode", new { id = item.ID }, new { @class = "btn btn-info" })
             </td>

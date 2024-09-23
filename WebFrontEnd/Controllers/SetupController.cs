@@ -291,8 +291,8 @@ namespace WebFrontEnd.Controllers
                 ViewBag.UsedIn = lookups.GetUsedInValues();
                 ViewBag.Boxes = lookups.GetBoxSizes();
                 ViewBag.Bags = lookups.GetBagSizes();
-                ViewBag.Enabled = lookups.GetEnabled();
-
+                //ViewBag.Enabled = lookups.GetEnabled();
+                ViewBag.Enabled = lookups.GetEnabled_Y_N();
                 return View(service.GetProductCode(id));
             }
         }
@@ -309,6 +309,7 @@ namespace WebFrontEnd.Controllers
                 ViewBag.UsedIn = lookups.GetUsedInValues();
                 ViewBag.Boxes = lookups.GetBoxSizes();
                 ViewBag.Bags = lookups.GetBagSizes();
+                ViewBag.Enabled = lookups.GetEnabled_Y_N();
 
                 if (item.ProductID <= 0)
                 {

@@ -49,6 +49,7 @@
     <Compile Include="Entities\Box.cs" />
     <Compile Include="Entities\ByProductTotals.cs" />
     <Compile Include="Entities\Carrier.cs" />
+    <Compile Include="Entities\Enabled_Y_N.cs" />
     <Compile Include="Entities\Enabled.cs" />
     <Compile Include="Entities\PalletInfo.cs" />
     <Compile Include="Entities\QF26BReport.cs" />

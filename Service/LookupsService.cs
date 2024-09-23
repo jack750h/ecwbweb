@@ -31,6 +31,11 @@ namespace Service
         {
             return repo.GetEnabled();
         }
+        
+        public List<Enabled_Y_N> GetEnabled_Y_N()
+        {
+            return repo.GetEnabled_Y_N();
+        }
 
         public List<Box> GetBoxSizesFromProdCodeName(string strProdCode)
         {
