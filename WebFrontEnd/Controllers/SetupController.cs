@@ -58,7 +58,7 @@ namespace WebFrontEnd.Controllers
             }
             service.Reprint(labelToReprint);
             ViewBag.Msg2 = "Label Print commande has been sent successfully";
-            return RedirectToAction("ReprintLabel", ViewBag.Msg2);
+            return RedirectToAction("ReprintLabel");
         }
 
         #region Load To Scales
