@@ -17,9 +17,9 @@
                 <th>
                     @Html.DisplayNameFor(model => model.BerryGradeName)
                 </th>
-                @*<th>
+                <th>
                     @Html.DisplayNameFor(model => model.Enabled)
-                </th>*@
+                </th>
                 <th></th>
             </tr>
 
@@ -32,9 +32,9 @@
                     <td>
                         @Html.DisplayFor(modelItem => item.BerryGradeName)
                     </td>
-                    @*<td>
+                    <td>
                         @Html.DisplayFor(modelItem => item.Enabled)
-                    </td>*@
+                    </td>
                     <td>
                         @Html.ActionLink("Edit", "EditBerryGrade", new { id = item.GradeID }, new { @class = "btn btn-info" })
                     </td>

@@ -9,6 +9,6 @@ namespace Model
     public class Enabled_Y_N
     {
 
-        public string Enabledd { get; set; }
+        public string Enabled { get; set; }
     }
 }

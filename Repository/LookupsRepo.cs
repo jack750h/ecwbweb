@@ -325,7 +325,7 @@ namespace Repository
         {
             return new Enabled_Y_N
             {
-                Enabledd = asdf,
+                Enabled = asdf,
             };
         }
 

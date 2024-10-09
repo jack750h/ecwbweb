@@ -389,7 +389,8 @@ namespace WebFrontEnd.Controllers
             }
             else
             {
-                ViewBag.Enabled = lookups.GetEnabled();
+                ViewBag.Enabled = lookups.GetEnabled_Y_N();
+
                 return View(service.GetBerryGrade(id));
             }
         }

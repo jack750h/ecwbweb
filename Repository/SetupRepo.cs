@@ -216,7 +216,7 @@ namespace Repository
             {
                 new ParmStruct("@GradeID", SqlDbType.Int, 0, item.GradeID, ParameterDirection.Input),
                 new ParmStruct("@BerryGrade", SqlDbType.VarChar, 50, item.BerryGradeName, ParameterDirection.Input),
-                new ParmStruct("@Enabled", SqlDbType.Int, 0, item.Enabled, ParameterDirection.Input)
+                new ParmStruct("@Enabled", SqlDbType.VarChar, 1, item.Enabled, ParameterDirection.Input)
             };
 
             return db.SendData("spEditBerryGrade", parms) > 0;
