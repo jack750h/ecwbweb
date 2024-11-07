@@ -16,7 +16,7 @@ namespace WebFrontEnd.Controllers
         private readonly Production30PoundService service = new Production30PoundService();
         private List<string> years = new List<string>
         {
-            "2023", "2022", "2021"
+            "2024", "2023", "2022", "2021"
         };
 
         public string GetIPAddress()

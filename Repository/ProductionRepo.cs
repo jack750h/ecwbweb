@@ -140,7 +140,7 @@ namespace Repository
 
             List<ParmStruct> parms = new List<ParmStruct>
             {
-                new ParmStruct("@BinNo", SqlDbType.VarChar, 8, binID, ParameterDirection.Input)
+                new ParmStruct("@BinNo", SqlDbType.VarChar, 20, binID, ParameterDirection.Input)
             };
 
             DataTable dt = db.GetData("spGetByProductInfoByBin", parms);
@@ -299,7 +299,7 @@ namespace Repository
 
             List<ParmStruct> parms = new List<ParmStruct>
             {
-                new ParmStruct("@BinNo", SqlDbType.VarChar, 8, binID, ParameterDirection.Input)
+                new ParmStruct("@BinNo", SqlDbType.VarChar, 20, binID, ParameterDirection.Input)
             };
 
             DataTable dt = db.GetData("spGetProductionTrackerInfoByBin", parms);

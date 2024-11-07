@@ -16,7 +16,7 @@ namespace WebFrontEnd.Controllers
         private readonly LookupsService lookupsService = new LookupsService();
         private List<string> years = new List<string>
         {
-            "2023", "2022", "2021"
+            "2024", "2023", "2022", "2021"
         };
 
         public ActionResult ByProducts()
@@ -167,11 +167,6 @@ namespace WebFrontEnd.Controllers
                 if (string.IsNullOrEmpty(binNo))
                 {
                     ViewBag.Msg = "Bin Number is required.";
-                    return View();
-                }
-                if (binNo.Length != 8)
-                {
-                    ViewBag.Msg = "Bin Number is invalid, must be 8 characters.";
                     return View();
                 }
                 return RedirectToAction("ByProductByBinNo", new { binNo });
