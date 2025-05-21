@@ -346,6 +346,16 @@ namespace Repository
             return db.SendData("spCreateOrder", parms) > 0;
         }
 
+        public bool FlipCompleted(string OrderNo)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@OrderNo", SqlDbType.VarChar, 50, OrderNo, ParameterDirection.Input)
+            };
+
+            return db.SendData("spFlipCompletedOrderStatus", parms) > 0;
+        }
+
         public bool AddNewItem(OrderItem item)
         {
             List<ParmStruct> parms = new List<ParmStruct>

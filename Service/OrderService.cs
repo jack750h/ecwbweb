@@ -70,6 +70,12 @@ namespace Service
         {
             return repo.CreateNewOrder(order, item);
         }
+
+        public bool FlipCompleted(string orderNo)
+        {
+            return repo.FlipCompleted(orderNo);
+        }
+
         public List<Order> GetOrderAndItemForCustomer(string CustomerID) 
         {
             return repo.GetOrderAndItemForCustomer(CustomerID);

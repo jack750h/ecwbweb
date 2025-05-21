@@ -76,6 +76,20 @@ namespace WebFrontEnd.Controllers
             }
         }
 
+
+        public ActionResult FlipCompleted(string orderNo)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("Index", "Login");
+            }
+            else
+            {
+                service.FlipCompleted(orderNo);
+                return View("ViewAllOrders", service.GetAllOrdersAndItems());
+            }
+        }
+
         public ActionResult ViewAllOrderBins()
         {
             if (Session["Username"] == null)
