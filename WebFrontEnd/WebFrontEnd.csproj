@@ -131,6 +131,7 @@
     <Content Include="Content\Images\advatek systems.jpg" />
     <Content Include="Content\Images\advatek systems.png" />
     <Content Include="Content\Images\advatek systemsw.png" />
+    <Content Include="Content\Images\ecwb_logo.png" />
     <Content Include="Content\Images\WhiteTriangle.svg" />
     <Content Include="Content\Site.css" />
     <Content Include="Global.asax" />
@@ -299,6 +300,8 @@
     <Content Include="Views\Setup\ReprintLabel.cshtml" />
     <Content Include="Views\Receiving\ReceivingScaleEditLot.cshtml" />
     <Content Include="Views\Receiving\ReceivingScaleEditLotPage.cshtml" />
+    <Content Include="Views\Shared\_StatusMessage.cshtml" />
+    <Content Include="Views\Shared\_ValidationScriptsPartial.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

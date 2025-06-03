@@ -1,0 +1,38 @@
+﻿@{
+    var error = TempData["Error"] as string;
+    var success = TempData["Success"] as string;
+}
+
+@if (!string.IsNullOrEmpty(error))
+{
+    <div id="errorAlert" class="alert alert-danger alert-dismissible fade show" role="alert">
+        @error
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(success))
+{
+    <div id="successAlert" class="alert alert-success alert-dismissible fade show" role="alert">
+        @success
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<script>
+    var errorAlert = document.getElementById('errorAlert');
+    if (errorAlert) {
+        setTimeout(function () {
+            var bootstrapAlert = new bootstrap.Alert(errorAlert);
+            bootstrapAlert.close();
+        }, 3000);
+    }
+
+    var successAlert = document.getElementById('successAlert');
+    if (successAlert) {
+        setTimeout(function () {
+            var bootstrapAlert = new bootstrap.Alert(successAlert);
+            bootstrapAlert.close();
+        }, 3000);
+    }
+</script>

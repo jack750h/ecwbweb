@@ -2,16 +2,18 @@
 @{
     ViewBag.Title = "Login";
 }
-<div class="card border-dark">
-    <div class="card-body">
-        <h2>Login</h2>
-        <br />
+<div class="card">
+    <div class="card-body text-center">
+        <span class="card d-inline-block my-4" style="background-color: white;">
+            <img src="~/Content/Images/ecwb_logo.png" width="300" />
+        </span>
+
         @using (Html.BeginForm("Index", "Login", FormMethod.Post))
         {
             <div class="container">
                 <div class="row">
                     <div class="col">
-                        <div class="card border-dark">
+                        <div class="card">
                             <div class="card-body text-center">
                                 <div class="input-group mb-3">
                                     <span class="input-group-text" id="basic-addon1"><i class="fas fa-user"></i></span>
@@ -27,10 +29,11 @@
                                     @ViewBag.Msg
                                 </div>
 
-                                <input class="btn btn-dark" type="submit" value="Let me in!">
+                                <button class="btn btn-dark" type="submit">
+                                    <i class="fas fa-sign-in-alt me-2"></i> Login
+                                </button>                            
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
