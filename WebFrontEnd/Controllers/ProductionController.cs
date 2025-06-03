@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Net;
 using System.Web;
 using System.Web.Mvc;
 
@@ -19,20 +20,6 @@ namespace WebFrontEnd.Controllers
             "2024", "2023", "2022", "2021"
         };
 
-        public ActionResult DeleteProductionRecord(int productionID)
-        {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                service.DeleteProductionRecord(productionID, (string)Session["Username"]);
-
-                return RedirectToAction("ProductionTracker");
-            }
-        }
-
         public ActionResult ProductionTracker()
         {
             if (Session["Username"] == null)
@@ -44,7 +31,23 @@ namespace WebFrontEnd.Controllers
                 List<ProductionTracker> productionTrackerInfo = service.GetProductionTrackerInfo();
                 ViewBag.Count = productionTrackerInfo.Count;
                 ViewBag.ReportViewer = GenerateProductionTrackerReport(productionTrackerInfo);
-                return View("ProductionTrackerReport");
+                return View("ProductionTrackerReport", productionTrackerInfo);
+            }
+        }
+
+        public ActionResult DeleteProductionTrackerInfo(int productionID)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("Index", "Login");
+            }
+            else
+            {
+                service.DeleteProductionTrackerInfo(productionID, 
+                    (string)Session["Username"], 
+                    IpAddressHelper.NormalizeToIPv4(Request.UserHostAddress));
+
+                return RedirectToAction("ProductionTracker");
             }
         }
 

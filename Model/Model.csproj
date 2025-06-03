@@ -80,6 +80,7 @@
     <Compile Include="Entities\Trailer.cs" />
     <Compile Include="Entities\TrailerNumber.cs" />
     <Compile Include="Entities\ViewModel.cs" />
+    <Compile Include="Helpers.cs" />
     <Compile Include="ValidationError.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

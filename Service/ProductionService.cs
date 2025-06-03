@@ -17,9 +17,9 @@ namespace Service
             repo = new ProductionRepo();
         }
 
-        public bool DeleteProductionRecord(int productionID, string username)
+        public bool DeleteProductionTrackerInfo(int productionID, string username, string ip)
         {
-            return repo.DeleteProductionRecord(productionID, username);
+            return repo.DeleteProductionTrackerInfo(productionID, username, ip);
         }
 
         #region By-Product

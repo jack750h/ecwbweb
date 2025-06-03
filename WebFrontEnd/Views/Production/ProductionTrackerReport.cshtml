@@ -1,4 +1,6 @@
-﻿@using ReportViewerForMvc;
+﻿@model List<Model.ProductionTracker>
+@using ReportViewerForMvc;
+
 @{
     ViewBag.Title = "Production Tracker Report";
 }
@@ -56,10 +58,37 @@
     </div>
 </div>
 <br />
-@if ((int)ViewBag.Count > 0)
+
+@if (ViewBag.Count > 0)
 {
-    <div class="text-center">
-        @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
+    <div class="d-flex align-items-end" style="min-height: 45vh;">
+        <!-- LEFT: Delete buttons at the bottom -->
+        <div style="width: 5%; min-width: 50px; padding-right: 10px;" class="d-flex align-items-end">
+            <div class="w-100">
+<table class="table table-bordered table-sm mb-0" style="border-collapse: separate; border-spacing: 0 1.6rem;">
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td class="text-center border border-dark">
+                    @using (Html.BeginForm("DeleteProductionTrackerInfo", "Production", new { productionID = item.ProductionID }, FormMethod.Post))
+                    {
+                        <button type="submit" class="btn btn-sm btn-danger" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    }
+                </td>
+            </tr>
+        }
+</table>
+            </div>
+        </div>
+
+        <!-- RIGHT: ReportViewer -->
+        <div class="flex-grow-1 text-center">
+            @Html.ReportViewer(
+                ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer,
+                new { @style = "height:60vh;width:100%;background-color:white;" })
+        </div>
     </div>
 }
 else
