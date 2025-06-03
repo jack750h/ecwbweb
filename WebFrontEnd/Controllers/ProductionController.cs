@@ -87,7 +87,7 @@ namespace WebFrontEnd.Controllers
                     List<ProductionTracker> productionInfo = service.GetProductionTrackerInfoByBin(binNo);
                     ViewBag.Count = productionInfo.Count;
                     ViewBag.ReportViewer = GenerateProductionTrackerReport(productionInfo);
-                    return View("ProductionTrackerReport");
+                    return View("ProductionTrackerReport", productionInfo);
                 }
                 catch (SqlException ex)
                 {
@@ -136,7 +136,7 @@ namespace WebFrontEnd.Controllers
                 List<ProductionTracker> productionTrackerInfo = service.GetProductionTrackerInfoByCust(customerID);
                 ViewBag.Count = productionTrackerInfo.Count;
                 ViewBag.ReportViewer = GenerateProductionTrackerReport(productionTrackerInfo);
-                return View("ProductionTrackerReport");
+                return View("ProductionTrackerReport", productionTrackerInfo);
             }
         }
 
@@ -202,7 +202,7 @@ namespace WebFrontEnd.Controllers
                 List<ProductionTracker> productionTrackerInfo = service.GetProductionTrackerInfoByDates(startDate, endDate);
                 ViewBag.Count = productionTrackerInfo.Count;
                 ViewBag.ReportViewer = GenerateProductionTrackerReport(productionTrackerInfo);
-                return View("ProductionTrackerReport");
+                return View("ProductionTrackerReport", productionTrackerInfo);
             }
         }
 
@@ -252,7 +252,7 @@ namespace WebFrontEnd.Controllers
                 List<ProductionTracker> productionTrackerInfo = service.GetProductionTrackerInfoByLotNumber(lotNumber);
                 ViewBag.Count = productionTrackerInfo.Count;
                 ViewBag.ReportViewer = GenerateProductionTrackerReport(productionTrackerInfo);
-                return View("ProductionTrackerReport");
+                return View("ProductionTrackerReport", productionTrackerInfo);
             }
         }
 

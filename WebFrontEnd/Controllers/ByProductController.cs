@@ -30,7 +30,7 @@ namespace WebFrontEnd.Controllers
                 List<ProductionTracker> productionTrackerInfo = service.GetByProductInfo();
                 ViewBag.Count = productionTrackerInfo.Count;
                 ViewBag.ReportViewer = GenerateByProductReport(productionTrackerInfo);
-                return View("ByProductReport");
+                return View("ByProductReport", productionTrackerInfo);
             }
         }
 
@@ -77,10 +77,27 @@ namespace WebFrontEnd.Controllers
             }
             else
             {
+                ViewBag.LotNumber = lotNumber;
                 List<ProductionTracker> productionTrackerInfo = service.GetByProductInfoByLotNumber(lotNumber);
                 ViewBag.Count = productionTrackerInfo.Count;
                 ViewBag.ReportViewer = GenerateByProductReport(productionTrackerInfo);
-                return View("ByProductReport");
+                return View("ByProductReport", productionTrackerInfo);
+            }
+        }
+
+        public ActionResult DeleteProductionTrackerInfo(int productionID, string lotNumber)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("Index", "Login");
+            }
+            else
+            {
+                service.DeleteProductionTrackerInfo(productionID,
+                    (string)Session["Username"],
+                    IpAddressHelper.NormalizeToIPv4(Request.UserHostAddress));
+
+                return RedirectToAction("ByProductReport", new { lotNumber });
             }
         }
 
