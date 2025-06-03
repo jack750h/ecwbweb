@@ -82,11 +82,21 @@
                     @Html.ActionLink("Delete", "DeleteOrder", new { orderNo = item.OrderNo }, new { @class = "btn btn-danger" })
                     @if (item.OrderCompleted.ToLower() == "n")
                     {
-                        @Html.ActionLink("Mark as Complete", "FlipCompleted", new { orderNo = item.OrderNo }, new { @class = "btn btn-success" })
+                        <a href="@Url.Action("FlipCompleted", new { orderNo = item.OrderNo })"
+                           class="btn btn-sm btn-success"
+                           title="Mark as Complete"
+                           data-toggle="tooltip">
+                            <i class="fas fa-check"></i>
+                        </a>
                     }
                     else
                     {
-                        @Html.ActionLink("Mark as Incomplete", "FlipCompleted", new { orderNo = item.OrderNo }, new { @class = "btn btn-danger" })
+                        <a href="@Url.Action("FlipCompleted", new { orderNo = item.OrderNo })"
+                           class="btn btn-sm btn-danger"
+                           title="Mark as Incomplete"
+                           data-toggle="tooltip">
+                            <i class="fas fa-ban"></i>
+                        </a>
                     }
                 </td>
             </tr>
