@@ -7,210 +7,306 @@
 <div class="card border-dark">
     <div class="card-body">
         @Html.ActionLink("Back", "ViewAllOrders", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
-        <h2>Order Details</h2>
-        <br />
+        <h2>Order Details / Edit</h2>
 
-        <div>
-            <dl class="dl-horizontal">
-                <dt>
-                    @Html.DisplayNameFor(model => model.OrderNo)
-                </dt>
+        <form action="OrderDetails" method="post">
 
-                <dd>
-                    @Html.DisplayFor(model => model.OrderNo)
-                </dd>
+            <div class="form-horizontal">
+                <h4>@Model.OrderNo for @Model.Customer</h4>
+                <hr />
 
-                <dt>
-                    @Html.DisplayNameFor(model => model.SemiLotCode)
-                </dt>
+                @Html.HiddenFor(model => model.OrderID)
+                @Html.HiddenFor(model => model.OrderCompleted)
+                @Html.HiddenFor(model => model.CreatedDate)
 
-                <dd>
-                    @Html.DisplayFor(model => model.SemiLotCode)
-                </dd>
+                @Html.HiddenFor(model => model.OrderNo)
+                @Html.HiddenFor(model => model.SemiLotCode)
+                @Html.HiddenFor(model => model.OrderBatch)
 
-                <dt>
-                    @Html.DisplayNameFor(model => model.OrderBatch)
-                </dt>
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
 
-                <dd>
-                    @Html.DisplayFor(model => model.OrderBatch)
-                </dd>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.OrderNo, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.OrderNo, new { htmlAttributes = new { @class = "form-control", @disabled = true } })
+                        @Html.ValidationMessageFor(model => model.OrderNo, "", new { @class = "text-danger" })
+                    </div>
+                </div>
 
-                <dt>
-                    @Html.DisplayNameFor(model => model.Customer)
-                </dt>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.SemiLotCode, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.SemiLotCode, new { htmlAttributes = new { @class = "form-control", @disabled = true } })
+                        @Html.ValidationMessageFor(model => model.SemiLotCode, "", new { @class = "text-danger" })
+                    </div>
+                </div>
 
-                <dd>
-                    @Html.DisplayFor(model => model.Customer)
-                </dd>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.OrderBatch, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.OrderBatch, new { htmlAttributes = new { @class = "form-control", @disabled = true } })
+                        @Html.ValidationMessageFor(model => model.OrderBatch, "", new { @class = "text-danger" })
+                    </div>
+                </div>
 
-                <dt>
-                    @Html.DisplayNameFor(model => model.ProductionDate)
-                </dt>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Customer, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownListFor(model => model.CustomerID, new SelectList(ViewBag.Customers, "CustomerID", "CustomerName"), new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Customer, "", new { @class = "text-danger" })
+                    </div>
+                </div>
 
-                <dd>
-                    @Html.DisplayFor(model => model.ProductionDate)
-                </dd>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ProductionDate, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.ProductionDate, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.ProductionDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
 
-                <dt>
-                    @Html.DisplayNameFor(model => model.BestBeforeDate)
-                </dt>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.BestBeforeDate, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.BestBeforeDate, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.BestBeforeDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
 
-                <dd>
-                    @Html.DisplayFor(model => model.BestBeforeDate)
-                </dd>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.OrderCompleted, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.OrderCompleted, new { htmlAttributes = new { @class = "form-control", @disabled = true } })
+                        @Html.ValidationMessageFor(model => model.OrderCompleted, "", new { @class = "text-danger" })
+                    </div>
+                </div>
 
-                <dt>
-                    @Html.DisplayNameFor(model => model.OrderCompleted)
-                </dt>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.CreatedDate, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.CreatedDate, new { htmlAttributes = new { @class = "form-control", @disabled = true } })
+                        @Html.ValidationMessageFor(model => model.CreatedDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Notes, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Notes, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Notes, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group mb-2">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Save" class="btn btn-primary" />
+                    </div>
+                </div>
+            </div>
+
+        </form>
+
+            @*<div>
+                <dl class="dl-horizontal">
+                    <dt>
+                        @Html.DisplayNameFor(model => model.OrderNo)
+                    </dt>
+
+                    <dd>
+                        @Html.DisplayFor(model => model.OrderNo)
+                    </dd>
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.SemiLotCode)
+                    </dt>
+
+                    <dd>
+                        @Html.DisplayFor(model => model.SemiLotCode)
+                    </dd>
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.OrderBatch)
+                    </dt>
+
+                    <dd>
+                        @Html.DisplayFor(model => model.OrderBatch)
+                    </dd>
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Customer)
+                    </dt>
+
+                    <dd>
+                        @Html.DisplayFor(model => model.Customer)
+                    </dd>
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.ProductionDate)
+                    </dt>
+
+                    <dd>
+                        @Html.DisplayFor(model => model.ProductionDate)
+                    </dd>
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.BestBeforeDate)
+                    </dt>
+
+                    <dd>
+                        @Html.DisplayFor(model => model.BestBeforeDate)
+                    </dd>
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.OrderCompleted)
+                    </dt>
+
+                    @if (Model.OrderCompleted.ToLower() == "n")
+                    {
+                        <dd>
+                            No
+                        </dd>
+                    }
+                    else
+                    {
+                        <dd>
+                            Yes
+                        </dd>
+                    }
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.CreatedDate)
+                    </dt>
+
+                    <dd>
+                        @Html.DisplayFor(model => model.CreatedDate)
+                    </dd>
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Notes)
+                    </dt>
+
+                    <dd>
+                        @Html.DisplayFor(model => model.Notes)
+                    </dd>
+                </dl>
+
+                <br /><br />*@
 
                 @if (Model.OrderCompleted.ToLower() == "n")
                 {
-                    <dd>
-                        No
-                    </dd>
-                }
-                else
-                {
-                    <dd>
-                        Yes
-                    </dd>
+                    @Html.ActionLink("Add Item", "AddNewItem", new { orderNo = Model.OrderNo, orderBatch = Model.OrderBatch }, new { @class = "btn btn-info mb-3" })
                 }
 
-                <dt>
-                    @Html.DisplayNameFor(model => model.CreatedDate)
-                </dt>
+                <br />
 
-                <dd>
-                    @Html.DisplayFor(model => model.CreatedDate)
-                </dd>
+                <table class="table table-striped table-dark table-sm">
+                    <tr>
+                        <th>
+                            Order Number
+                        </th>
+                        <th>
+                            Order Batch
+                        </th>
+                        <th>
+                            Product
+                        </th>
+                        <th>
+                            Product Code
+                        </th>
+                        <th>
+                            Product Grade
+                        </th>
+                        <th>
+                            Box Size
+                        </th>
+                        <th>
+                            Bag Size
+                        </th>
+                        <th>
+                            Cases per Pallet
+                        </th>
+                        <th>
+                            Total Cases
+                        </th>
+                        <th>
+                            Customer Item Code
+                        </th>
+                        <th>
+                            Customer Material Description
+                        </th>
+                        <th>
+                            Item Completed?
+                        </th>
+                        <th>
+                            Date Created
+                        </th>
+                        <th></th>
 
-                <dt>
-                    @Html.DisplayNameFor(model => model.Notes)
-                </dt>
+                    </tr>
 
-                <dd>
-                    @Html.DisplayFor(model => model.Notes)
-                </dd>
-            </dl>
-            
-            <br /><br />
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.OrderNo)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.OrderBatch)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Product)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ProductCodeName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ProductGradeName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.BoxSizeName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.BagSizeName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CasesPerPallet)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TotalCassesQty)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CustomerItemCode)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CustomerMaterialDescription)
+                            </td>
+                            @if (item.ItemCompleted.ToLower() == "n")
+                            {
+                                <td>
+                                    No
+                                </td>
+                            }
+                            else
+                            {
+                                <td>
+                                    Yes
+                                </td>
+                            }
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CreatedDate)
+                            </td>
+                            @*<td width="100">
+                                @Html.ActionLink("Edit Item", "EditItem", new { OrderNo = item.OrderNo, ProdCodeID = item.ProductCode }, new { @class = "btn btn-info" })
+                            </td>*@
+                            <td width="100">
+                                @Html.ActionLink("Delete", "DeleteItem", new { OrderNo = item.OrderNo, ProdCodeID = item.ProductCode }, new { @class = "btn btn-danger" })
+                            </td>
 
-            @if(Model.OrderCompleted.ToLower() == "n")
-            {
-                @Html.ActionLink("Add Item", "AddNewItem", new { orderNo = Model.OrderNo, orderBatch = Model.OrderBatch }, new { @class="btn btn-info mb-3" })
-            }
+                        </tr>
+                    }
 
-            <br />
+                </table>
 
-            <table class="table table-striped table-dark table-sm">
-                <tr>
-                    <th>
-                        Order Number
-                    </th>
-                    <th>
-                        Order Batch
-                    </th>
-                    <th>
-                        Product
-                    </th>
-                    <th>
-                        Product Code
-                    </th>
-                    <th>
-                        Product Grade
-                    </th>
-                    <th>
-                        BoxSize
-                    </th>
-                    <th>
-                        BoagSize
-                    </th>
-                    <th>
-                        Cases Per Pallet
-                    </th>
-                    <th>
-                        Total Cases
-                    </th>
-                    <th>
-                        Customer Item Code
-                    </th>
-                    <th>
-                        Customer Material Description
-                    </th>
-                    <th>
-                        Item Completed?
-                    </th>
-                    <th>
-                        Date Created
-                    </th>
-                    <th></th>
-
-                </tr>
-
-                @foreach (var item in Model.OrderItems)
-                {
-            <tr>
-                <td>
-                    @Html.DisplayFor(modelItem => item.OrderNo)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.OrderBatch)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Product)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.ProductCodeName)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.ProductGradeName)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.BoxSizeName)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.BagSizeName)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.CasesPerPallet)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.TotalCassesQty)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.CustomerItemCode)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.CustomerMaterialDescription)
-                </td>
-                @if (item.ItemCompleted.ToLower() == "n")
-                {
-                    <td>
-                        No
-                    </td>
-                }
-                else
-                {
-                    <td>
-                        Yes
-                    </td>
-                }
-                <td>
-                    @Html.DisplayFor(modelItem => item.CreatedDate)
-                </td>
-                @*<td width="100">
-            @Html.ActionLink("Edit Item", "EditItem", new { OrderNo = item.OrderNo, ProdCodeID = item.ProductCode }, new { @class = "btn btn-info" })
-        </td>*@
-                <td width="100">
-                    @Html.ActionLink("Delete", "DeleteItem", new { OrderNo = item.OrderNo, ProdCodeID = item.ProductCode }, new { @class = "btn btn-danger" })
-                </td>
-
-            </tr>
-                }
-
-            </table>
-
+            </div>
         </div>
     </div>
-</div>

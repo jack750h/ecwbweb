@@ -75,7 +75,7 @@
                     @Html.DisplayFor(modelItem => item.CreatedDate)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.BestBeforeDate)
+                    @Html.DisplayFor(modelItem => item.Notes)
                 </td>
                 <td>
                     <div class="d-flex flex-row gap-1">
@@ -99,9 +99,9 @@
                         }
                         <a href="@Url.Action("OrderDetails", new { orderNo = item.OrderNo })"
                            class="btn btn-sm btn-warning"
-                           title="Order Details"
+                           title="Order Details / Edit"
                            data-toggle="tooltip">
-                            <i class="fas fa-align-justify"></i>
+                            <i class="fa-solid fa-pen-to-square"></i>
                         </a>
                         <a href="@Url.Action("DeleteOrder", new { orderNo = item.OrderNo })"
                            class="btn btn-sm btn-danger"

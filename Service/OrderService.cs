@@ -85,9 +85,14 @@ namespace Service
             return repo.GetOrderAndItemForCompletedOrNot(CompletedID);
         }
 
-        public bool DeleteOrderItem(string orderNo, string prodCodeID)
+        public bool DeleteOrder(string orderNo, string username)
         {
-            return repo.DeleteOrderItem(orderNo, prodCodeID);
+            return repo.DeleteOrder(orderNo, username);
+        }
+
+        public bool DeleteOrderItem(string orderNo, string prodCodeID, string username)
+        {
+            return repo.DeleteOrderItem(orderNo, prodCodeID, username);
         }
 
         #endregion

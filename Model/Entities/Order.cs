@@ -28,11 +28,13 @@ namespace Model
         public string Customer { get; set; }
 
         [Display(Name = "Production Date")]
-        [DisplayFormat(DataFormatString = "{0:MMMM dd, yyyy}")]
+        //[DisplayFormat(DataFormatString = "{0:MMMM dd, yyyy}")]
+        [DataType(DataType.Date)]
         public DateTime? ProductionDate { get; set; }
 
         [Display(Name = "Best Before Date")]
-        [DisplayFormat(DataFormatString = "{0:MMMM dd, yyyy}")]
+        //[DisplayFormat(DataFormatString = "{0:MMMM dd, yyyy}")]
+        [DataType(DataType.Date)]
         public DateTime BestBeforeDate { get; set; }
 
         [Display(Name = "Order Completed?")]

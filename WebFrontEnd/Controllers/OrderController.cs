@@ -72,7 +72,30 @@ namespace WebFrontEnd.Controllers
             }
             else
             {
+                ViewBag.Customers = lookupsService.GetCustomers();
                 return View(service.GetOrderDetails(orderNo));
+            }
+        }
+
+        [HttpPost]
+        public ActionResult OrderDetails(Order order)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("Index", "Login");
+            }
+            else
+            {
+                if (ModelState.IsValid)
+                {
+                    Customer customer = lookupsService.GetCustomersByCustomerID(order.CustomerID.ToString())[0];
+
+                    return RedirectToAction("ViewAllOrders");
+                }
+                else
+                {
+                    return View(order);
+                }
             }
         }
 
@@ -730,6 +753,20 @@ namespace WebFrontEnd.Controllers
             }
         }
 
+        public ActionResult DeleteOrder(string orderNo)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("Index", "Login");
+            }
+            else
+            {
+                service.DeleteOrder(orderNo, Session["Username"].ToString());
+
+                return View("ViewAllOrders", service.GetAllOrdersAndItems());
+            }
+        }
+
         public ActionResult DeleteItem(string OrderNo, string ProdCodeID)
         {
             if (Session["Username"] == null)
@@ -738,8 +775,9 @@ namespace WebFrontEnd.Controllers
             }
             else
             {
-                service.DeleteOrderItem(OrderNo, ProdCodeID);
+                service.DeleteOrderItem(OrderNo, ProdCodeID, Session["Username"].ToString());
 
+                ViewBag.Customers = lookupsService.GetCustomers();
                 return View("OrderDetails", service.GetOrderDetails(OrderNo));
             }
         }

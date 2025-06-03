@@ -422,12 +422,24 @@ namespace Repository
             };
         }
 
-        public bool DeleteOrderItem(string orderNo, string prodCodeID)
+        public bool DeleteOrder(string orderNo, string username)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@OrderNo", SqlDbType.VarChar, 20, orderNo, ParameterDirection.Input),
+                new ParmStruct("@Username", SqlDbType.VarChar, 255, username, ParameterDirection.Input),
+            };
+
+            return db.SendData("spDeleteOrder", parms) > 0;
+        }
+
+        public bool DeleteOrderItem(string orderNo, string prodCodeID, string username)
         {
             List<ParmStruct> parms = new List<ParmStruct>
              {
-                 new ParmStruct("@OrderNo", SqlDbType.VarChar, 200, orderNo, ParameterDirection.Input),
-                 new ParmStruct("@ProdCodeID", SqlDbType.VarChar, 18, prodCodeID, ParameterDirection.Input)
+                 new ParmStruct("@OrderNo", SqlDbType.VarChar, 20, orderNo, ParameterDirection.Input),
+                 new ParmStruct("@ProdCodeID", SqlDbType.VarChar, 18, prodCodeID, ParameterDirection.Input),
+                 new ParmStruct("@Username", SqlDbType.VarChar, 255, username, ParameterDirection.Input)
              };
 
             return db.SendData("spDeleteItemToOrder", parms) > 0;
