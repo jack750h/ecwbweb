@@ -39,7 +39,6 @@
                         @Html.DisplayNameFor(model => model.Notes)
                     </th>
                     <th></th>
-                    <th></th>
                 </tr>
 
                 @foreach (var item in Model)
@@ -80,9 +79,7 @@
                 </td>
                 <td>
                     @Html.ActionLink("Details", "OrderDetails", new { orderNo = item.OrderNo }, new { @class = "btn btn-warning" })
-                    @Html.ActionLink("Delete", "DeleteOrder", new { orderNo = item.OrderNo}, new { @class = "btn btn-danger" })
-                </td>
-                <td>
+                    @Html.ActionLink("Delete", "DeleteOrder", new { orderNo = item.OrderNo }, new { @class = "btn btn-danger" })
                     @if (item.OrderCompleted.ToLower() == "n")
                     {
                         @Html.ActionLink("Mark as Complete", "FlipCompleted", new { orderNo = item.OrderNo }, new { @class = "btn btn-success" })
