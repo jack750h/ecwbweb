@@ -80,9 +80,17 @@
                 </td>
                 <td>
                     @Html.ActionLink("Details", "OrderDetails", new { orderNo = item.OrderNo }, new { @class = "btn btn-warning" })
+                    @Html.ActionLink("Delete", "DeleteOrder", new { orderNo = item.OrderNo}, new { @class = "btn btn-danger" })
                 </td>
                 <td>
-                    @Html.ActionLink("Flip Completed", "FlipCompleted", new { orderNo = item.OrderNo }, new { @class = "btn btn-warning" })
+                    @if (item.OrderCompleted.ToLower() == "n")
+                    {
+                        @Html.ActionLink("Mark as Complete", "FlipCompleted", new { orderNo = item.OrderNo }, new { @class = "btn btn-success" })
+                    }
+                    else
+                    {
+                        @Html.ActionLink("Mark as Incomplete", "FlipCompleted", new { orderNo = item.OrderNo }, new { @class = "btn btn-danger" })
+                    }
                 </td>
             </tr>
                 }
