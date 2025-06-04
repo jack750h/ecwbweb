@@ -61,33 +61,34 @@
 
 @if (ViewBag.Count > 0)
 {
-    <div class="d-flex align-items-end" style="min-height: 45vh;">
+    <div class="d-flex align-items-end">
         <!-- LEFT: Delete buttons at the bottom -->
         <div style="width: 5%; min-width: 50px; padding-right: 10px;" class="d-flex align-items-end">
             <div class="w-100">
-<table class="table table-bordered table-sm mb-0" style="border-collapse: separate; border-spacing: 0 1.6rem;">
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td class="text-center border border-dark">
-                    @using (Html.BeginForm("DeleteProductionTrackerInfo", "Production", new { productionID = item.ProductionID }, FormMethod.Post))
+                <table id="table-trash" class="table-sm" style="border: none; display:none; margin-bottom:2em">
+                    @foreach (var item in Model)
                     {
-                        <button type="submit" class="btn btn-sm btn-danger" title="Delete">
-                            <i class="fas fa-trash"></i>
-                        </button>
+                        <tr>
+                            <td class="text-center">
+                                @using (Html.BeginForm("DeleteProductionTrackerInfo", "Production",
+                                    new { productionID = item.ProductionID }, FormMethod.Post))
+                                {
+                                    <button type="submit" class="btn btn-sm btn-danger" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                }
+                            </td>
+                        </tr>
                     }
-                </td>
-            </tr>
-        }
-</table>
+                </table>
             </div>
         </div>
 
         <!-- RIGHT: ReportViewer -->
-        <div class="flex-grow-1 text-center">
+        <div class="flex-grow-1 text-center" id="report-viewer-container">
             @Html.ReportViewer(
-                ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer,
-                new { @style = "height:60vh;width:100%;background-color:white;" })
+            ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer,
+            new { @style = "height:60vh;width:100%;background-color:white;" })
         </div>
     </div>
 }
@@ -98,4 +99,35 @@ else
             <h3>There are no results.</h3>
         </div>
     </div>
+}
+
+@section Scripts {
+    <script>
+        // JavaScript to dynamically calculate row spacing based on ReportViewer height
+        window.onload = function () {
+            var reportViewerContainer = document.getElementById("report-viewer-container");
+
+            if (reportViewerContainer) {
+                // Get the height of the ReportViewer container
+                var reportViewerHeight = reportViewerContainer.clientHeight;
+                console.log("ReportViewer Height: ", reportViewerHeight);  // Log height
+
+                var rowSpacing = (reportViewerHeight * 0.004) + 'rem'; // 4% of ReportViewer height
+                console.log("Row Spacing (4% of height): ", rowSpacing); // Log calculated row spacing
+
+                var cells = document.querySelectorAll("td");  // Select all <td> elements
+
+                cells.forEach(function (cell, index) {
+                    // Apply padding-bottom to each <td> using setProperty for !important
+                    cell.style.setProperty("padding-top", rowSpacing);
+                    console.log("Cell " + index + " padding-top applied: ", rowSpacing);  // Log each cell's padding
+                });
+
+                var trashTable = document.getElementById('table-trash');
+                if (trashTable) {
+                    trashTable.style.display = "block";  // Make the table visible
+                }
+            }
+        };
+    </script>
 }
