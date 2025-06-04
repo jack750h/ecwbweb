@@ -24,6 +24,7 @@
                         @Html.LabelFor(model => model.ProductID, htmlAttributes: new { @class = "control-label col-md-2" })
                         <div class="col-md-10">
                             @Html.DropDownList("ProductID", new SelectList(ViewBag.Products, "ProductID", "EnglishTitle"), new { @class = "form-control mb-3 mt-3", id = "ProdDropdown" })
+                            @Html.ValidationMessageFor(model => model.ProductID, "", new { @class = "text-danger" })
                         </div>
                     </div>
 
@@ -31,6 +32,7 @@
                         @Html.LabelFor(model => model.ProductCode, htmlAttributes: new { @class = "control-label col-md-2" })
                         <div class="col-md-10">
                             @Html.DropDownList("ProductCode", new SelectList(ViewBag.ProductCodes, "ProductID", "ProductCodeName"), new { @class = "form-control mb-3 mt-3", onchange = "doValidate(event)", id = "ProdCodeDropdown" })
+                            @Html.ValidationMessageFor(model => model.ProductCode, "", new { @class = "text-danger" })
                         </div>
                     </div>
 
@@ -38,6 +40,7 @@
                         @Html.LabelFor(model => model.ProductGrade, htmlAttributes: new { @class = "control-label col-md-2" })
                         <div class="col-md-10">
                             @Html.DropDownList("ProductGrade", new SelectList(ViewBag.ProductGrades, "GradeID", "BerryGradeName"), new { @class = "form-control mb-3 mt-3", id = "GradeDropdown" })
+                            @Html.ValidationMessageFor(model => model.ProductGrade, "", new { @class = "text-danger" })
                         </div>
                     </div>
 
@@ -45,6 +48,7 @@
                         @Html.LabelFor(model => model.BoxSize, htmlAttributes: new { @class = "control-label col-md-2" })
                         <div class="col-md-10">
                             @Html.DropDownList("BoxSize", new SelectList(ViewBag.BoxSizes, "BoxID", "BoxName"), new { @class = "form-control mb-3" })
+                            @Html.ValidationMessageFor(model => model.BoxSize, "", new { @class = "text-danger" })
                         </div>
                     </div>
 
@@ -52,6 +56,7 @@
                         @Html.LabelFor(model => model.BagSize, htmlAttributes: new { @class = "control-label col-md-2" })
                         <div class="col-md-10">
                             @Html.DropDownList("BagSize", new SelectList(ViewBag.BagSizes, "BagID", "BagName"), new { @class = "form-control mb-3" })
+                            @Html.ValidationMessageFor(model => model.BagSize, "", new { @class = "text-danger" })
                         </div>
                     </div>
 
@@ -59,6 +64,7 @@
                         @Html.LabelFor(model => model.CasesPerPallet, htmlAttributes: new { @class = "control-label col-md-2" })
                         <div class="col-md-10">
                             @Html.EditorFor(model => model.CasesPerPallet, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.CasesPerPallet, "", new { @class = "text-danger" })
                         </div>
                     </div>
 
@@ -66,6 +72,7 @@
                         @Html.LabelFor(model => model.TotalCassesQty, htmlAttributes: new { @class = "control-label col-md-2" })
                         <div class="col-md-10">
                             @Html.EditorFor(model => model.TotalCassesQty, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.TotalCassesQty, "", new { @class = "text-danger" })
                         </div>
                     </div>
 
@@ -73,13 +80,15 @@
                         @Html.LabelFor(model => model.CustomerItemCode, htmlAttributes: new { @class = "control-label col-md-2" })
                         <div class="col-md-10">
                             @Html.EditorFor(model => model.CustomerItemCode, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.CustomerItemCode, "", new { @class = "text-danger" })
                         </div>
                     </div>
 
                     <div class="form-group">
-                        @Html.LabelFor(model => model.CustomerMaterialDescription, htmlAttributes: new { @class = "control-label col-md-2" })
+                        @Html.LabelFor(model => model.CustomerMaterialDescription, htmlAttributes: new { @class = "control-label col-md-3" })
                         <div class="col-md-10">
                             @Html.EditorFor(model => model.CustomerMaterialDescription, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.CustomerMaterialDescription, "", new { @class = "text-danger" })
                         </div>
                     </div>
                     <br />

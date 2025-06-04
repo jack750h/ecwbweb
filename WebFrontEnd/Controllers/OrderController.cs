@@ -91,19 +91,17 @@ namespace WebFrontEnd.Controllers
                     order.Notes = "";
                 }
 
+                ViewBag.Customers = lookupsService.GetCustomers();
+
                 if (ModelState.IsValid)
                 {
-                    //Customer customer = lookupsService.GetCustomersByCustomerID(order.CustomerID.ToString())[0]; i don't remember what i was doing with this
                     if (service.EditOrder(order))
                     {
                         ViewBag.SuccessMsg = $"Order #{order.OrderNo} has been successfully edited!";
-
-                        ViewBag.Customers = lookupsService.GetCustomers();
                         return View(service.GetOrderDetails(order.OrderNo));
                     }
                 }
 
-                ViewBag.Customers = lookupsService.GetCustomers();
                 var orderWithItems = service.GetOrderDetails(order.OrderNo);
 
                 order.OrderItems = orderWithItems.OrderItems;
@@ -124,13 +122,17 @@ namespace WebFrontEnd.Controllers
                     return View("ViewAllOrders", service.GetAllOrdersAndItems());
                 }
 
-                ViewBag.Products = lookupsService.GetProducts();
-                ViewBag.ProductCodes = lookupsService.GetCodes();
-
                 var item = service.GetOrderItem(orderNo, prodCodeID);
 
                 if (item != null)
                 {
+                    ViewBag.Customers = lookupsService.GetCustomers();
+                    ViewBag.Products = lookupsService.GetProducts();
+                    ViewBag.ProductCodes = lookupsService.GetCodes();
+                    ViewBag.ProductGrades = setupService.GetBerryGrades();
+                    ViewBag.BoxSizes = lookupsService.GetBoxSizes();
+                    ViewBag.BagSizes = lookupsService.GetBagSizes();
+
                     return View(item);
                 }
                 else
@@ -154,24 +156,23 @@ namespace WebFrontEnd.Controllers
                     return View("ViewAllOrders", service.GetAllOrdersAndItems());
                 }
 
+                ViewBag.Customers = lookupsService.GetCustomers();
+                ViewBag.Products = lookupsService.GetProducts();
+                ViewBag.ProductCodes = lookupsService.GetCodes();
+                ViewBag.ProductGrades = setupService.GetBerryGrades();
+                ViewBag.BoxSizes = lookupsService.GetBoxSizes();
+                ViewBag.BagSizes = lookupsService.GetBagSizes();
+
                 if (ModelState.IsValid)
                 {
-                    // update here
-
-                    ViewBag.Products = lookupsService.GetProducts();
-                    ViewBag.ProductCodes = lookupsService.GetCodes();
-
-                    ViewBag.SuccessMsg = $"#{orderItem.OrderItemsID} ({orderItem.Product}) from Order #{orderItem.OrderNo} has been successfully edited!";
-
-                    return View(service.GetOrderItem(orderItem.OrderNo, orderItem.ProductCode.ToString()));
+                    if (service.EditItem(orderItem))
+                    {
+                        ViewBag.SuccessMsg = $"#{orderItem.OrderItemsID} ({orderItem.Product}) from Order #{orderItem.OrderNo} has been successfully edited!";
+                        return View(service.GetOrderItem(orderItem.OrderNo, orderItem.ProductCode.ToString()));
+                    }
                 }
-                else
-                {
-                    ViewBag.Products = lookupsService.GetProducts();
-                    ViewBag.ProductCodes = lookupsService.GetCodes();
 
-                    return View(service.GetOrderItem(orderItem.OrderNo, orderItem.ProductCode.ToString()));
-                }
+                return View(orderItem);
             }
         }
 
@@ -384,7 +385,7 @@ namespace WebFrontEnd.Controllers
                 {
                     ViewBag.Msg = "Order Number already exists! Try refreshing the page, please contact your systems administrator if the error persists.";
                     return View(vm);
-                }
+                } 
                 /*if (string.IsNullOrEmpty(order.OrderBatch) || string.IsNullOrWhiteSpace(order.OrderBatch))
                 {
                     ViewBag.Msg = "Finished Lot Code is required!";
@@ -451,7 +452,6 @@ namespace WebFrontEnd.Controllers
                 if (ModelState.IsValid)
                 {
                     order.BestBeforeDate = order.ProductionDate.Value.AddYears(2);
-                    order.OrderCompleted = "N";
                     order.CreatedDate = DateTime.Now;
 
                     if (string.IsNullOrEmpty(order.Notes) || string.IsNullOrWhiteSpace(order.Notes))
@@ -472,7 +472,7 @@ namespace WebFrontEnd.Controllers
 
                     if (!service.CreateNewOrder(order, orderItem))
                     {
-                        ViewBag.Msg = "There was a problem saving that Order! Please try again or contact your systems administrator!";
+                        ViewBag.Msg = $"There was a problem saving Order #{order.OrderNo}! Please try again or contact your systems administrator.";
                         return View(vm);
                     }
 
@@ -520,58 +520,21 @@ namespace WebFrontEnd.Controllers
                 ViewBag.ProductCodes = lookupsService.GetCodes();
                 ViewBag.ProductGrades = setupService.GetBerryGrades();
 
-                if (item.ProductID <= 0)
+                if (ModelState.IsValid)
                 {
-                    ViewBag.Msg = "Product is required!";
-                    return View(item);
-                }
-                if (item.ProductCode <= 0)
-                {
-                    ViewBag.Msg = "Product Code is required!";
-                    return View(item);
-                }
-                int id = lookupsService.GetProductIDForCode(item.ProductCode);
-                if (item.ProductID != id)
-                {
-                    ViewBag.Msg = "Please select a proper Product Code for the selected Product!";
-                    return View(item);
-                }
-                if (item.CasesPerPallet <= 0 || item.CasesPerPallet > item.TotalCassesQty)
-                {
-                    ViewBag.Msg = "Cases Per Pallet cannot be 0 or more than Total Cases Quantity";
-                    return View(item);
-                }
-                if (item.TotalCassesQty <= 0 || item.TotalCassesQty < item.CasesPerPallet)
-                {
-                    ViewBag.Msg = "Total Cases Quantity cannot be 0 or less than Cases Per Pallet";
-                    return View(item);
-                }
-                if (item.ProductGrade <= 0)
-                {
-                    ViewBag.Msg = "Product Grade is required.";
-                    return View(item);
-                }
-                if (string.IsNullOrEmpty(item.CustomerItemCode) || string.IsNullOrWhiteSpace(item.CustomerItemCode))
-                {
-                    ViewBag.Msg = "Customer Item Code is required!";
-                    return View(item);
-                }
-                if (string.IsNullOrEmpty(item.CustomerMaterialDescription) || string.IsNullOrWhiteSpace(item.CustomerMaterialDescription))
-                {
-                    ViewBag.Msg = "Customer Material Description is required!";
-                    return View(item);
+                    item.ItemCompleted = "N";
+                    item.CreatedDate = DateTime.Now;
+
+                    if (!service.AddNewItem(item))
+                    {
+                        ViewBag.Msg = $"There was a problem saving this item.. Please try again or contact your systems administrator.";
+                        return View(item);
+                    }
+
+                    return RedirectToAction("OrderEditDetails", new { orderNo = item.OrderNo });
                 }
 
-                item.ItemCompleted = "N";
-                item.CreatedDate = DateTime.Now;
-
-                if (!service.AddNewItem(item))
-                {
-                    ViewBag.Msg = "There was a problem saving that Order Item! Please try again or contact your systems administrator!";
-                    return View(item);
-                }
-
-                return RedirectToAction("OrderEditDetails", new { orderNo = item.OrderNo });
+                return View(item);
             }
         }
 

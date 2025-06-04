@@ -49,7 +49,7 @@ namespace Model
         public DateTime CreatedDate { get; set; }
 
         [Display(Name = "Notes")]
-        public string Notes { get; set; }
+        public string? Notes { get; set; }
 
         [Display(Name = "Order Items")]
         public List<OrderItem> OrderItems { get; set; }

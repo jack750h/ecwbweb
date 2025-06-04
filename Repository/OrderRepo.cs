@@ -335,7 +335,6 @@ namespace Repository
                 new ParmStruct("@CustomerID", SqlDbType.Int, 0, order.CustomerID, ParameterDirection.Input),
                 new ParmStruct("@ProductionDate", SqlDbType.DateTime, 0, order.ProductionDate, ParameterDirection.Input),
                 new ParmStruct("@BestBeforeDate", SqlDbType.DateTime, 0, order.BestBeforeDate, ParameterDirection.Input),
-                new ParmStruct("@OrderCompleted", SqlDbType.VarChar, 1, order.OrderCompleted, ParameterDirection.Input),
                 new ParmStruct("@CreatedDate", SqlDbType.DateTime, 0, order.CreatedDate, ParameterDirection.Input),
                 new ParmStruct("@ProductID", SqlDbType.Int, 0, item.ProductID, ParameterDirection.Input),
                 new ParmStruct("@ProductCode", SqlDbType.Int, 0 , item.ProductCode, ParameterDirection.Input),
@@ -344,7 +343,6 @@ namespace Repository
                 new ParmStruct("@BagSize", SqlDbType.Int, 0, item.BagSize, ParameterDirection.Input),
                 new ParmStruct("@CasesPerPallet", SqlDbType.Int, 0, item.CasesPerPallet, ParameterDirection.Input),
                 new ParmStruct("@TotalCassesQty", SqlDbType.Int, 0, item.TotalCassesQty, ParameterDirection.Input),
-                new ParmStruct("@ItemCompleted", SqlDbType.VarChar, 1, item.ItemCompleted, ParameterDirection.Input),
                 new ParmStruct("@Notes", SqlDbType.VarChar, 500, order.Notes, ParameterDirection.Input),
                 new ParmStruct("@CustomerItemCode", SqlDbType.VarChar, 50, item.CustomerItemCode, ParameterDirection.Input),
                 new ParmStruct("@CustomerMaterialDescription", SqlDbType.VarChar, 0, item.CustomerMaterialDescription, ParameterDirection.Input)
@@ -365,6 +363,25 @@ namespace Repository
             };
 
             return db.SendData("spEditOrder", parms) > 0;
+        }
+
+        public bool EditItem(OrderItem item)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@OrderItemsID", SqlDbType.Int, 0, item.OrderItemsID, ParameterDirection.Input),
+                new ParmStruct("@ProdID", SqlDbType.Int, 0, item.ProductID, ParameterDirection.Input),
+                new ParmStruct("@ProdCodeID", SqlDbType.Int, 0, item.ProductCode, ParameterDirection.Input),
+                new ParmStruct("@ProdGradeID", SqlDbType.Int, 0, item.ProductGrade, ParameterDirection.Input),
+                new ParmStruct("@BoxSize", SqlDbType.Int, 0, item.BoxSize, ParameterDirection.Input),
+                new ParmStruct("@BagSize", SqlDbType.Int, 0, item.BagSize, ParameterDirection.Input),
+                new ParmStruct("@CasesPerPallet", SqlDbType.Int, 0, item.CasesPerPallet, ParameterDirection.Input),
+                new ParmStruct("@TotalCases", SqlDbType.Int, 0, item.TotalCassesQty, ParameterDirection.Input),
+                new ParmStruct("@CustomerItemCode", SqlDbType.VarChar, 50, item.CustomerItemCode, ParameterDirection.Input),
+                new ParmStruct("@CustomerMaterialDescription", SqlDbType.VarChar, 0, item.CustomerMaterialDescription, ParameterDirection.Input)
+            };
+
+            return db.SendData("spEditItem", parms) > 0;
         }
 
         public bool FlipCompleted(string OrderNo)
@@ -391,7 +408,6 @@ namespace Repository
                 new ParmStruct("@BagSize", SqlDbType.Int, 0, item.BagSize, ParameterDirection.Input),
                 new ParmStruct("@CasesPerPallet", SqlDbType.Int, 0, item.CasesPerPallet, ParameterDirection.Input),
                 new ParmStruct("@TotalCassesQty", SqlDbType.Int, 0, item.TotalCassesQty, ParameterDirection.Input),
-                new ParmStruct("@ItemCompleted", SqlDbType.VarChar, 1, item.ItemCompleted, ParameterDirection.Input),
                 new ParmStruct("@CustomerItemCode", SqlDbType.VarChar, 50, item.CustomerItemCode, ParameterDirection.Input),
                 new ParmStruct("@CustomerMaterialDescription", SqlDbType.VarChar, 0, item.CustomerMaterialDescription, ParameterDirection.Input)
             };

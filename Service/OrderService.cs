@@ -78,6 +78,11 @@ namespace Service
             return repo.EditOrder(order);
         }
 
+        public bool EditItem(OrderItem item)
+        {
+            return repo.EditItem(item);
+        }
+
         public bool FlipCompleted(string orderNo)
         {
             return repo.FlipCompleted(orderNo);
