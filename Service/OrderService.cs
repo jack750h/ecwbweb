@@ -95,6 +95,11 @@ namespace Service
             return repo.DeleteOrderItem(orderNo, prodCodeID, username);
         }
 
+        public bool FlipItemCompleted(string orderNo, string prodCodeID, string currentValue)
+        {
+            return repo.FlipItemCompleted(orderNo, prodCodeID, currentValue);
+        }
+
         #endregion
     }
 }

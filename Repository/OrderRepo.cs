@@ -412,6 +412,7 @@ namespace Repository
                 ProductGradeName = itemRow["BerryGrade"].ToString(),
                 BoxSize = Convert.ToInt32(itemRow["BoxSize"]),
                 BoxSizeName = itemRow["BoxSizeName"].ToString(),
+                BagSize = Convert.ToInt32(itemRow["BagSize"]),
                 BagSizeName = itemRow["BagSizeName"].ToString(),
                 CasesPerPallet = Convert.ToInt32(itemRow["CasesPerPallet"]),
                 TotalCassesQty = Convert.ToInt32(itemRow["TotalCassesQty"]),
@@ -443,6 +444,18 @@ namespace Repository
              };
 
             return db.SendData("spDeleteItemToOrder", parms) > 0;
+        }
+
+        public bool FlipItemCompleted(string orderNo, string prodCodeID, string currentValue)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@OrderNo", SqlDbType.VarChar, 20, orderNo, ParameterDirection.Input),
+                new ParmStruct("@ProdCodeID", SqlDbType.VarChar, 18, prodCodeID, ParameterDirection.Input),
+                new ParmStruct("@FlipValue", SqlDbType.VarChar, 1, (currentValue == "Y" ? "N" : "Y"), ParameterDirection.Input)
+            };
+
+            return db.SendData("spFlipCompletedItemStatus", parms) > 0;
         }
 
         #endregion

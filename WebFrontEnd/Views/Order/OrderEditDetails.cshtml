@@ -300,7 +300,7 @@
                                 <div class="d-flex flex-row gap-1">
                                     <a href="@Url.Action("FlipItemCompleted", new { OrderNo = item.OrderNo, ProdCodeID = item.ProductCode })"
                                        class="btn btn-sm @(item.ItemCompleted.ToLower() == "n" ? "btn-success" : "btn-danger")"
-                                       title="@(item.ItemCompleted.ToLower() == "n" ? "Mark as Incomplete" : "Mark as Complete")"
+                                       title="@(item.ItemCompleted.ToLower() == "n" ? "Mark as Complete" : "Mark as Incomplete")"
                                        data-toggle="tooltip">
                                         <i class="fas @(item.ItemCompleted.ToLower() == "n" ? "fa-check" : "fa-ban")"></i>
                                     </a>

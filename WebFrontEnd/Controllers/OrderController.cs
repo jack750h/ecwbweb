@@ -90,11 +90,13 @@ namespace WebFrontEnd.Controllers
                 {
                     Customer customer = lookupsService.GetCustomersByCustomerID(order.CustomerID.ToString())[0];
 
-                    return RedirectToAction("ViewAllOrders");
+                    ViewBag.Customers = lookupsService.GetCustomers();
+                    return View(service.GetOrderDetails(order.OrderNo));
                 }
                 else
                 {
-                    return View(order);
+                    ViewBag.Customers = lookupsService.GetCustomers();
+                    return View(service.GetOrderDetails(order.OrderNo));
                 }
             }
         }
@@ -110,6 +112,31 @@ namespace WebFrontEnd.Controllers
             {
                 service.FlipCompleted(orderNo);
                 return View("ViewAllOrders", service.GetAllOrdersAndItems());
+            }
+        }
+
+        public ActionResult FlipItemCompleted(string orderNo, string prodCodeID)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("Index", "Login");
+            }
+            else
+            {
+                var item = service.GetOrderItem(orderNo, prodCodeID);
+
+                if (service.DoesOrderExist(orderNo) == 0)
+                {
+                    return View("ViewAllOrders", service.GetAllOrdersAndItems());
+                }
+
+                if (item != null)
+                {
+                    service.FlipItemCompleted(orderNo, prodCodeID, item.ItemCompleted.ToUpper());
+                }
+
+                ViewBag.Customers = lookupsService.GetCustomers();
+                return View("OrderEditDetails", service.GetOrderDetails(orderNo));
             }
         }
 
