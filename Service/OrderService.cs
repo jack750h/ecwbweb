@@ -71,6 +71,13 @@ namespace Service
             return repo.CreateNewOrder(order, item);
         }
 
+        public bool EditOrder(Order order)
+        {
+            order.BestBeforeDate = order.ProductionDate.Value.AddYears(2);
+
+            return repo.EditOrder(order);
+        }
+
         public bool FlipCompleted(string orderNo)
         {
             return repo.FlipCompleted(orderNo);

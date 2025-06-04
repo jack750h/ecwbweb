@@ -12,6 +12,8 @@ namespace Model
         [Display(Name = "Order ID")]
         public int OrderID { get; set; }
 
+        [Required]
+        [MaxLength(50)]
         [Display(Name = "Order Number")]
         public string OrderNo { get; set; }
 
@@ -21,12 +23,14 @@ namespace Model
         [Display(Name = "Semi-Finished Lot Code")]
         public string SemiLotCode { get; set; }
 
+        [Required]
         [Display(Name = "Customer ID")]
         public int CustomerID { get; set; }
 
         [Display(Name = "Customer")]
         public string Customer { get; set; }
 
+        [Required]
         [Display(Name = "Production Date")]
         //[DisplayFormat(DataFormatString = "{0:MMMM dd, yyyy}")]
         [DataType(DataType.Date)]
@@ -62,18 +66,21 @@ namespace Model
         [Display(Name = "Order Batch")]
         public string OrderBatch { get; set; }
 
+        [Required]
         [Display(Name = "Product ID")]
         public int ProductID { get; set; }
 
         [Display(Name = "Product")]
         public string Product { get; set; }
 
+        [Required]
         [Display(Name = "Product Code ID")]
         public int ProductCode { get; set; }
 
         [Display(Name = "Product Code")]
         public string ProductCodeName { get; set; }
 
+        [Required]
         [Display(Name = "Product Grade ID")]
         public int ProductGrade { get; set; }
 
@@ -92,9 +99,11 @@ namespace Model
         [Display(Name = "Product Grade")]
         public string ProductGradeName { get; set; }
 
+        [Required]
         [Display(Name = "Cases Per Pallet")]
         public int CasesPerPallet { get; set; }
 
+        [Required]
         [Display(Name = "Total Cases")]
         public int TotalCassesQty { get; set; }
 
@@ -105,10 +114,12 @@ namespace Model
         [DisplayFormat(DataFormatString = "{0:MMMM dd, yyyy HH:mm tt}")]
         public DateTime CreatedDate { get; set; }
 
+        [Required]
         [Display(Name = "Customer Item Code")]
-        public string CustomerItemCode { get; set; }
+        public string? CustomerItemCode { get; set; }
 
+        [Required]
         [Display(Name = "Customer Material Description")]
-        public string CustomerMaterialDescription { get; set; }
+        public string? CustomerMaterialDescription { get; set; }
     }
 }

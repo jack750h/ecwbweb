@@ -211,7 +211,14 @@ namespace Repository
             DataTable dtItems = db.GetData("spGetThisItemForOrder", itemParms);
 
 
-            return PopulateOrderItemObj(dtItems.Rows[0]);
+            if (dtItems.Rows.Count > 0)
+            {
+                return PopulateOrderItemObj(dtItems.Rows[0]);
+            }
+            else
+            {
+                return null;
+            }
         }
 
         public List<Bin> GetAllOrderBins(string orderNo)
@@ -344,6 +351,20 @@ namespace Repository
             };
             
             return db.SendData("spCreateOrder", parms) > 0;
+        }
+
+        public bool EditOrder(Order order)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@OrderNo", SqlDbType.VarChar, 50, order.OrderNo, ParameterDirection.Input),
+                new ParmStruct("@CustomerID", SqlDbType.Int, 0, order.CustomerID, ParameterDirection.Input),
+                new ParmStruct("@ProductionDate", SqlDbType.DateTime, 0, order.ProductionDate, ParameterDirection.Input),
+                new ParmStruct("@BestBeforeDate", SqlDbType.DateTime, 0, order.BestBeforeDate, ParameterDirection.Input),
+                new ParmStruct("@Notes", SqlDbType.VarChar, 500, order.Notes, ParameterDirection.Input)
+            };
+
+            return db.SendData("spEditOrder", parms) > 0;
         }
 
         public bool FlipCompleted(string OrderNo)

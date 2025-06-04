@@ -86,18 +86,28 @@ namespace WebFrontEnd.Controllers
             }
             else
             {
+                if (string.IsNullOrWhiteSpace(order.Notes))
+                {
+                    order.Notes = "";
+                }
+
                 if (ModelState.IsValid)
                 {
-                    Customer customer = lookupsService.GetCustomersByCustomerID(order.CustomerID.ToString())[0];
+                    //Customer customer = lookupsService.GetCustomersByCustomerID(order.CustomerID.ToString())[0]; i don't remember what i was doing with this
+                    if (service.EditOrder(order))
+                    {
+                        ViewBag.SuccessMsg = $"Order #{order.OrderNo} has been successfully edited!";
 
-                    ViewBag.Customers = lookupsService.GetCustomers();
-                    return View(service.GetOrderDetails(order.OrderNo));
+                        ViewBag.Customers = lookupsService.GetCustomers();
+                        return View(service.GetOrderDetails(order.OrderNo));
+                    }
                 }
-                else
-                {
-                    ViewBag.Customers = lookupsService.GetCustomers();
-                    return View(service.GetOrderDetails(order.OrderNo));
-                }
+
+                ViewBag.Customers = lookupsService.GetCustomers();
+                var orderWithItems = service.GetOrderDetails(order.OrderNo);
+
+                order.OrderItems = orderWithItems.OrderItems;
+                return View(order);
             }
         }
 
@@ -109,8 +119,59 @@ namespace WebFrontEnd.Controllers
             }
             else
             {
+                if (service.DoesOrderExist(orderNo) == 0)
+                {
+                    return View("ViewAllOrders", service.GetAllOrdersAndItems());
+                }
+
                 ViewBag.Products = lookupsService.GetProducts();
-                return View(service.GetOrderItem(orderNo, prodCodeID));
+                ViewBag.ProductCodes = lookupsService.GetCodes();
+
+                var item = service.GetOrderItem(orderNo, prodCodeID);
+
+                if (item != null)
+                {
+                    return View(item);
+                }
+                else
+                {
+                    return View("OrderEditDetails", service.GetOrderDetails(orderNo));
+                }
+            }
+        }
+
+        [HttpPost]
+        public ActionResult ItemEditDetails(OrderItem orderItem)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("Index", "Login");
+            }
+            else
+            {
+                if (service.DoesOrderExist(orderItem.OrderNo) == 0)
+                {
+                    return View("ViewAllOrders", service.GetAllOrdersAndItems());
+                }
+
+                if (ModelState.IsValid)
+                {
+                    // update here
+
+                    ViewBag.Products = lookupsService.GetProducts();
+                    ViewBag.ProductCodes = lookupsService.GetCodes();
+
+                    ViewBag.SuccessMsg = $"#{orderItem.OrderItemsID} ({orderItem.Product}) from Order #{orderItem.OrderNo} has been successfully edited!";
+
+                    return View(service.GetOrderItem(orderItem.OrderNo, orderItem.ProductCode.ToString()));
+                }
+                else
+                {
+                    ViewBag.Products = lookupsService.GetProducts();
+                    ViewBag.ProductCodes = lookupsService.GetCodes();
+
+                    return View(service.GetOrderItem(orderItem.OrderNo, orderItem.ProductCode.ToString()));
+                }
             }
         }
 
@@ -319,16 +380,6 @@ namespace WebFrontEnd.Controllers
                     OrderItem = orderItem
                 };
 
-                if (string.IsNullOrEmpty(order.OrderNo) || string.IsNullOrWhiteSpace(order.OrderNo))
-                {
-                    ViewBag.Msg = "Order Number is required!";
-                    return View(vm);
-                }
-                if(order.OrderNo.Length > 50)
-                {
-                    ViewBag.Msg = "Order Number cannot be longer than 50 characters!";
-                    return View(vm);
-                }
                 if(service.DoesOrderExist(order.OrderNo) > 0)
                 {
                     ViewBag.Msg = "Order Number already exists! Try refreshing the page, please contact your systems administrator if the error persists.";
@@ -354,75 +405,81 @@ namespace WebFrontEnd.Controllers
                     ViewBag.Msg = "Semi-Finished Lot Code cannot be longer than 50 characters!";
                     return View(vm);
                 }*/
-                if (order.CustomerID <= 0)
-                {
-                    ViewBag.Msg = "Customer is required!";
-                    return View(vm);
-                }
-                if (!order.ProductionDate.HasValue)
-                {
-                    ViewBag.Msg = "Production Date is required!";
-                    return View(vm);
-                }
-                
-                order.BestBeforeDate = order.ProductionDate.Value.AddYears(2);
-                order.OrderCompleted = "N";
-                order.CreatedDate = DateTime.Now;
+                //if (order.CustomerID <= 0)
+                //{
+                //    ViewBag.Msg = "Customer is required!";
+                //    return View(vm);
+                //}
+                //if (!order.ProductionDate.HasValue)
+                //{
+                //    ViewBag.Msg = "Production Date is required!";
+                //    return View(vm);
+                //}
 
-                if(orderItem.ProductID <= 0)
+                //if(orderItem.ProductID <= 0)
+                //{
+                //    ViewBag.Msg = "Product is required!";
+                //    return View(vm);
+                //}
+                //if(orderItem.ProductCode <= 0)
+                //{
+                //    ViewBag.Msg = "Product Code is required!";
+                //    return View(vm);
+                //}
+                //int id = lookupsService.GetProductIDForCode(orderItem.ProductCode);
+                //if(orderItem.ProductID != id)
+                //{
+                //    ViewBag.Msg = "Please select a proper Product Code for the selected Product!";
+                //    return View(vm);
+                //}
+                //if(orderItem.CasesPerPallet <= 0 || orderItem.CasesPerPallet > orderItem.TotalCassesQty)
+                //{
+                //    ViewBag.Msg = "Cases Per Pallet cannot be 0 or more than Total Cases Quantity";
+                //    return View(vm);
+                //}
+                //if(orderItem.TotalCassesQty <= 0 || orderItem.TotalCassesQty < orderItem.CasesPerPallet)
+                //{
+                //    ViewBag.Msg = "Total Cases Quantity cannot be 0 or less than Cases Per Pallet";
+                //    return View(vm);
+                //}
+                //if(orderItem.ProductGrade <= 0)
+                //{
+                //    ViewBag.Msg = "Product Grade is required.";
+                //    return View(vm);
+                //}
+
+                if (ModelState.IsValid)
                 {
-                    ViewBag.Msg = "Product is required!";
-                    return View(vm);
-                }
-                if(orderItem.ProductCode <= 0)
-                {
-                    ViewBag.Msg = "Product Code is required!";
-                    return View(vm);
-                }
-                int id = lookupsService.GetProductIDForCode(orderItem.ProductCode);
-                if(orderItem.ProductID != id)
-                {
-                    ViewBag.Msg = "Please select a proper Product Code for the selected Product!";
-                    return View(vm);
-                }
-                if(orderItem.CasesPerPallet <= 0 || orderItem.CasesPerPallet > orderItem.TotalCassesQty)
-                {
-                    ViewBag.Msg = "Cases Per Pallet cannot be 0 or more than Total Cases Quantity";
-                    return View(vm);
-                }
-                if(orderItem.TotalCassesQty <= 0 || orderItem.TotalCassesQty < orderItem.CasesPerPallet)
-                {
-                    ViewBag.Msg = "Total Cases Quantity cannot be 0 or less than Cases Per Pallet";
-                    return View(vm);
-                }
-                if(orderItem.ProductGrade <= 0)
-                {
-                    ViewBag.Msg = "Product Grade is required.";
-                    return View(vm);
+                    order.BestBeforeDate = order.ProductionDate.Value.AddYears(2);
+                    order.OrderCompleted = "N";
+                    order.CreatedDate = DateTime.Now;
+
+                    if (string.IsNullOrEmpty(order.Notes) || string.IsNullOrWhiteSpace(order.Notes))
+                        order.Notes = "";
+
+                    string count = service.GetOrderCountForDay().ToString().PadLeft(3, '0');
+
+                    order.OrderBatch = $"{GetNewFinishedLotCode(ViewBag.Products[1].EnglishTitle)}{count}";
+                    order.SemiLotCode = $"{GetNewSemiFinishedLotCode()}{count}";
+
+                    orderItem.OrderNo = order.OrderNo;
+                    orderItem.OrderBatch = order.OrderBatch;
+                    orderItem.ItemCompleted = "N";
+                    orderItem.CreatedDate = DateTime.Now;
+
+                    vm.Order = order;
+                    vm.OrderItem = orderItem;
+
+                    if (!service.CreateNewOrder(order, orderItem))
+                    {
+                        ViewBag.Msg = "There was a problem saving that Order! Please try again or contact your systems administrator!";
+                        return View(vm);
+                    }
+
+                    return RedirectToAction("OrderEditDetails", new { orderNo = order.OrderNo });
                 }
 
-                if (string.IsNullOrEmpty(order.Notes) || string.IsNullOrWhiteSpace(order.Notes))
-                    order.Notes = "";
-
-                string count = service.GetOrderCountForDay().ToString().PadLeft(3, '0');
-
-                order.OrderBatch = $"{GetNewFinishedLotCode(ViewBag.Products[1].EnglishTitle)}{count}";
-                order.SemiLotCode = $"{GetNewSemiFinishedLotCode()}{count}";
-
-                orderItem.OrderNo = order.OrderNo;
-                orderItem.OrderBatch = order.OrderBatch;
-                orderItem.ItemCompleted = "N";
-                orderItem.CreatedDate = DateTime.Now;
-
-                
-
-                if(!service.CreateNewOrder(order, orderItem))
-                {
-                    ViewBag.Msg = "There was a problem saving that Order! Please try again or contact your systems administrator!";
-                    return View(vm);
-                }
-
-                return RedirectToAction("OrderEditDetails", new { orderNo = order.OrderNo });
+                return View(vm);
             }
         }
 
