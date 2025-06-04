@@ -35,19 +35,43 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        public ActionResult DeleteProductionTrackerInfo(int productionID)
+        public ActionResult DeleteProductionTrackerInfo(string productionID, List<ProductionTracker> productionTrackerInfo)
         {
-            if (Session["Username"] == null)
+            try
             {
+                if (Session["Username"] != null)
+                {
+                    if (string.IsNullOrEmpty(productionID))
+                    {
+                        ViewBag.Msg = "Production ID is required.";
+                        return View("ProductionTrackerReport",productionTrackerInfo);
+                    }
+
+                    if (!int.TryParse(productionID, out int id))
+                    {
+                        ViewBag.Msg = "Production ID must be a number.";
+                        return View("ProductionTrackerReport", productionTrackerInfo);
+                    }
+
+                    service.DeleteProductionTrackerInfo(
+                        id,
+                        (string)Session["Username"],
+                        IpAddressHelper.NormalizeToIPv4(Request.UserHostAddress)
+                    );
+
+                    TempData["Success"] = "Bin deleted successfully.";
+                    return View("ProductionTrackerReport", productionTrackerInfo);
+                }
+
                 return RedirectToAction("Index", "Login");
             }
-            else
+            catch (Exception ex)
             {
-                service.DeleteProductionTrackerInfo(productionID, 
-                    (string)Session["Username"], 
-                    IpAddressHelper.NormalizeToIPv4(Request.UserHostAddress));
-
-                return RedirectToAction("ProductionTracker");
+                TempData["Error"] = "There was a problem deleting the bin, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
+                return View();
             }
         }
 

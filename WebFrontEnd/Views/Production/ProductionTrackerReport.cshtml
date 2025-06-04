@@ -5,6 +5,8 @@
     ViewBag.Title = "Production Tracker Report";
 }
 
+@Html.Partial("_StatusMessage")
+
 <div class="card border-dark">
     <div class="card-body">
         @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
@@ -61,34 +63,26 @@
 
 @if (ViewBag.Count > 0)
 {
-    <div class="d-flex align-items-end">
-        <!-- LEFT: Delete buttons at the bottom -->
-        <div style="width: 5%; min-width: 50px; padding-right: 10px;" class="d-flex align-items-end">
-            <div class="w-100">
-                <table id="table-trash" class="table-sm" style="border: none; display:none; margin-bottom:2em">
-                    @foreach (var item in Model)
-                    {
-                        <tr>
-                            <td class="text-center">
-                                @using (Html.BeginForm("DeleteProductionTrackerInfo", "Production",
-                                    new { productionID = item.ProductionID }, FormMethod.Post))
-                                {
-                                    <button type="submit" class="btn btn-sm btn-danger" title="Delete">
-                                        <i class="fas fa-trash"></i>
-                                    </button>
-                                }
-                            </td>
-                        </tr>
-                    }
-                </table>
-            </div>
-        </div>
+    <div class="text-center">
+        @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
+    </div>
 
-        <!-- RIGHT: ReportViewer -->
-        <div class="flex-grow-1 text-center" id="report-viewer-container">
-            @Html.ReportViewer(
-            ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer,
-            new { @style = "height:60vh;width:100%;background-color:white;" })
+    <br />
+
+    <div class="d-flex justify-content-center mt-4">
+        <div id="card-delete" class="card border-dark p-3">
+            <h5 class="mb-3">Delete by Production ID</h5>
+            @using (Html.BeginForm("DeleteProductionTrackerInfo", "Production", FormMethod.Post))
+            {
+                <div class="form-group d-flex justify-content-center align-items-center gap-2">
+                    <label for="productionID" class="me-2">Production ID:</label>
+                    <input type="text" name="productionID" id="productionID" class="form-control w-auto"/>
+                    <button type="submit" class="btn btn-danger" title="Delete">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                    <p class="text-danger">@ViewBag.Msg</p>
+                </div>
+            }
         </div>
     </div>
 }
@@ -101,33 +95,3 @@ else
     </div>
 }
 
-@section Scripts {
-    <script>
-        // JavaScript to dynamically calculate row spacing based on ReportViewer height
-        window.onload = function () {
-            var reportViewerContainer = document.getElementById("report-viewer-container");
-
-            if (reportViewerContainer) {
-                // Get the height of the ReportViewer container
-                var reportViewerHeight = reportViewerContainer.clientHeight;
-                console.log("ReportViewer Height: ", reportViewerHeight);  // Log height
-
-                var rowSpacing = (reportViewerHeight * 0.004) + 'rem'; // 4% of ReportViewer height
-                console.log("Row Spacing (4% of height): ", rowSpacing); // Log calculated row spacing
-
-                var cells = document.querySelectorAll("td");  // Select all <td> elements
-
-                cells.forEach(function (cell, index) {
-                    // Apply padding-bottom to each <td> using setProperty for !important
-                    cell.style.setProperty("padding-top", rowSpacing);
-                    console.log("Cell " + index + " padding-top applied: ", rowSpacing);  // Log each cell's padding
-                });
-
-                var trashTable = document.getElementById('table-trash');
-                if (trashTable) {
-                    trashTable.style.display = "block";  // Make the table visible
-                }
-            }
-        };
-    </script>
-}
