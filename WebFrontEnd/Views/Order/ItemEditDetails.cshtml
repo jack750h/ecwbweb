@@ -1,0 +1,76 @@
+﻿@model Model.OrderItem
+
+@{
+    ViewBag.Title = "Item Details / Edit";
+}
+
+<div id="successMsg" class="toast align-items-center w-75 mx-auto mb-2 bg-success text-white" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
+    <div class="d-flex">
+        <div class="toast-body">
+            #@(Model.OrderItemsID) (@Model.Product) from Order #@(Model.OrderNo) has been successfully edited!
+        </div>
+        <button type="button" class="btn me-2 m-auto" data-bs-dismiss="toast" aria-label="Close">
+            <i class="fas fa-2x fa-xmark text-white"></i>
+        </button>
+    </div>
+</div>
+
+<script>
+    var toastEl = document.querySelector("#successMsg");
+    var toast = new bootstrap.Toast(toastEl);
+
+    toast.show();
+</script>
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "ViewAllOrders", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2>Item Details / Edit</h2>
+
+        <form action="ItemEditDetails" method="post">
+
+            <div class="form-horizontal">
+                <h4>#@(Model.OrderItemsID) (@Model.Product) for Order #(@Model.OrderNo)</h4>
+                <hr />
+
+                @Html.HiddenFor(model => model.OrderItemsID)
+                @Html.HiddenFor(model => model.OrderNo)
+                @Html.HiddenFor(model => model.OrderBatch)
+
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.OrderNo, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.OrderNo, new { htmlAttributes = new { @class = "form-control", @disabled = true } })
+                        @Html.ValidationMessageFor(model => model.OrderNo, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.OrderBatch, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.OrderBatch, new { htmlAttributes = new { @class = "form-control", @disabled = true } })
+                        @Html.ValidationMessageFor(model => model.OrderBatch, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Product, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownListFor(model => model.ProductID, new SelectList(ViewBag.Products, "ProductID", "EnglishTitle"), new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Product, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group mb-2 mt-2">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Save" class="btn btn-primary" />
+                    </div>
+                </div>
+            </div>
+
+        </form>
+
+    </div>
+</div>

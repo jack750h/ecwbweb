@@ -299,6 +299,7 @@
     <Content Include="Views\Setup\ReprintLabel.cshtml" />
     <Content Include="Views\Receiving\ReceivingScaleEditLot.cshtml" />
     <Content Include="Views\Receiving\ReceivingScaleEditLotPage.cshtml" />
+    <Content Include="Views\Order\ItemEditDetails.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

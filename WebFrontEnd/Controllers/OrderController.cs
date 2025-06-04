@@ -101,6 +101,18 @@ namespace WebFrontEnd.Controllers
             }
         }
 
+        public ActionResult ItemEditDetails(string orderNo, string prodCodeID)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("Index", "Login");
+            }
+            else
+            {
+                ViewBag.Products = lookupsService.GetProducts();
+                return View(service.GetOrderItem(orderNo, prodCodeID));
+            }
+        }
 
         public ActionResult FlipCompleted(string orderNo)
         {
