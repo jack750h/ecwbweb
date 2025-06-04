@@ -1,7 +1,7 @@
 ﻿@model Model.Order
 
 @{
-    ViewBag.Title = "OrderDetails";
+    ViewBag.Title = "Order Details / Edit";
 }
 
 <div class="card border-dark">
@@ -9,7 +9,7 @@
         @Html.ActionLink("Back", "ViewAllOrders", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
         <h2>Order Details / Edit</h2>
 
-        <form action="OrderDetails" method="post">
+        <form action="OrderEditDetails" method="post">
 
             <div class="form-horizontal">
                 <h4>@Model.OrderNo for @Model.Customer</h4>
@@ -18,6 +18,7 @@
                 @Html.HiddenFor(model => model.OrderID)
                 @Html.HiddenFor(model => model.OrderCompleted)
                 @Html.HiddenFor(model => model.CreatedDate)
+                @Html.HiddenFor(model => model.BestBeforeDate)
 
                 @Html.HiddenFor(model => model.OrderNo)
                 @Html.HiddenFor(model => model.SemiLotCode)
@@ -68,7 +69,7 @@
                 <div class="form-group">
                     @Html.LabelFor(model => model.BestBeforeDate, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
-                        @Html.EditorFor(model => model.BestBeforeDate, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.EditorFor(model => model.BestBeforeDate, new { htmlAttributes = new { @class = "form-control", @disabled = true } })
                         @Html.ValidationMessageFor(model => model.BestBeforeDate, "", new { @class = "text-danger" })
                     </div>
                 </div>
@@ -295,13 +296,29 @@
                             <td>
                                 @Html.DisplayFor(modelItem => item.CreatedDate)
                             </td>
-                            @*<td width="100">
-                                @Html.ActionLink("Edit Item", "EditItem", new { OrderNo = item.OrderNo, ProdCodeID = item.ProductCode }, new { @class = "btn btn-info" })
-                            </td>*@
-                            <td width="100">
-                                @Html.ActionLink("Delete", "DeleteItem", new { OrderNo = item.OrderNo, ProdCodeID = item.ProductCode }, new { @class = "btn btn-danger" })
+                            <td>
+                                <div class="d-flex flex-row gap-1">
+                                    <a href="@Url.Action("FlipItemCompleted", new { OrderNo = item.OrderNo, ProdCodeID = item.ProductCode })"
+                                       class="btn btn-sm @(item.ItemCompleted.ToLower() == "n" ? "btn-success" : "btn-danger")"
+                                       title="@(item.ItemCompleted.ToLower() == "n" ? "Mark as Incomplete" : "Mark as Complete")"
+                                       data-toggle="tooltip">
+                                        <i class="fas @(item.ItemCompleted.ToLower() == "n" ? "fa-check" : "fa-ban")"></i>
+                                    </a>
+                                    <a href="@Url.Action("ItemEditDetails", new { OrderNo = item.OrderNo, ProdCodeID = item.ProductCode })"
+                                       class="btn btn-sm btn-warning"
+                                       title="Item Details / Edit"
+                                       data-toggle="tooltip">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </a>
+                                    <a href="@Url.Action("DeleteItem", new { OrderNo = item.OrderNo, ProdCodeID = item.ProductCode })"
+                                       class="btn btn-sm btn-danger"
+                                       title="Delete Item"
+                                       data-toggle="tooltip"
+                                       onclick="return confirm(`Are you sure you'd like to delete @(item.Product) from @(item.OrderNo)?`)">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
                             </td>
-
                         </tr>
                     }
 

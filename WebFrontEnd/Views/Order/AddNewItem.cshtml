@@ -8,7 +8,7 @@
 {
     <div class="card border-dark">
         <div class="card-body">
-            @Html.ActionLink("Back", "OrderDetails", new { orderNo = (string)ViewBag.OrderNo }, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+            @Html.ActionLink("Back", "OrderEditDetails", new { orderNo = (string)ViewBag.OrderNo }, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
             <h2>Add New Item to Order #@ViewBag.OrderNo</h2>
 
             @using (Html.BeginForm())

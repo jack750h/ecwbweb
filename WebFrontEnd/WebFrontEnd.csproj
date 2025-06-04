@@ -232,7 +232,7 @@
     <Content Include="Views\Shipment\OutgoingOrderDetails.cshtml" />
     <Content Include="Views\Order\OrderManagement.cshtml" />
     <Content Include="Views\Order\ViewAllOrders.cshtml" />
-    <Content Include="Views\Order\OrderDetails.cshtml" />
+    <Content Include="Views\Order\OrderEditDetails.cshtml" />
     <Content Include="Views\Order\DisplayAllOrderBins.cshtml" />
     <Content Include="Views\Order\ViewAllOrderBins.cshtml" />
     <Content Include="Views\Order\CreateNewOrder.cshtml" />

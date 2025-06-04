@@ -64,7 +64,7 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        public ActionResult OrderDetails(string orderNo)
+        public ActionResult OrderEditDetails(string orderNo)
         {
             if (Session["Username"] == null)
             {
@@ -78,7 +78,7 @@ namespace WebFrontEnd.Controllers
         }
 
         [HttpPost]
-        public ActionResult OrderDetails(Order order)
+        public ActionResult OrderEditDetails(Order order)
         {
             if (Session["Username"] == null)
             {
@@ -383,7 +383,7 @@ namespace WebFrontEnd.Controllers
                     return View(vm);
                 }
 
-                return RedirectToAction("OrderDetails", new { orderNo = order.OrderNo });
+                return RedirectToAction("OrderEditDetails", new { orderNo = order.OrderNo });
             }
         }
 
@@ -475,7 +475,7 @@ namespace WebFrontEnd.Controllers
                     return View(item);
                 }
 
-                return RedirectToAction("OrderDetails", new { orderNo = item.OrderNo });
+                return RedirectToAction("OrderEditDetails", new { orderNo = item.OrderNo });
             }
         }
 
@@ -778,7 +778,7 @@ namespace WebFrontEnd.Controllers
                 service.DeleteOrderItem(OrderNo, ProdCodeID, Session["Username"].ToString());
 
                 ViewBag.Customers = lookupsService.GetCustomers();
-                return View("OrderDetails", service.GetOrderDetails(OrderNo));
+                return View("OrderEditDetails", service.GetOrderDetails(OrderNo));
             }
         }
 
