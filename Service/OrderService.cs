@@ -1,4 +1,5 @@
 ﻿using Model;
+using Model.DTO;
 using Repository;
 using System;
 using System.Collections.Generic;
@@ -30,6 +31,11 @@ namespace Service
         #endregion
 
         #region Order Management
+
+        public List<ListOrderDTO> GetOrderList()
+        {
+            return repo.GetOrderList();
+        }
 
         public bool AddNewItem(OrderItem item)
         {

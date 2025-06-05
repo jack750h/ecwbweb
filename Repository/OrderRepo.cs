@@ -1,5 +1,6 @@
 ﻿using DAL;
 using Model;
+using Model.DTO;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -96,6 +97,29 @@ namespace Repository
         #endregion
 
         #region Order Management
+        public List<ListOrderDTO> GetOrderList()
+        {
+            DataTable dt = db.GetData("spGetAllOrders");
+
+            return dt.AsEnumerable().Select(row => PopulateListOrderDTO(row)).ToList();
+        }
+
+        private ListOrderDTO PopulateListOrderDTO(DataRow row)
+        {
+            return new ListOrderDTO()
+            {
+                OrderNo = row["OrderNo"].ToString(),
+                OrderBatch = row["OrderBatch"].ToString(),
+                CustomerID = Convert.ToInt32(row["CustomerID"]),
+                CustomerName = row["Name"].ToString(),
+                ProductionDate = Convert.ToDateTime(row["ProductionDate"]),
+                BestBeforeDate = Convert.ToDateTime(row["BestBeforeDate"]),
+                OrderCompleted = row["OrderCompleted"].ToString().ToUpper() == "Y",
+                CreatedDate = Convert.ToDateTime(row["CreatedDate"]),
+                Notes = row["Notes"] == DBNull.Value ? null : row["Notes"].ToString()
+            };
+        }
+
         public List<Order> GetAllOrdersAndItems()
         {
             List<Order> orders = new List<Order>();

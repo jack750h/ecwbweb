@@ -3,7 +3,9 @@ using Model;
 using Service;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Web.Mvc;
+using WebFrontEnd.Models;
 
 namespace WebFrontEnd.Controllers
 {
@@ -52,7 +54,7 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        public ActionResult ViewAllOrders()
+        public ActionResult ViewAllOrders(string? orderNoQuery, int? customerIDQuery, string? completedQuery)
         {
             if (Session["Username"] == null)
             {
@@ -60,7 +62,36 @@ namespace WebFrontEnd.Controllers
             }
             else
             {
-                return View(service.GetAllOrdersAndItems());
+                var orders = service.GetOrderList();
+
+                if (!string.IsNullOrWhiteSpace(orderNoQuery))
+                {
+                    orders = orders.Where(order => order.OrderNo == orderNoQuery).ToList();
+                }
+
+                if (customerIDQuery != null)
+                {
+                    orders = orders.Where(order => order.CustomerID == customerIDQuery).ToList();
+                }
+
+                if (!string.IsNullOrWhiteSpace(completedQuery))
+                {
+                    orders = orders.Where(order => order.OrderCompleted == (completedQuery == "Y")).ToList();
+                }
+
+                OrderListVM vm = new OrderListVM()
+                {
+                    OrderNoQuery = orderNoQuery,
+                    CustomerIDQuery = customerIDQuery,
+                    CompletedQuery = completedQuery,
+
+                    DisplayOrder = new Order(),
+                    OrderList = orders,
+                };
+
+                ViewBag.Customers = lookupsService.GetAllCustomers();
+
+                return View(vm);
             }
         }
 
@@ -121,7 +152,15 @@ namespace WebFrontEnd.Controllers
             {
                 if (service.DoesOrderExist(orderNo) == 0)
                 {
-                    return View("ViewAllOrders", service.GetAllOrdersAndItems());
+                    OrderListVM vm = new OrderListVM()
+                    {
+                        DisplayOrder = new Order(),
+                        OrderList = service.GetOrderList()
+                    };
+
+                    ViewBag.Customers = lookupsService.GetAllCustomers();
+
+                    return View("ViewAllOrders", vm);
                 }
 
                 var item = service.GetOrderItem(orderNo, prodCodeID);
@@ -155,7 +194,15 @@ namespace WebFrontEnd.Controllers
             {
                 if (service.DoesOrderExist(orderItem.OrderNo) == 0)
                 {
-                    return View("ViewAllOrders", service.GetAllOrdersAndItems());
+                    OrderListVM vm = new OrderListVM()
+                    {
+                        DisplayOrder = new Order(),
+                        OrderList = service.GetOrderList()
+                    };
+
+                    ViewBag.Customers = lookupsService.GetAllCustomers();
+
+                    return View("ViewAllOrders", vm);
                 }
 
                 ViewBag.Customers = lookupsService.GetCustomers();
@@ -178,7 +225,7 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        public ActionResult FlipCompleted(string orderNo)
+        public ActionResult FlipCompleted(string orderNo, string? orderNoQuery, int? customerIDQuery, string? completedQuery)
         {
             if (Session["Username"] == null)
             {
@@ -187,7 +234,16 @@ namespace WebFrontEnd.Controllers
             else
             {
                 service.FlipCompleted(orderNo);
-                return View("ViewAllOrders", service.GetAllOrdersAndItems());
+
+                OrderListVM vm = new OrderListVM()
+                {
+                    DisplayOrder = new Order(),
+                    OrderList = service.GetOrderList()
+                };
+
+                ViewBag.Customers = lookupsService.GetAllCustomers();
+
+                return Redirect(Url.RouteUrl(new { action = "ViewAllOrders", orderNoQuery, customerIDQuery, completedQuery }) + "#row-" + orderNo);
             }
         }
 
@@ -203,7 +259,15 @@ namespace WebFrontEnd.Controllers
 
                 if (service.DoesOrderExist(orderNo) == 0)
                 {
-                    return View("ViewAllOrders", service.GetAllOrdersAndItems());
+                    OrderListVM vm = new OrderListVM()
+                    {
+                        DisplayOrder = new Order(),
+                        OrderList = service.GetOrderList()
+                    };
+
+                    ViewBag.Customers = lookupsService.GetAllCustomers();
+
+                    return View("ViewAllOrders", vm);
                 }
 
                 if (item != null)
@@ -247,7 +311,7 @@ namespace WebFrontEnd.Controllers
                     ViewBag.Msg = "Order Number cannot be longer than 50 characters!";
                     return View();
                 }
-
+                TempData["OrderNo"] = orderNo;
                 return RedirectToAction("DisplayAllOrderBins", new { orderNo });
             }
         }
@@ -260,71 +324,16 @@ namespace WebFrontEnd.Controllers
             }
             else
             {
+                if (orderNo == null)
+                {
+                    if (!TempData.ContainsKey("OrderNo"))
+                        return View("ViewAllOrderBins");
+
+                    orderNo = TempData["OrderNo"].ToString();
+                }
+
+                ViewBag.OrderNo = orderNo;
                 return View(service.GetAllOrderBins(orderNo));
-            }
-        }
-
-        public ActionResult OrderCustomer()
-        {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                ViewBag.Customer = lookupsService.GetAllCustomers();
-                return View();
-            }
-        }
-
-        [HttpPost]
-        public ActionResult OrderCustomer(string customerID)
-        {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                if (string.IsNullOrEmpty(customerID) || string.IsNullOrWhiteSpace(customerID) || customerID.Length > 5)
-                {
-                    ViewBag.Msg = "Customer ID is required and cannot be more than 20 characters.";
-                    return View();
-                }
-
-                return View("ViewAllOrders", service.GetOrderAndItemForCustomer(customerID));
-            }
-        }
-
-        public ActionResult OrderCompleted()
-        {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                ViewBag.YesAndNo = lookupsService.GetYesAndNo();
-                return View();
-            }
-        }
-
-        [HttpPost]
-        public ActionResult OrderCompleted(string yesAndNoID)
-        {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                if (yesAndNoID != "0" && yesAndNoID != "1")
-                {
-                    ViewBag.Msg = "Completed option is not valid";
-                    return View();
-                }
-
-                return View("ViewAllOrders", service.GetOrderAndItemForCompletedOrNot(yesAndNoID));
             }
         }
         
@@ -348,7 +357,7 @@ namespace WebFrontEnd.Controllers
                 Console.WriteLine(orderNo);
                 ViewBag.OrderNo = orderNo;
 
-                ViewModel vm = new ViewModel
+                Model.ViewModel vm = new Model.ViewModel
                 {
                     Order = new Order(),
                     OrderItem = new OrderItem()
@@ -377,7 +386,7 @@ namespace WebFrontEnd.Controllers
 
 
 
-                ViewModel vm = new ViewModel
+                Model.ViewModel vm = new Model.ViewModel
                 {
                     Order = order,
                     OrderItem = orderItem
@@ -475,37 +484,6 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        public ActionResult SearchByOrderNumber()
-        {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                return View();
-            }
-        }
-
-        [HttpPost]
-        public ActionResult SearchByOrderNumber(string orderNo)
-        {
-            if(Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                if(string.IsNullOrEmpty(orderNo) || string.IsNullOrWhiteSpace(orderNo) || orderNo.Length > 20)
-                {
-                    ViewBag.Msg = "Order Number is required and cannot be more than 20 characters.";
-                    return View();
-                }
-
-                return View("ViewAllOrders", service.GetOrderAndItem(orderNo));
-            }
-        }
-
         private ReportViewer GenerateProduction30PoundReport(List<OrderProduction> orders)
         {
             ReportViewer reportViewer = new ReportViewer
@@ -576,156 +554,156 @@ namespace WebFrontEnd.Controllers
             return $"{y}{jday}{"LS"}";
         }
 
-        public ActionResult SelectBoxBag(string Prod)
-        {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
+        //public ActionResult SelectBoxBag(string Prod)
+        //{
+        //    if (Session["Username"] == null)
+        //    {
+        //        return RedirectToAction("Index", "Login");
+        //    }
+        //    else
+        //    {
 
-                String[] spearator = { "?" };
+        //        String[] spearator = { "?" };
 
-                // using the method
-                String[] strlist = Prod.Split(spearator, StringSplitOptions.RemoveEmptyEntries);
-                int i = 0;
-                string strProd = "";
-                string strProdCode = "";
-                string strOrder = "";
-                string strOrderBatch = "";
-
-
-                foreach (String s in strlist)
-                {
-                    i++;
-                    if (i == 1)
-                    {
-                        strProd = s;
-                    }
-                    if (i == 2)
-                    {
-                        strProdCode = s;
-                    }
-                    if (i == 3)
-                    {
-                        strOrder = s;
-                    }
-                    if (i == 4)
-                    {
-                        strOrderBatch = s;
-                    }
-                    if (i > 4)
-                    {
-                        break;
-                    }
-                }
-
-                ViewBag.Prod = strProd;
-                ViewBag.ProdCode = strProdCode;
-
-                //ViewBag.Box = lookupsService.GetBoxFromProdCodeName(strProdCode);
-                //ViewBag.Bag = lookupsService.GetBagFromProdCodeName(strProdCode);
-
-                ViewBag.OrderNo = strOrder;
-                ViewBag.OrderBatch = strOrderBatch;
-                ViewBag.Products = lookupsService.GetProductsFromProdCodeName(strProdCode);
-                ViewBag.ProductCodes = lookupsService.GetCodesFromProdCodeName(strProdCode);
-                ViewBag.BoxSizes = lookupsService.GetBoxSizesFromProdCodeName(strProdCode);
-                ViewBag.BagSizes = lookupsService.GetBagSizesFromProdCodeName(strProdCode);
-                ViewBag.ProductGrades = setupService.GetBerryGrades();
-
-                return View("AddNewItem", new OrderItem());
-
-                //return View("AddNewItem");
-            }
-        }
+        //        // using the method
+        //        String[] strlist = Prod.Split(spearator, StringSplitOptions.RemoveEmptyEntries);
+        //        int i = 0;
+        //        string strProd = "";
+        //        string strProdCode = "";
+        //        string strOrder = "";
+        //        string strOrderBatch = "";
 
 
-        public ActionResult SelectBoxBag2(string Prod)
-        {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
+        //        foreach (String s in strlist)
+        //        {
+        //            i++;
+        //            if (i == 1)
+        //            {
+        //                strProd = s;
+        //            }
+        //            if (i == 2)
+        //            {
+        //                strProdCode = s;
+        //            }
+        //            if (i == 3)
+        //            {
+        //                strOrder = s;
+        //            }
+        //            if (i == 4)
+        //            {
+        //                strOrderBatch = s;
+        //            }
+        //            if (i > 4)
+        //            {
+        //                break;
+        //            }
+        //        }
 
-                String[] spearator = { "?" };
+        //        ViewBag.Prod = strProd;
+        //        ViewBag.ProdCode = strProdCode;
 
-                // using the method
-                String[] strlist = Prod.Split(spearator, StringSplitOptions.RemoveEmptyEntries);
-                int i = 0;
-                string strProd = "";
-                string strProdCode = "";
-                string strOrder = "";
-                string strCustomerID = "";
-                string strProdDate = "";
+        //        //ViewBag.Box = lookupsService.GetBoxFromProdCodeName(strProdCode);
+        //        //ViewBag.Bag = lookupsService.GetBagFromProdCodeName(strProdCode);
 
-                foreach (String s in strlist)
-                {
-                    i++;
-                    if (i == 1)
-                    {
-                        strProd = s;
-                    }
-                    if (i == 2)
-                    {
-                        strProdCode = s;
-                    }
-                    if (i == 3)
-                    {
-                        strOrder = s;
-                    }
-                    if (i == 4)
-                    {
-                        strCustomerID = s;
-                    }
-                    if (i == 5)
-                    {
-                        strProdDate = s;
-                    }
-                    if (i > 5)
-                    {
-                        break;
-                    }
-                }
+        //        ViewBag.OrderNo = strOrder;
+        //        ViewBag.OrderBatch = strOrderBatch;
+        //        ViewBag.Products = lookupsService.GetProductsFromProdCodeName(strProdCode);
+        //        ViewBag.ProductCodes = lookupsService.GetCodesFromProdCodeName(strProdCode);
+        //        ViewBag.BoxSizes = lookupsService.GetBoxSizesFromProdCodeName(strProdCode);
+        //        ViewBag.BagSizes = lookupsService.GetBagSizesFromProdCodeName(strProdCode);
+        //        ViewBag.ProductGrades = setupService.GetBerryGrades();
 
-                ViewBag.Prod = strProd;
-                ViewBag.ProdCode = strProdCode;
+        //        return View("AddNewItem", new OrderItem());
+
+        //        //return View("AddNewItem");
+        //    }
+        //}
 
 
+        //public ActionResult SelectBoxBag2(string Prod)
+        //{
+        //    if (Session["Username"] == null)
+        //    {
+        //        return RedirectToAction("Index", "Login");
+        //    }
+        //    else
+        //    {
 
-                //ViewBag.OrderNo = strOrder;
-                //ViewBag.OrderBatch = strOrderBatch;
-                //ViewBag.Products = lookupsService.GetProductsFromProdCodeName(strProdCode);
-                //ViewBag.ProductCodes = lookupsService.GetCodesFromProdCodeName(strProdCode);
-                //ViewBag.BoxSizes = lookupsService.GetBoxSizesFromProdCodeName(strProdCode);
-                //ViewBag.BagSizes = lookupsService.GetBagSizesFromProdCodeName(strProdCode);
-                //ViewBag.ProductGrades = setupService.GetBerryGrades();
+        //        String[] spearator = { "?" };
 
-                //return View("AddNewItem", new OrderItem());
+        //        // using the method
+        //        String[] strlist = Prod.Split(spearator, StringSplitOptions.RemoveEmptyEntries);
+        //        int i = 0;
+        //        string strProd = "";
+        //        string strProdCode = "";
+        //        string strOrder = "";
+        //        string strCustomerID = "";
+        //        string strProdDate = "";
 
-                ViewBag.Customers = lookupsService.GetCustomersByCustomerID(strCustomerID);
-                ViewBag.Products = lookupsService.GetProductsFromProdCodeName(strProdCode);
-                ViewBag.ProductCodes = lookupsService.GetCodesFromProdCodeName(strProdCode);
-                ViewBag.ProductGrades = setupService.GetBerryGrades();
-                ViewBag.BoxSizes = lookupsService.GetBoxSizesFromProdCodeName(strProdCode);
-                ViewBag.BagSizes = lookupsService.GetBagSizesFromProdCodeName(strProdCode);
-                //ViewBag.ProdDate = DateTime.Parse(strProdDate);
-                ViewBag.ProdDate = strProdDate;
-                ViewBag.OrderNo = strOrder;
+        //        foreach (String s in strlist)
+        //        {
+        //            i++;
+        //            if (i == 1)
+        //            {
+        //                strProd = s;
+        //            }
+        //            if (i == 2)
+        //            {
+        //                strProdCode = s;
+        //            }
+        //            if (i == 3)
+        //            {
+        //                strOrder = s;
+        //            }
+        //            if (i == 4)
+        //            {
+        //                strCustomerID = s;
+        //            }
+        //            if (i == 5)
+        //            {
+        //                strProdDate = s;
+        //            }
+        //            if (i > 5)
+        //            {
+        //                break;
+        //            }
+        //        }
 
-                ViewModel vm = new ViewModel
-                {
-                    Order = new Order(),
-                 OrderItem = new OrderItem()
-                };
+        //        ViewBag.Prod = strProd;
+        //        ViewBag.ProdCode = strProdCode;
 
-                return View("CreateNewOrder", vm);
-            }
 
-        }
+
+        //        //ViewBag.OrderNo = strOrder;
+        //        //ViewBag.OrderBatch = strOrderBatch;
+        //        //ViewBag.Products = lookupsService.GetProductsFromProdCodeName(strProdCode);
+        //        //ViewBag.ProductCodes = lookupsService.GetCodesFromProdCodeName(strProdCode);
+        //        //ViewBag.BoxSizes = lookupsService.GetBoxSizesFromProdCodeName(strProdCode);
+        //        //ViewBag.BagSizes = lookupsService.GetBagSizesFromProdCodeName(strProdCode);
+        //        //ViewBag.ProductGrades = setupService.GetBerryGrades();
+
+        //        //return View("AddNewItem", new OrderItem());
+
+        //        ViewBag.Customers = lookupsService.GetCustomersByCustomerID(strCustomerID);
+        //        ViewBag.Products = lookupsService.GetProductsFromProdCodeName(strProdCode);
+        //        ViewBag.ProductCodes = lookupsService.GetCodesFromProdCodeName(strProdCode);
+        //        ViewBag.ProductGrades = setupService.GetBerryGrades();
+        //        ViewBag.BoxSizes = lookupsService.GetBoxSizesFromProdCodeName(strProdCode);
+        //        ViewBag.BagSizes = lookupsService.GetBagSizesFromProdCodeName(strProdCode);
+        //        //ViewBag.ProdDate = DateTime.Parse(strProdDate);
+        //        ViewBag.ProdDate = strProdDate;
+        //        ViewBag.OrderNo = strOrder;
+
+        //        Model.ViewModel vm = new Model.ViewModel
+        //        {
+        //            Order = new Order(),
+        //         OrderItem = new OrderItem()
+        //        };
+
+        //        return View("CreateNewOrder", vm);
+        //    }
+
+        //}
 
         public ActionResult EditItem(string OrderNo, string ProdCodeID )
         {
@@ -752,7 +730,15 @@ namespace WebFrontEnd.Controllers
             {
                 service.DeleteOrder(orderNo, Session["Username"].ToString());
 
-                return View("ViewAllOrders", service.GetAllOrdersAndItems());
+                OrderListVM vm = new OrderListVM()
+                {
+                    DisplayOrder = new Order(),
+                    OrderList = service.GetOrderList()
+                };
+
+                ViewBag.Customers = lookupsService.GetAllCustomers();
+
+                return View("ViewAllOrders", vm);
             }
         }
 
