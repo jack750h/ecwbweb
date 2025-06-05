@@ -19,14 +19,20 @@ namespace Repository
             db = new DataAccess();
         }
 
-        public bool DeleteProductionTrackerInfo(int productionID, string username, string ip)
+        public bool DeleteProductionTrackerInfo(List<int> productionIDs, string username, string ip)
         {
+            string idString = string.Join(",", productionIDs);
+
+            string actionText = productionIDs.Count == 1
+                ? $"DELETE ProdID {idString}"
+                : $"DELETE ProdIDs {idString}";
+
             List<ParmStruct> parms = new List<ParmStruct>
             {
-                new ParmStruct("@ProductionID", SqlDbType.Int, 0, productionID, ParameterDirection.Input),
+                new ParmStruct("@ProductionIDs", SqlDbType.VarChar, int.MaxValue, idString, ParameterDirection.Input),
                 new ParmStruct("@DateTime", SqlDbType.DateTime, 0, DateTime.Now, ParameterDirection.Input),
                 new ParmStruct("@Username", SqlDbType.VarChar, 50, username, ParameterDirection.Input),
-                new ParmStruct("@Action", SqlDbType.VarChar, 50, $"DELETE ProdID {productionID}", ParameterDirection.Input),
+                new ParmStruct("@Action", SqlDbType.VarChar, 50, actionText, ParameterDirection.Input),
                 new ParmStruct("@IP", SqlDbType.VarChar, 50, ip, ParameterDirection.Input),
 
             };

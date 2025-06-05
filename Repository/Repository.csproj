@@ -45,6 +45,7 @@
     <Compile Include="LookupsRepo.cs" />
     <Compile Include="OrderRepo.cs" />
     <Compile Include="Production30PoundRepo.cs" />
+    <Compile Include="RecycleBinRepo.cs" />
     <Compile Include="ProductionRepo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ReceivingRepo.cs" />

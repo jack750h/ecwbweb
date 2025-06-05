@@ -85,7 +85,8 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        public ActionResult DeleteProductionTrackerInfo(int productionID, string lotNumber)
+        public ActionResult DeleteProductionTrackerInfo(List<int> productionIDs, 
+            string lotNumber)
         {
             if (Session["Username"] == null)
             {
@@ -93,7 +94,7 @@ namespace WebFrontEnd.Controllers
             }
             else
             {
-                service.DeleteProductionTrackerInfo(productionID,
+                service.DeleteProductionTrackerInfo(productionIDs,
                     (string)Session["Username"],
                     IpAddressHelper.NormalizeToIPv4(Request.UserHostAddress));
 

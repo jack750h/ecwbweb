@@ -35,46 +35,6 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        public ActionResult DeleteProductionTrackerInfo(string productionID, List<ProductionTracker> productionTrackerInfo)
-        {
-            try
-            {
-                if (Session["Username"] != null)
-                {
-                    if (string.IsNullOrEmpty(productionID))
-                    {
-                        ViewBag.Msg = "Production ID is required.";
-                        return View("ProductionTrackerReport",productionTrackerInfo);
-                    }
-
-                    if (!int.TryParse(productionID, out int id))
-                    {
-                        ViewBag.Msg = "Production ID must be a number.";
-                        return View("ProductionTrackerReport", productionTrackerInfo);
-                    }
-
-                    service.DeleteProductionTrackerInfo(
-                        id,
-                        (string)Session["Username"],
-                        IpAddressHelper.NormalizeToIPv4(Request.UserHostAddress)
-                    );
-
-                    TempData["Success"] = "Bin deleted successfully.";
-                    return View("ProductionTrackerReport", productionTrackerInfo);
-                }
-
-                return RedirectToAction("Index", "Login");
-            }
-            catch (Exception ex)
-            {
-                TempData["Error"] = "There was a problem deleting the bin, " +
-                    "please screenshot this entire page and submit a ticket at: " +
-                    "https://advateksupport.azurewebsites.net/Home";
-                Console.Write(ex.ToString());
-                return View();
-            }
-        }
-
         public ActionResult ProductionTrackerBinNo()
         {
             return View();
@@ -340,6 +300,34 @@ namespace WebFrontEnd.Controllers
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProductionTrackerInfo", productionTrackerInfo));
 
             return reportViewer;
+        }
+
+        [HttpPost]
+        public ActionResult DeleteProductionTrackerInfo(List<int> productionIDs)
+        {
+            if (productionIDs != null && productionIDs.Any())
+            {
+                service.DeleteProductionTrackerInfo(
+                        productionIDs,
+                        (string)Session["Username"],
+                        IpAddressHelper.NormalizeToIPv4(Request.UserHostAddress)
+                    );
+
+                string actionText = productionIDs.Count == 1
+                ? $"Bin deleted successfully."
+                : $"Bins deleted successfully.";
+
+                TempData["Success"] = actionText;
+            }
+            else
+            {
+                ViewBag.Msg = "Please select at least one bin to delete.";
+            }
+
+            List<ProductionTracker> productionTrackerInfo = service.GetProductionTrackerInfo();
+            ViewBag.Count = productionTrackerInfo.Count;
+            ViewBag.ReportViewer = GenerateProductionTrackerReport(productionTrackerInfo);
+            return View("ProductionTrackerReport", productionTrackerInfo);
         }
     }
 }
