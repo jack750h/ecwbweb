@@ -11,15 +11,20 @@
     <script src="https://kit.fontawesome.com/d37d621ca1.js" crossorigin="anonymous"></script>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
         <div class="container-fluid">
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-center">
                     <li class="nav-item">
-                        @Html.ActionLink("East Coast Wild Blueberries", "Index", "Home", new { area = "" }, new { @class = "navbar-brand nav-link active" })
+                        @*@Html.ActionLink("East Coast Wild Blueberries", "Index", "Home", new { area = "" }, new { @class = "navbar-brand nav-link active" })*@
+                        <div class="card">
+                            <a href="@Url.Action("Index", "Home")">
+                                <img style="width: 200px;" src="~/Content/Images/logo.png" />
+                            </a>
+                        </div>
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
