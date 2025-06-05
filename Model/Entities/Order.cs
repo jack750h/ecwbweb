@@ -37,8 +37,6 @@ namespace Model
         public DateTime? ProductionDate { get; set; }
 
         [Display(Name = "Best Before Date")]
-        //[DisplayFormat(DataFormatString = "{0:MMMM dd, yyyy}")]
-        [DataType(DataType.Date)]
         public DateTime BestBeforeDate { get; set; }
 
         [Display(Name = "Order Completed?")]

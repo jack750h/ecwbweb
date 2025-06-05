@@ -73,8 +73,6 @@ namespace Service
 
         public bool EditOrder(Order order)
         {
-            order.BestBeforeDate = order.ProductionDate.Value.AddYears(2);
-
             return repo.EditOrder(order);
         }
 

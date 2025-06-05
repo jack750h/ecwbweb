@@ -95,6 +95,8 @@ namespace WebFrontEnd.Controllers
 
                 if (ModelState.IsValid)
                 {
+                    order.BestBeforeDate = order.ProductionDate.Value.AddYears(2);
+
                     if (service.EditOrder(order))
                     {
                         ViewBag.SuccessMsg = $"Order #{order.OrderNo} has been successfully edited!";
@@ -385,77 +387,12 @@ namespace WebFrontEnd.Controllers
                 {
                     ViewBag.Msg = "Order Number already exists! Try refreshing the page, please contact your systems administrator if the error persists.";
                     return View(vm);
-                } 
-                /*if (string.IsNullOrEmpty(order.OrderBatch) || string.IsNullOrWhiteSpace(order.OrderBatch))
-                {
-                    ViewBag.Msg = "Finished Lot Code is required!";
-                    return View(vm);
                 }
-                if (order.OrderBatch.Length > 50)
-                {
-                    ViewBag.Msg = "Finished Lot Code cannot be longer than 50 characters!";
-                    return View(vm);
-                }
-                if (string.IsNullOrEmpty(order.SemiLotCode) || string.IsNullOrWhiteSpace(order.SemiLotCode))
-                {
-                    ViewBag.Msg = "Semi-Finished Lot Code is required!";
-                    return View(vm);
-                }
-                if (order.SemiLotCode.Length > 50)
-                {
-                    ViewBag.Msg = "Semi-Finished Lot Code cannot be longer than 50 characters!";
-                    return View(vm);
-                }*/
-                //if (order.CustomerID <= 0)
-                //{
-                //    ViewBag.Msg = "Customer is required!";
-                //    return View(vm);
-                //}
-                //if (!order.ProductionDate.HasValue)
-                //{
-                //    ViewBag.Msg = "Production Date is required!";
-                //    return View(vm);
-                //}
-
-                //if(orderItem.ProductID <= 0)
-                //{
-                //    ViewBag.Msg = "Product is required!";
-                //    return View(vm);
-                //}
-                //if(orderItem.ProductCode <= 0)
-                //{
-                //    ViewBag.Msg = "Product Code is required!";
-                //    return View(vm);
-                //}
-                //int id = lookupsService.GetProductIDForCode(orderItem.ProductCode);
-                //if(orderItem.ProductID != id)
-                //{
-                //    ViewBag.Msg = "Please select a proper Product Code for the selected Product!";
-                //    return View(vm);
-                //}
-                //if(orderItem.CasesPerPallet <= 0 || orderItem.CasesPerPallet > orderItem.TotalCassesQty)
-                //{
-                //    ViewBag.Msg = "Cases Per Pallet cannot be 0 or more than Total Cases Quantity";
-                //    return View(vm);
-                //}
-                //if(orderItem.TotalCassesQty <= 0 || orderItem.TotalCassesQty < orderItem.CasesPerPallet)
-                //{
-                //    ViewBag.Msg = "Total Cases Quantity cannot be 0 or less than Cases Per Pallet";
-                //    return View(vm);
-                //}
-                //if(orderItem.ProductGrade <= 0)
-                //{
-                //    ViewBag.Msg = "Product Grade is required.";
-                //    return View(vm);
-                //}
 
                 if (ModelState.IsValid)
                 {
                     order.BestBeforeDate = order.ProductionDate.Value.AddYears(2);
                     order.CreatedDate = DateTime.Now;
-
-                    if (string.IsNullOrEmpty(order.Notes) || string.IsNullOrWhiteSpace(order.Notes))
-                        order.Notes = "";
 
                     string count = service.GetOrderCountForDay().ToString().PadLeft(3, '0');
 
@@ -587,12 +524,6 @@ namespace WebFrontEnd.Controllers
 
         public static string GetJulianDate()
         {
-            //JulianCalendar calendar = new JulianCalendar();
-            //var today = DateTime.Today;
-            //var dateInJulian = calendar.ToDateTime(today.Year, today.Month, today.Day, today.Hour, today.Minute, today.Second, today.Millisecond);
-
-            //return string.Format("{0}{1}", dateInJulian.ToString("yy"), dateInJulian.DayOfYear);
-
             string day = DateTime.Now.DayOfYear.ToString();
 
             return $"{DateTime.Now.ToString("yy")}{day.PadLeft(3, '0')}";
@@ -600,7 +531,6 @@ namespace WebFrontEnd.Controllers
 
         public static string GetNewFinishedLotCode(string ProdName)
         {
-            //Finished lot code - 2066BL001 (2) = year (066) = Julian date (BL) =Blueberry (001) = sequence
             string year = DateTime.Now.Year.ToString();
             string day = DateTime.Now.DayOfYear.ToString();
             string y = year.Substring(year.Length - 1);
