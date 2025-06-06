@@ -302,32 +302,48 @@ namespace WebFrontEnd.Controllers
             return reportViewer;
         }
 
-        [HttpPost]
-        public ActionResult DeleteProductionTrackerInfo(List<int> productionIDs)
+        public ActionResult DeleteBinDisplay(int prodID)
         {
-            if (productionIDs != null && productionIDs.Any())
+            if (Session["Username"] != null)
             {
-                service.DeleteProductionTrackerInfo(
-                        productionIDs,
+                List<ProductionTracker> productionTrackerInfo = service.GetProductionTrackerInfoByProdID(prodID);
+                ViewBag.Count = productionTrackerInfo.Count;
+                ViewBag.ReportViewer = GenerateProductionTrackerReport(productionTrackerInfo);
+                return View(productionTrackerInfo);
+            }
+
+            return RedirectToAction("Index", "Login");
+        }
+
+        [HttpPost]
+        public ActionResult DeleteBin(int prodID)
+        {
+            try
+            {
+                if (Session["Username"] != null)
+                {
+                    service.DeleteBin(
+                        prodID,
                         (string)Session["Username"],
                         IpAddressHelper.NormalizeToIPv4(Request.UserHostAddress)
                     );
 
-                string actionText = productionIDs.Count == 1
-                ? $"Bin deleted successfully."
-                : $"Bins deleted successfully.";
+                    TempData["Success"] = "Bin deleted successfully.";
 
-                TempData["Success"] = actionText;
+                    return RedirectToAction("ProductionTracker");
+                }
+                return RedirectToAction("Index", "Login");
             }
-            else
+            catch (Exception ex)
             {
-                ViewBag.Msg = "Please select at least one bin to delete.";
+                ViewBag.ProdID = prodID;
+                TempData["Error"] = "There was a problem retrieving the customers, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
+                
+                return RedirectToAction("DeleteBinDisplay", new { prodID });
             }
-
-            List<ProductionTracker> productionTrackerInfo = service.GetProductionTrackerInfo();
-            ViewBag.Count = productionTrackerInfo.Count;
-            ViewBag.ReportViewer = GenerateProductionTrackerReport(productionTrackerInfo);
-            return View("ProductionTrackerReport", productionTrackerInfo);
         }
     }
 }

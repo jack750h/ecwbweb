@@ -19,11 +19,11 @@ namespace Repository
             db = new DataAccess();
         }
 
-        public List<ProductionTracker> GetDeletedProductionTrackerInfo()
+        public List<ProductionTracker> GetDeletedProductionBins()
         {
             List<ProductionTracker> productionTrackers = new List<ProductionTracker>();
 
-            DataTable dt = db.GetData("spGetDeletedProductionTrackerInfo");
+            DataTable dt = db.GetData("spGetDeletedProductionBins");
 
             foreach (DataRow row in dt.Rows)
             {
@@ -33,25 +33,48 @@ namespace Repository
             return productionTrackers;
         }
 
-        public bool RestoreProductionTrackerInfo(List<int> productionIDs, string username, string ip)
+        public List<Production30Pound> GetDeletedProduction30PoundPalletes()
         {
-            string idString = string.Join(",", productionIDs);
+            List<Production30Pound> productions = new List<Production30Pound>();
 
-            string actionText = productionIDs.Count == 1
-                ? $"RESTORE ProdID {idString}"
-                : $"RESTORE ProdIDs {idString}";
+            DataTable dt = db.GetData("spGetDeletedProduction30PoundPalletes");
 
+            foreach (DataRow row in dt.Rows)
+            {
+                productions.Add(PopulateProduction30PoundObj(row));
+            }
+
+            return productions;
+        }
+
+        public bool RestoreBin(int prodID, string username, string ip)
+        {
             List<ParmStruct> parms = new List<ParmStruct>
             {
-                new ParmStruct("@ProductionIDs", SqlDbType.VarChar, int.MaxValue, idString, ParameterDirection.Input),
+                new ParmStruct("@ProductionID", SqlDbType.VarChar, int.MaxValue, prodID, ParameterDirection.Input),
                 new ParmStruct("@DateTime", SqlDbType.DateTime, 0, DateTime.Now, ParameterDirection.Input),
                 new ParmStruct("@Username", SqlDbType.VarChar, 50, username, ParameterDirection.Input),
-                new ParmStruct("@Action", SqlDbType.VarChar, 50, actionText, ParameterDirection.Input),
+                new ParmStruct("@Action", SqlDbType.VarChar, 50, $"RESTORE Bin with ProductionID {prodID}", ParameterDirection.Input),
                 new ParmStruct("@IP", SqlDbType.VarChar, 50, ip, ParameterDirection.Input),
 
             };
 
-            return db.SendData("spRestoreProductionTrackerInfo", parms) > 0;
+            return db.SendData("spRestoreBin", parms) > 0;
+        }
+
+        public bool RestorePallete(int id, string username, string ip)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ID", SqlDbType.VarChar, int.MaxValue, id, ParameterDirection.Input),
+                new ParmStruct("@DateTime", SqlDbType.DateTime, 0, DateTime.Now, ParameterDirection.Input),
+                new ParmStruct("@Username", SqlDbType.VarChar, 50, username, ParameterDirection.Input),
+                new ParmStruct("@Action", SqlDbType.VarChar, 50, $"RESTORE Pallete with Production30PoundID {id}", ParameterDirection.Input),
+                new ParmStruct("@IP", SqlDbType.VarChar, 50, ip, ParameterDirection.Input),
+
+            };
+
+            return db.SendData("spRestorePallete", parms) > 0;
         }
 
         private static ProductionTracker PopulateProductionTrackerObj(DataRow row)
@@ -146,6 +169,74 @@ namespace Repository
                 data.TrailerNumber = "";
             else
                 data.TrailerNumber = row["TrailerNumber"].ToString();
+
+            return data;
+        }
+
+        private Production30Pound PopulateProduction30PoundObj(DataRow row)
+        {
+            Production30Pound data = new Production30Pound();
+
+            if (row.IsNull("ID"))
+                data.ID = 0;
+            else
+                data.ID = Convert.ToInt32(row["ID"]);
+            if (row.IsNull("LotNo"))
+                data.LotNo = "";
+            else
+                data.LotNo = row["LotNo"].ToString();
+            if (row.IsNull("PalletNo"))
+                data.PalletNo = 0;
+            else
+                data.PalletNo = Convert.ToInt64(row["PalletNo"]);
+            if (row.IsNull("OrderNo"))
+                data.OrderNo = "";
+            else
+                data.OrderNo = row["OrderNo"].ToString();
+            if (row.IsNull("BatchNo"))
+                data.BatchNo = "";
+            else
+                data.BatchNo = row["BatchNo"].ToString();
+            if (row.IsNull("Gross"))
+                data.Gross = 0.00m;
+            else
+                data.Gross = Convert.ToDecimal(row["Gross"]);
+            if (row.IsNull("Tare"))
+                data.Tare = 0.00m;
+            else
+                data.Tare = Convert.ToDecimal(row["Tare"]);
+            if (row.IsNull("Net"))
+                data.Net = 0.00m;
+            else
+                data.Net = Convert.ToDecimal(row["Net"]);
+            if (row.IsNull("NumCases"))
+                data.NumCases = 0;
+            else
+                data.NumCases = Convert.ToInt32(row["NumCases"]);
+            if (row.IsNull("Unit"))
+                data.Unit = "";
+            else
+                data.Unit = row["Unit"].ToString();
+            if (row.IsNull("RecDateTime"))
+                data.RecDateTime = DateTime.Now;
+            else
+                data.RecDateTime = Convert.ToDateTime(row["RecDateTime"]);
+            if (row.IsNull("InsDateTime"))
+                data.InsDateTime = DateTime.Now;
+            else
+                data.InsDateTime = Convert.ToDateTime(row["InsDateTime"]);
+            if (row.IsNull("StateCode"))
+                data.StateCode = 0;
+            else
+                data.StateCode = Convert.ToInt32(row["StateCode"]);
+            if (row.IsNull("PCodeName"))
+                data.ProductCode = "";
+            else
+                data.ProductCode = row["PCodeName"].ToString();
+            if (row.IsNull("BoxName"))
+                data.BoxSize = "";
+            else
+                data.BoxSize = row["BoxName"].ToString();
 
             return data;
         }

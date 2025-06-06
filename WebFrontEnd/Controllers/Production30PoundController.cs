@@ -670,6 +670,49 @@ namespace WebFrontEnd.Controllers
                 return RedirectToAction("BagSizeList");
             }
         }
+
+        public ActionResult DeletePalleteDisplay(int id)
+        {
+            if (Session["Username"] != null)
+            {
+                List<Production30Pound> production30PoundInfo = service.GetProduction30PoundInfoByID(id);
+                ViewBag.Count = production30PoundInfo.Count;
+                ViewBag.ReportViewer = GenerateProduction30PoundReport(production30PoundInfo);
+                return View(production30PoundInfo);
+            }
+
+            return RedirectToAction("Index", "Login");
+        }
+
+        [HttpPost]
+        public ActionResult DeletePallete(int id)
+        {
+            try
+            {
+                if (Session["Username"] != null)
+                {
+                    service.DeletePallete(
+                        id,
+                        (string)Session["Username"],
+                        IpAddressHelper.NormalizeToIPv4(Request.UserHostAddress)
+                    );
+
+                    TempData["Success"] = "Pallete deleted successfully.";
+                    return RedirectToAction("ProductionTracker");
+                }
+                return RedirectToAction("Index", "Login");
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ProdID = id;
+                TempData["Error"] = "There was a problem deleting the pallete, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
+
+                return RedirectToAction("DeletePalleteDisplay", new { id });
+            }
+        }
         //_______________________
 
         private ReportViewer GenerateProduction30PoundReport(List<Production30Pound> production30PoundInfo)

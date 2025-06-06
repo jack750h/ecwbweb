@@ -1,0 +1,93 @@
+﻿﻿@model List<Model.ProductionTracker>
+@using ReportViewerForMvc;
+
+@{
+    ViewBag.Title = "Delete Bin";
+}
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2 class="card-text text-center">Delete Bin</h2>
+    </div>
+</div>
+
+@if (ViewBag.Count > 0)
+{
+    <div id="report-viewer-wrapper" class="text-center position-relative">
+        <div id="loading-spinner" class="spinner-border text-primary" role="status"
+             style="width: 3rem; height: 3rem; margin-top: 20px;">
+        </div>
+
+        <div id="report-viewer-container" class="d-none">
+            @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
+        </div>
+    </div>
+
+    <br />
+
+    <div id="card-trash" class="d-flex justify-content-center mt-4 d-none w-100">
+        <div class="card border-dark p-4 mx-auto" style="max-width: 500px; width: 100%;">
+            <h5 class="mb-3 text-center">Confirm to delete this bin:</h5>
+            <div class="text-center">
+                @using (Html.BeginForm("DeleteBin", "Production", FormMethod.Post, new { id = "deleteForm" }))
+                {
+                    <button type="submit" class="btn btn-danger" title="Delete">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card border-dark">
+        <div class="card-body text-center">
+            <h3>An error has ocurred, please try again.</h3>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            function waitForIframeLoad(callback) {
+                const interval = setInterval(() => {
+                    const iframe = $('#report-viewer-container iframe');
+                    if (iframe.length > 0) {
+                        try {
+                            const iframeDoc = iframe[0].contentDocument || iframe[0].contentWindow.document;
+                            if (iframeDoc.readyState === 'complete' || iframeDoc.readyState === 'interactive') {
+                                clearInterval(interval);
+                                callback();
+                            }
+                        } catch (e) {
+                            console.log('Iframe load error:', e);
+                        }
+                    }
+                }, 300); // Check every 300ms
+            }
+
+            waitForIframeLoad(function () {
+                console.log('Iframe loaded, hiding spinner and showing report');
+
+                $('#loading-spinner').fadeOut(200, function () {
+                    $('#report-viewer-container')
+                        .hide()
+                        .removeClass('d-none')
+                        .fadeIn(500, function () {
+                            console.log('Report viewer shown');
+                            $('#card-trash')
+                                .hide()
+                                .removeClass('d-none')
+                                .fadeIn(500, function () {
+                                    console.log('Delete card shown');
+                                });
+                        });
+                });
+            });
+        });
+
+    </script>
+}

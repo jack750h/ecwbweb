@@ -14,52 +14,96 @@ namespace WebFrontEnd.Controllers
     public class RecycleBinController : Controller
     {
         private readonly RecycleBinService service = new RecycleBinService();
- 
-        public ActionResult Index()
+        private readonly ProductionService serviceP = new ProductionService();
+        private readonly Production30PoundService serviceP30 = new Production30PoundService();
+
+        public ActionResult RestoreBin()
         {
-            if (Session["Username"] == null)
+            if (Session["Username"] != null)
             {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                List<ProductionTracker> productionTrackerInfo = service.GetDeletedProductionTrackerInfo();
+                List<ProductionTracker> productionTrackerInfo = service.GetDeletedProductionBins();
                 ViewBag.Count = productionTrackerInfo.Count;
                 ViewBag.ReportViewer = GenerateProductionTrackerReport(productionTrackerInfo);
                 return View(productionTrackerInfo);
             }
+                return RedirectToAction("Index", "Login");
+        }
+        public ActionResult RestoreBinDisplay(int id)
+        {
+            if (Session["Username"] != null)
+            {
+                List<ProductionTracker> productionTrackerInfo = serviceP.GetProductionTrackerInfoByProdID(id);
+                ViewBag.Count = productionTrackerInfo.Count;
+                ViewBag.ReportViewer = GenerateProductionTrackerReport(productionTrackerInfo);
+                return View(productionTrackerInfo);
+            }
+                return RedirectToAction("Index", "Login");
         }
 
         [HttpPost]
-        public ActionResult RestoreProductionTrackerInfo(List<int> productionIDs)
+        public ActionResult RestoreBin(int prodID)
         {
-            if (productionIDs != null && productionIDs.Any())
+            try
             {
-                service.RestoreProductionTrackerInfo(
-                        productionIDs,
+                service.RestoreBin(
+                        prodID,
                         (string)Session["Username"],
                         IpAddressHelper.NormalizeToIPv4(Request.UserHostAddress)
                     );
 
-                string actionText = productionIDs.Count == 1
-                ? $"Bin restored successfully."
-                : $"Bins restored successfully.";
-
-                TempData["Success"] = actionText;
-                return RedirectToAction("Index");
+                TempData["Success"] = "Bin restored successfully.";
+                return RedirectToAction("RestoreBin");
             }
-            else
+            catch (Exception ex)
             {
-                ViewBag.Msg = "Please select at least one bin to restore.";
-
+                TempData["Error"] = "Bin not restored.";
+                return RedirectToAction("RestoreBinDisplay", new { prodID });
             }
-
-            List<ProductionTracker> productionTrackerInfo = service.GetDeletedProductionTrackerInfo();
-            ViewBag.Count = productionTrackerInfo.Count;
-            ViewBag.ReportViewer = GenerateProductionTrackerReport(productionTrackerInfo);
-            return View("Index", productionTrackerInfo);
         }
 
+        public ActionResult RestorePallete()
+        {
+            if (Session["Username"] != null)
+            {
+                List<Production30Pound> production30PoundInfo = service.GetDeletedProduction30PoundPalletes();
+                ViewBag.Count = production30PoundInfo.Count;
+                ViewBag.ReportViewer = GenerateProduction30PoundReport(production30PoundInfo);
+                return View(production30PoundInfo);
+            }
+                return RedirectToAction("Index", "Login");
+        }
+
+        public ActionResult RestorePalleteDisplay(int id)
+        {
+            if (Session["Username"] != null)
+            {
+                List<Production30Pound> production30PoundInfo = serviceP30.GetProduction30PoundInfoByID(id);
+                ViewBag.Count = production30PoundInfo.Count;
+                ViewBag.ReportViewer = GenerateProduction30PoundReport(production30PoundInfo);
+                return View(production30PoundInfo);
+            }
+                return RedirectToAction("Index", "Login");
+        }
+        [HttpPost]
+        public ActionResult RestorePallete(int id)
+        {
+            try
+            {
+                service.RestorePallete(
+                        id,
+                        (string)Session["Username"],
+                        IpAddressHelper.NormalizeToIPv4(Request.UserHostAddress)
+                    );
+
+                TempData["Success"] = "Pallete restored successfully.";
+                return RedirectToAction("RestorePallete");
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "Pallete not restored.";
+                return RedirectToAction("RestorePalleteDisplay", new { id });
+            }
+        }
         private ReportViewer GenerateProductionTrackerReport(List<ProductionTracker> productionTrackerInfo)
         {
             ReportViewer reportViewer = new ReportViewer
@@ -71,6 +115,21 @@ namespace WebFrontEnd.Controllers
 
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ProductionTrackerReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProductionTrackerInfo", productionTrackerInfo));
+
+            return reportViewer;
+        }
+        private ReportViewer GenerateProduction30PoundReport(List<Production30Pound> production30PoundInfo)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            reportViewer.LocalReport.EnableHyperlinks = true;
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\Production30PoundReport.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("Production30PoundInfo", production30PoundInfo));
 
             return reportViewer;
         }

@@ -16,14 +16,24 @@ namespace Service
         {
             repo = new RecycleBinRepo();
         }
-        public List<ProductionTracker> GetDeletedProductionTrackerInfo()
+        public List<ProductionTracker> GetDeletedProductionBins()
         {
-            return repo.GetDeletedProductionTrackerInfo();
+            return repo.GetDeletedProductionBins();
         }
 
-        public bool RestoreProductionTrackerInfo(List<int> productionIDs, string username, string ip)
+        public List<Production30Pound> GetDeletedProduction30PoundPalletes()
         {
-            return repo.RestoreProductionTrackerInfo(productionIDs, username, ip);
+            return repo.GetDeletedProduction30PoundPalletes();
+        }
+
+        public bool RestoreBin(int prodID, string username, string ip)
+        {
+            return repo.RestoreBin(prodID, username, ip);
+        }
+
+        public bool RestorePallete(int ID, string username, string ip)
+        {
+            return repo.RestorePallete(ID, username, ip);
         }
     }
 }
