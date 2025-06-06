@@ -1,5 +1,6 @@
 ﻿using Microsoft.Reporting.WebForms;
 using Model;
+using Model.DTO;
 using Service;
 using System;
 using System.Collections.Generic;
@@ -79,6 +80,11 @@ namespace WebFrontEnd.Controllers
                     orders = orders.Where(order => order.OrderCompleted == (completedQuery == "Y")).ToList();
                 }
 
+                if (orders.Count == 1 && !string.IsNullOrWhiteSpace(orderNoQuery))
+                {
+                    return RedirectToAction("OrderEditDetails", new { orderNo = orderNoQuery });
+                }
+
                 OrderListVM vm = new OrderListVM()
                 {
                     OrderNoQuery = orderNoQuery,
@@ -126,12 +132,17 @@ namespace WebFrontEnd.Controllers
 
                 if (ModelState.IsValid)
                 {
-                    order.BestBeforeDate = order.ProductionDate.Value.AddYears(2);
+                    var orderInDb = service.GetOrderDetails(order.OrderNo);
 
-                    if (service.EditOrder(order))
+                    if (DbOrderDifferent(orderInDb, order))
                     {
-                        ViewBag.SuccessMsg = $"Order #{order.OrderNo} has been successfully edited!";
-                        return View(service.GetOrderDetails(order.OrderNo));
+                        order.BestBeforeDate = order.ProductionDate.Value.AddYears(2);
+
+                        if (service.EditOrder(order, Session["Username"].ToString()))
+                        {
+                            ViewBag.SuccessMsg = $"Order #{order.OrderNo} has been successfully edited!";
+                            return View(service.GetOrderDetails(order.OrderNo));
+                        }
                     }
                 }
 
@@ -142,7 +153,7 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        public ActionResult ItemEditDetails(string orderNo, string prodCodeID)
+        public ActionResult ItemEditDetails(string orderNo, int orderItemsID)
         {
             if (Session["Username"] == null)
             {
@@ -163,7 +174,7 @@ namespace WebFrontEnd.Controllers
                     return View("ViewAllOrders", vm);
                 }
 
-                var item = service.GetOrderItem(orderNo, prodCodeID);
+                var item = service.GetOrderItem(orderItemsID);
 
                 if (item != null)
                 {
@@ -214,15 +225,45 @@ namespace WebFrontEnd.Controllers
 
                 if (ModelState.IsValid)
                 {
-                    if (service.EditItem(orderItem))
+                    var itemInDb = service.GetOrderItem(orderItem.OrderItemsID);
+
+                    if (DbItemDifferent(itemInDb, orderItem))
                     {
-                        ViewBag.SuccessMsg = $"#{orderItem.OrderItemsID} ({orderItem.Product}) from Order #{orderItem.OrderNo} has been successfully edited!";
-                        return View(service.GetOrderItem(orderItem.OrderNo, orderItem.ProductCode.ToString()));
+                        if (service.EditItem(orderItem, Session["Username"].ToString()))
+                        {
+                            ViewBag.SuccessMsg = $"#{orderItem.OrderItemsID} ({orderItem.Product}) from Order #{orderItem.OrderNo} has been successfully edited!";
+                            return View(service.GetOrderItem(orderItem.OrderItemsID));
+                        }
                     }
                 }
 
                 return View(orderItem);
             }
+        }
+
+        private bool DbOrderDifferent(Order orderInDb, Order editedOrder)
+        {
+            return (
+                orderInDb.CustomerID != editedOrder.CustomerID ||
+                orderInDb.ProductionDate != editedOrder.ProductionDate ||
+                orderInDb.BestBeforeDate != editedOrder.BestBeforeDate ||
+                orderInDb.Notes != editedOrder.Notes
+            );
+        }
+
+        private bool DbItemDifferent(OrderItem itemInDb, OrderItem editedItem)
+        {
+            return (
+                itemInDb.ProductID != editedItem.ProductID ||
+                itemInDb.ProductCode != editedItem.ProductCode ||
+                itemInDb.ProductGrade != editedItem.ProductGrade ||
+                itemInDb.BoxSize != editedItem.BoxSize ||
+                itemInDb.BagSize != editedItem.BagSize ||
+                itemInDb.CasesPerPallet != editedItem.CasesPerPallet ||
+                itemInDb.TotalCassesQty != editedItem.TotalCassesQty ||
+                itemInDb.CustomerItemCode != editedItem.CustomerItemCode ||
+                itemInDb.CustomerMaterialDescription != editedItem.CustomerMaterialDescription
+            );
         }
 
         public ActionResult FlipCompleted(string orderNo, string? orderNoQuery, int? customerIDQuery, string? completedQuery)
@@ -247,7 +288,7 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        public ActionResult FlipItemCompleted(string orderNo, string prodCodeID)
+        public ActionResult FlipItemCompleted(string orderNo, int orderItemsID)
         {
             if (Session["Username"] == null)
             {
@@ -255,7 +296,7 @@ namespace WebFrontEnd.Controllers
             }
             else
             {
-                var item = service.GetOrderItem(orderNo, prodCodeID);
+                var item = service.GetOrderItem(orderItemsID);
 
                 if (service.DoesOrderExist(orderNo) == 0)
                 {
@@ -272,7 +313,7 @@ namespace WebFrontEnd.Controllers
 
                 if (item != null)
                 {
-                    service.FlipItemCompleted(orderNo, prodCodeID, item.ItemCompleted.ToUpper());
+                    service.FlipItemCompleted(orderItemsID, item.ItemCompleted.ToUpper());
                 }
 
                 ViewBag.Customers = lookupsService.GetCustomers();
@@ -705,7 +746,7 @@ namespace WebFrontEnd.Controllers
 
         //}
 
-        public ActionResult EditItem(string OrderNo, string ProdCodeID )
+        public ActionResult EditItem(int orderItemID)
         {
             if (Session["Username"] == null)
             {
@@ -716,7 +757,7 @@ namespace WebFrontEnd.Controllers
                 //ViewBag.CustomerID = CustomerID;
 
                 
-                return View(service.GetOrderItem(OrderNo, ProdCodeID));
+                return View(service.GetOrderItem(orderItemID));
             }
         }
 
@@ -757,5 +798,17 @@ namespace WebFrontEnd.Controllers
             }
         }
 
+        [HttpGet]
+        public JsonResult GetSelectionsByProductCode(int prodCodeID)
+        {
+            if (Session["Username"] == null)
+            {
+                return null;
+            }
+
+            var selectionDTO = service.GetProductCodeSelectionDTO(prodCodeID);
+
+            return Json(selectionDTO, JsonRequestBehavior.AllowGet);
+        }
     }
 }

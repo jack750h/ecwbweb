@@ -6,9 +6,9 @@
 
 @if (ViewBag.SuccessMsg != null)
 {
-    <div id="successMsg" class="toast align-items-center w-75 mx-auto mb-2 bg-success text-white" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
+    <div id="successMsg" class="toast align-items-center w-100 mx-auto mb-2 bg-success text-white" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
         <div class="d-flex">
-            <div class="toast-body">
+            <div class="toast-body" style="font-size: 18px;">
                 #@Model.OrderItemsID (@Model.Product) from Order #@Model.OrderNo has been successfully edited!
             </div>
             <button type="button" class="btn me-2 m-auto" data-bs-dismiss="toast" aria-label="Close">
@@ -42,7 +42,7 @@
 
                 @Html.ValidationSummary(true, "", new { @class = "text-danger" })
 
-                <div class="form-group">
+                <div class="form-group mb-2">
                     @Html.LabelFor(model => model.OrderNo, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
                         @Html.EditorFor(model => model.OrderNo, new { htmlAttributes = new { @class = "form-control", @disabled = true } })
@@ -50,7 +50,7 @@
                     </div>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group mb-2">
                     @Html.LabelFor(model => model.OrderBatch, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
                         @Html.EditorFor(model => model.OrderBatch, new { htmlAttributes = new { @class = "form-control", @disabled = true } })
@@ -58,47 +58,47 @@
                     </div>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group mb-2">
                     @Html.LabelFor(model => model.Product, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
-                        @Html.DropDownListFor(model => model.ProductID, new SelectList(ViewBag.Products, "ProductID", "EnglishTitle"), new { @class = "form-control" })
-                        @Html.ValidationMessageFor(model => model.Product, "", new { @class = "text-danger" })
+                        @Html.DropDownListFor(model => model.ProductID, new SelectList(ViewBag.Products, "ProductID", "EnglishTitle"), "-- Select a Product --", new { @class = "form-control", id = "prodDropdown" })
+                        @Html.ValidationMessageFor(model => model.ProductID, "", new { @class = "text-danger" })
                     </div>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group mb-2">
                     @Html.LabelFor(model => model.ProductCodeName, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
-                        @Html.DropDownListFor(model => model.ProductCode, new SelectList(ViewBag.ProductCodes, "ProductID", "ProductCodeName"), new { @class = "form-control" })
-                        @Html.ValidationMessageFor(model => model.ProductCodeName, "", new { @class = "text-danger" })
+                        @Html.DropDownListFor(model => model.ProductCode, new SelectList(ViewBag.ProductCodes, "ProductID", "ProductCodeName"), "-- Select a Product Code --", new { @class = "form-control", id = "prodCodeDropdown" })
+                        @Html.ValidationMessageFor(model => model.ProductCode, "", new { @class = "text-danger" })
                     </div>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group mb-2">
                     @Html.LabelFor(model => model.ProductGrade, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
-                        @Html.DropDownList("ProductGrade", new SelectList(ViewBag.ProductGrades, "GradeID", "BerryGradeName"), new { @class = "form-control mb-3 mt-3", id = "GradeDropdown" })
+                        @Html.DropDownList("ProductGrade", new SelectList(ViewBag.ProductGrades, "GradeID", "BerryGradeName"), "-- Select a Product Grade --", new { @class = "form-control" })
                         @Html.ValidationMessageFor(model => model.ProductGrade, "", new { @class = "text-danger" })
                     </div>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group mb-2">
                     @Html.LabelFor(model => model.BoxSize, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
-                        @Html.DropDownList("BoxSize", new SelectList(ViewBag.BoxSizes, "BoxID", "BoxName"), new { @class = "form-control mb-3" })
+                        @Html.DropDownList("BoxSize", new SelectList(ViewBag.BoxSizes, "BoxID", "BoxName"), "-- Select a Box Size --", new { @class = "form-control", id = "boxDropdown" })
                         @Html.ValidationMessageFor(model => model.BoxSize, "", new { @class = "text-danger" })
                     </div>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group mb-2">
                     @Html.LabelFor(model => model.BagSize, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
-                        @Html.DropDownList("BagSize", new SelectList(ViewBag.BagSizes, "BagID", "BagName"), new { @class = "form-control mb-3" })
+                        @Html.DropDownList("BagSize", new SelectList(ViewBag.BagSizes, "BagID", "BagName"), "-- Select a Bag Size --", new { @class = "form-control", id = "bagDropdown" })
                         @Html.ValidationMessageFor(model => model.BagSize, "", new { @class = "text-danger" })
                     </div>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group mb-2">
                     @Html.LabelFor(model => model.CasesPerPallet, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
                         @Html.EditorFor(model => model.CasesPerPallet, new { htmlAttributes = new { @class = "form-control" } })
@@ -106,7 +106,7 @@
                     </div>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group mb-2">
                     @Html.LabelFor(model => model.TotalCassesQty, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
                         @Html.EditorFor(model => model.TotalCassesQty, new { htmlAttributes = new { @class = "form-control" } })
@@ -114,7 +114,7 @@
                     </div>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group mb-2">
                     @Html.LabelFor(model => model.CustomerItemCode, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
                         @Html.EditorFor(model => model.CustomerItemCode, new { htmlAttributes = new { @class = "form-control" } })
@@ -122,7 +122,7 @@
                     </div>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group mb-2">
                     @Html.LabelFor(model => model.CustomerMaterialDescription, htmlAttributes: new { @class = "control-label col-md-3" })
                     <div class="col-md-10">
                         @Html.EditorFor(model => model.CustomerMaterialDescription, new { htmlAttributes = new { @class = "form-control" } })
@@ -141,3 +141,30 @@
 
     </div>
 </div>
+
+<script>
+    const prodCodeDropdown = document.querySelector("#prodCodeDropdown");
+
+    const prodDropdown = document.querySelector("#prodDropdown");
+    const boxDropdown = document.querySelector("#boxDropdown");
+    const bagDropdown = document.querySelector("#bagDropdown");
+
+    prodCodeDropdown.addEventListener('change', (evt) => {
+        if (!!prodCodeDropdown.value) {
+            console.log(prodCodeDropdown.value);
+            const prodCodeID = prodCodeDropdown.value;
+
+            const prodCodePromise = fetch(`/Order/GetSelectionsByProductCode?prodCodeID=${prodCodeID}`).then(res => res.json())
+                .then(data => {
+                    console.log(data);
+
+                    prodDropdown.value = data.ProductID;
+                    boxDropdown.value = data.BoxCodeID;
+                    bagDropdown.value = data.BagCodeID;
+                })
+                .catch(() => {
+                    console.log("An error occurred while fetching the product code info.");
+                });
+        }
+    });
+</script>

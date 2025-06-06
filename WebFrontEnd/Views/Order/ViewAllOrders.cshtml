@@ -78,10 +78,10 @@
                                 @Html.DisplayNameFor(model => model.DisplayOrder.OrderNo)
                             </th>
                             <th>
-                                @Html.DisplayNameFor(model => model.DisplayOrder.OrderBatch)
+                                @Html.DisplayNameFor(model => model.DisplayOrder.Customer)
                             </th>
                             <th>
-                                @Html.DisplayNameFor(model => model.DisplayOrder.Customer)
+                                @Html.DisplayNameFor(model => model.DisplayOrder.OrderBatch)
                             </th>
                             <th>
                                 @Html.DisplayNameFor(model => model.DisplayOrder.ProductionDate)
@@ -109,10 +109,10 @@
                                     @Html.DisplayFor(modelItem => item.OrderNo)
                                 </td>
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.OrderBatch)
+                                    @Html.DisplayFor(modelItem => item.CustomerName)
                                 </td>
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.CustomerName)
+                                    @Html.DisplayFor(modelItem => item.OrderBatch)
                                 </td>
                                 <td>
                                     @item.ProductionDate.ToString("yyyy-MM-dd")
@@ -164,7 +164,7 @@
                                            class="btn btn-sm btn-danger"
                                            title="Delete Order"
                                            data-toggle="tooltip"
-                                           onclick="return confirm(`Are you sure you'd like to delete @(item.OrderNo) from @(item.CustomerName)?`)">
+                                           onclick="return confirm(`Are you sure you'd like to delete Order #@(item.OrderNo) from @(item.CustomerName)?`)">
                                             <i class="fas fa-trash"></i>
                                         </a>
                                     </div>

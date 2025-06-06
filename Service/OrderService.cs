@@ -4,6 +4,7 @@ using Repository;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -62,9 +63,9 @@ namespace Service
             return repo.GetOrderDetails(orderNo);
         }
         
-        public OrderItem GetOrderItem(string orderNo, string ProdCodeID)
+        public OrderItem GetOrderItem(int orderItemID)
         {
-            return repo.GetOrderItem(orderNo, ProdCodeID);
+            return repo.GetOrderItem(orderItemID);
         }
 
         public List<Bin> GetAllOrderBins(string orderNo)
@@ -77,14 +78,14 @@ namespace Service
             return repo.CreateNewOrder(order, item);
         }
 
-        public bool EditOrder(Order order)
+        public bool EditOrder(Order order, string username)
         {
-            return repo.EditOrder(order);
+            return repo.EditOrder(order, username);
         }
 
-        public bool EditItem(OrderItem item)
+        public bool EditItem(OrderItem item, string username)
         {
-            return repo.EditItem(item);
+            return repo.EditItem(item, username);
         }
 
         public bool FlipCompleted(string orderNo)
@@ -111,9 +112,14 @@ namespace Service
             return repo.DeleteOrderItem(orderNo, prodCodeID, username);
         }
 
-        public bool FlipItemCompleted(string orderNo, string prodCodeID, string currentValue)
+        public bool FlipItemCompleted(int orderItemID, string currentValue)
         {
-            return repo.FlipItemCompleted(orderNo, prodCodeID, currentValue);
+            return repo.FlipItemCompleted(orderItemID, currentValue);
+        }
+
+        public ProductCodeSelectionDTO GetProductCodeSelectionDTO(int prodCodeID)
+        {
+            return repo.GetProductCodeSelectionDTO(prodCodeID);
         }
 
         #endregion

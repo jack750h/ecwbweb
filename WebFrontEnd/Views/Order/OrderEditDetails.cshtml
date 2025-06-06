@@ -6,9 +6,9 @@
 
 @if (ViewBag.SuccessMsg != null)
 {
-    <div id="successMsg" class="toast align-items-center w-75 mx-auto mb-2 bg-success text-white" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
+    <div id="successMsg" class="toast align-items-center w-100 mx-auto mb-2 bg-success text-white" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
         <div class="d-flex">
-            <div class="toast-body">
+            <div class="toast-body" style="font-size: 18px;">
                 Order #@(Model.OrderNo) has been successfully edited!
             </div>
             <button type="button" class="btn me-2 m-auto" data-bs-dismiss="toast" aria-label="Close">
@@ -91,7 +91,8 @@
                 <div class="form-group">
                     @Html.LabelFor(model => model.BestBeforeDate, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
-                        @Html.EditorFor(model => model.BestBeforeDate, new { htmlAttributes = new { @class = "form-control", @disabled = true } })
+                        @*@Html.EditorFor(model => model.BestBeforeDate, new { htmlAttributes = new { @class = "form-control", @disabled = true } })*@
+                        <input class="form-control" disabled value="@Model.BestBeforeDate.ToString("yyyy-MM-dd")"/>
                         @Html.ValidationMessageFor(model => model.BestBeforeDate, "", new { @class = "text-danger" })
                     </div>
                 </div>
@@ -107,7 +108,7 @@
                 <div class="form-group">
                     @Html.LabelFor(model => model.CreatedDate, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
-                        @Html.EditorFor(model => model.CreatedDate, new { htmlAttributes = new { @class = "form-control", @disabled = true } })
+                        <input class="form-control" disabled value="@Model.CreatedDate.ToString("yyyy-MM-dd")" />
                         @Html.ValidationMessageFor(model => model.CreatedDate, "", new { @class = "text-danger" })
                     </div>
                 </div>
@@ -126,94 +127,7 @@
                     </div>
                 </div>
             </div>
-
         </form>
-
-        @*<div>
-            <dl class="dl-horizontal">
-                <dt>
-                    @Html.DisplayNameFor(model => model.OrderNo)
-                </dt>
-
-                <dd>
-                    @Html.DisplayFor(model => model.OrderNo)
-                </dd>
-
-                <dt>
-                    @Html.DisplayNameFor(model => model.SemiLotCode)
-                </dt>
-
-                <dd>
-                    @Html.DisplayFor(model => model.SemiLotCode)
-                </dd>
-
-                <dt>
-                    @Html.DisplayNameFor(model => model.OrderBatch)
-                </dt>
-
-                <dd>
-                    @Html.DisplayFor(model => model.OrderBatch)
-                </dd>
-
-                <dt>
-                    @Html.DisplayNameFor(model => model.Customer)
-                </dt>
-
-                <dd>
-                    @Html.DisplayFor(model => model.Customer)
-                </dd>
-
-                <dt>
-                    @Html.DisplayNameFor(model => model.ProductionDate)
-                </dt>
-
-                <dd>
-                    @Html.DisplayFor(model => model.ProductionDate)
-                </dd>
-
-                <dt>
-                    @Html.DisplayNameFor(model => model.BestBeforeDate)
-                </dt>
-
-                <dd>
-                    @Html.DisplayFor(model => model.BestBeforeDate)
-                </dd>
-
-                <dt>
-                    @Html.DisplayNameFor(model => model.OrderCompleted)
-                </dt>
-
-                @if (Model.OrderCompleted.ToLower() == "n")
-                {
-                    <dd>
-                        No
-                    </dd>
-                }
-                else
-                {
-                    <dd>
-                        Yes
-                    </dd>
-                }
-
-                <dt>
-                    @Html.DisplayNameFor(model => model.CreatedDate)
-                </dt>
-
-                <dd>
-                    @Html.DisplayFor(model => model.CreatedDate)
-                </dd>
-
-                <dt>
-                    @Html.DisplayNameFor(model => model.Notes)
-                </dt>
-
-                <dd>
-                    @Html.DisplayFor(model => model.Notes)
-                </dd>
-            </dl>
-
-            <br /><br />*@
 
         @if (Model.OrderCompleted.ToLower() == "n")
         {
@@ -320,13 +234,13 @@
                     </td>
                     <td>
                         <div class="d-flex flex-row gap-1">
-                            <a href="@Url.Action("FlipItemCompleted", new { OrderNo = item.OrderNo, ProdCodeID = item.ProductCode })"
+                            <a href="@Url.Action("FlipItemCompleted", new { orderNo = item.OrderNo, orderItemsID = item.OrderItemsID })"
                                class="btn btn-sm @(item.ItemCompleted.ToLower() == "n" ? "btn-success" : "btn-danger")"
                                title="@(item.ItemCompleted.ToLower() == "n" ? "Mark as Complete" : "Mark as Incomplete")"
                                data-toggle="tooltip">
                                 <i class="fas @(item.ItemCompleted.ToLower() == "n" ? "fa-check" : "fa-ban")"></i>
                             </a>
-                            <a href="@Url.Action("ItemEditDetails", new { OrderNo = item.OrderNo, ProdCodeID = item.ProductCode })"
+                            <a href="@Url.Action("ItemEditDetails", new { orderNo = item.OrderNo, orderItemsID = item.OrderItemsID })"
                                class="btn btn-sm btn-warning"
                                title="Item Details / Edit"
                                data-toggle="tooltip">
@@ -336,7 +250,7 @@
                                class="btn btn-sm btn-danger"
                                title="Delete Item"
                                data-toggle="tooltip"
-                               onclick="return confirm(`Are you sure you'd like to delete @(item.Product) from @(item.OrderNo)?`)">
+                               onclick="return confirm(`Are you sure you'd like to delete @(item.Product) from Order #@(item.OrderNo)?`)">
                                 <i class="fas fa-trash"></i>
                             </a>
                         </div>

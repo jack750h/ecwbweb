@@ -44,6 +44,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DTO\ListOrderDTO.cs" />
+    <Compile Include="DTO\ProductCodeSelectionDTO.cs" />
     <Compile Include="Entities\Bag.cs" />
     <Compile Include="Entities\BaseEntity.cs" />
     <Compile Include="Entities\BerryGrade.cs" />

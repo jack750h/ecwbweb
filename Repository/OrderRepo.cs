@@ -223,13 +223,14 @@ namespace Repository
             return order;
         }
 
-        public OrderItem GetOrderItem(string OrderNo, string ProdCodeID)
+        public OrderItem GetOrderItem(int orderItemID)
         {
 
             List<ParmStruct> itemParms = new List<ParmStruct>
             {
-                new ParmStruct("@OrderNo", SqlDbType.VarChar, 20, OrderNo, ParameterDirection.Input),
-                new ParmStruct("@ProdCodeID", SqlDbType.Int, 20, ProdCodeID, ParameterDirection.Input)
+                //new ParmStruct("@OrderNo", SqlDbType.VarChar, 20, OrderNo, ParameterDirection.Input),
+                //new ParmStruct("@ProdCodeID", SqlDbType.Int, 20, ProdCodeID, ParameterDirection.Input)
+                new ParmStruct("@OrderItemID", SqlDbType.Int, 20, orderItemID, ParameterDirection.Input)
             };
 
             DataTable dtItems = db.GetData("spGetThisItemForOrder", itemParms);
@@ -375,10 +376,11 @@ namespace Repository
             return db.SendData("spCreateOrder", parms) > 0;
         }
 
-        public bool EditOrder(Order order)
+        public bool EditOrder(Order order, string username)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
+                new ParmStruct("@Username", SqlDbType.VarChar, 255, username, ParameterDirection.Input),
                 new ParmStruct("@OrderNo", SqlDbType.VarChar, 50, order.OrderNo, ParameterDirection.Input),
                 new ParmStruct("@CustomerID", SqlDbType.Int, 0, order.CustomerID, ParameterDirection.Input),
                 new ParmStruct("@ProductionDate", SqlDbType.DateTime, 0, order.ProductionDate, ParameterDirection.Input),
@@ -389,10 +391,11 @@ namespace Repository
             return db.SendData("spEditOrder", parms) > 0;
         }
 
-        public bool EditItem(OrderItem item)
+        public bool EditItem(OrderItem item, string username)
         {
             List<ParmStruct> parms = new List<ParmStruct>
             {
+                new ParmStruct("@Username", SqlDbType.VarChar, 255, username, ParameterDirection.Input),
                 new ParmStruct("@OrderItemsID", SqlDbType.Int, 0, item.OrderItemsID, ParameterDirection.Input),
                 new ParmStruct("@ProdID", SqlDbType.Int, 0, item.ProductID, ParameterDirection.Input),
                 new ParmStruct("@ProdCodeID", SqlDbType.Int, 0, item.ProductCode, ParameterDirection.Input),
@@ -507,16 +510,45 @@ namespace Repository
             return db.SendData("spDeleteItemToOrder", parms) > 0;
         }
 
-        public bool FlipItemCompleted(string orderNo, string prodCodeID, string currentValue)
+        public bool FlipItemCompleted(int orderItemID, string currentValue)
         {
             List<ParmStruct> parms = new List<ParmStruct>
             {
-                new ParmStruct("@OrderNo", SqlDbType.VarChar, 20, orderNo, ParameterDirection.Input),
-                new ParmStruct("@ProdCodeID", SqlDbType.VarChar, 18, prodCodeID, ParameterDirection.Input),
+                new ParmStruct("@OrderItemID", SqlDbType.Int, 20, orderItemID, ParameterDirection.Input),
                 new ParmStruct("@FlipValue", SqlDbType.VarChar, 1, (currentValue == "Y" ? "N" : "Y"), ParameterDirection.Input)
             };
 
             return db.SendData("spFlipCompletedItemStatus", parms) > 0;
+        }
+
+        public ProductCodeSelectionDTO GetProductCodeSelectionDTO(int prodCodeID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ProdCodeID", SqlDbType.Int, 20, prodCodeID, ParameterDirection.Input),
+            };
+
+            DataTable dt = db.GetData("spGetProdCodeSelection", parms);
+
+            if (dt.Rows.Count > 0)
+            {
+                return PopulateProdCodeSelectionDTO(dt.Rows[0]);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        private ProductCodeSelectionDTO PopulateProdCodeSelectionDTO(DataRow row)
+        {
+            return new ProductCodeSelectionDTO()
+            {
+                ProductCodeID = Convert.ToInt32(row["ID"]),
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                BoxCodeID = Convert.ToInt32(row["BoxCode"]),
+                BagCodeID = Convert.ToInt32(row["BagCode"])
+            };
         }
 
         #endregion

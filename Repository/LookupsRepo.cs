@@ -432,7 +432,7 @@ namespace Repository
         {
             List<ProductCode> codes = new List<ProductCode>();
 
-            DataTable dt = db.GetData("SELECT * FROM ProductCode WHERE Enabledd = 'Y'", null, CommandType.Text);
+            DataTable dt = db.GetData("spGetCodes", null);
 
             foreach (DataRow row in dt.Rows)
             {
