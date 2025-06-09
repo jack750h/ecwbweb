@@ -287,28 +287,15 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        private ReportViewer GenerateProductionTrackerReport(List<ProductionTracker> productionTrackerInfo)
-        {
-            ReportViewer reportViewer = new ReportViewer
-            {
-                ProcessingMode = ProcessingMode.Local,
-                AsyncRendering = false,
-                SizeToReportContent = true
-            };
-
-            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ProductionTrackerReport.rdlc";
-            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProductionTrackerInfo", productionTrackerInfo));
-
-            return reportViewer;
-        }
-
-        public ActionResult DeleteBinDisplay(int prodID)
+        #region Delete Bin
+        public ActionResult DeleteBinConfirm(int prodID)
         {
             if (Session["Username"] != null)
             {
                 List<ProductionTracker> productionTrackerInfo = service.GetProductionTrackerInfoByProdID(prodID);
                 ViewBag.Count = productionTrackerInfo.Count;
-                ViewBag.ReportViewer = GenerateProductionTrackerReport(productionTrackerInfo);
+                ViewBag.ReportViewer = GenerateBinReport(productionTrackerInfo);
+                ViewBag.ProdID = prodID;
                 return View(productionTrackerInfo);
             }
 
@@ -337,13 +324,45 @@ namespace WebFrontEnd.Controllers
             catch (Exception ex)
             {
                 ViewBag.ProdID = prodID;
-                TempData["Error"] = "There was a problem retrieving the customers, " +
+                TempData["Error"] = "There was a problem deleting the bin, " +
                     "please screenshot this entire page and submit a ticket at: " +
                     "https://advateksupport.azurewebsites.net/Home";
                 Console.Write(ex.ToString());
-                
-                return RedirectToAction("DeleteBinDisplay", new { prodID });
+
+                return RedirectToAction("DeleteBinConfirm", new { prodID });
             }
+        }
+        #endregion
+
+        private ReportViewer GenerateProductionTrackerReport(List<ProductionTracker> productionTrackerInfo)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            reportViewer.LocalReport.EnableHyperlinks = true;
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ProductionTrackerReport.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProductionTrackerInfo", productionTrackerInfo));
+
+            return reportViewer;
+        }
+        private ReportViewer GenerateBinReport(List<ProductionTracker> productionTrackerInfo)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            reportViewer.LocalReport.EnableHyperlinks = true;
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ProductionBinReport.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProductionTrackerInfo", productionTrackerInfo));
+
+            return reportViewer;
         }
     }
 }

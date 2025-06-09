@@ -12,18 +12,3 @@ body {
     height: 100vh;
     color: black !important;
 }
-
-#card-delete {
-    max-width: 500px;
-    width: 100%;
-    padding: 1.5rem;
-}
-
-    #card-delete .form-group {
-        margin-bottom: 1rem;
-    }
-
-    #card-delete button {
-        min-width: 120px; /* Make button a bit wider */
-    }
-

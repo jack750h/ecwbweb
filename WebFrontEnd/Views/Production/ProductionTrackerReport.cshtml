@@ -73,33 +73,6 @@
             @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
         </div>
     </div>
-
-    <br />
-
-    <div id="card-trash" class="d-flex justify-content-center mt-4 d-none w-100">
-        <div class="card border-dark p-4 mx-auto" style="max-width: 500px; width: 100%;">
-            <h5 class="mb-3 text-center">Restore Bins by Production ID</h5>
-            @using (Html.BeginForm("DeleteProductionTrackerInfo", "Production", FormMethod.Post
-                , new { id = "deleteForm" }))
-            {
-                <div class="form-group">
-                    <select id="productionIDs" name="productionIDs" multiple="multiple" class="form-control">
-                        @foreach (var item in Model)
-                        {
-                            <option value="@item.ProductionID">@item.ProductionID</option>
-                        }
-                    </select>
-                </div>
-                <br />
-                <p class="text-danger">@ViewBag.Msg</p>
-                <div class="text-center">
-                    <button type="submit" class="btn btn-danger" title="Delete">
-                        <i class="fas fa-trash"></i> Delete
-                    </button>
-                </div>
-            }
-        </div>
-    </div>
 }
 else
 {
@@ -113,12 +86,6 @@ else
 @section Scripts {
     <script>
         $(document).ready(function () {
-            $('#productionIDs').select2({
-                placeholder: "Select one or more bins",
-                allowClear: true,
-                width: '100%'
-            });
-
             function waitForIframeLoad(callback) {
                 const interval = setInterval(() => {
                     const iframe = $('#report-viewer-container iframe');
@@ -141,29 +108,10 @@ else
 
                 $('#loading-spinner').fadeOut(200, function () {
                     $('#report-viewer-container')
-                        .hide()
                         .removeClass('d-none')
-                        .fadeIn(500, function () {
-                            console.log('Report viewer shown');
-                            $('#card-trash')
-                                .hide()
-                                .removeClass('d-none')
-                                .fadeIn(500, function () {
-                                    console.log('Delete card shown');
-                                });
-                        });
+                        .show();
                 });
             });
-
-            $('#deleteForm').on('submit', function (e) {
-                const selected = $('#productionIDs').val();
-                if (!selected || selected.length === 0) {
-                    alert("Please select at least one bin.");
-                    e.preventDefault(); // Prevent form submission if no bins are selected
-                    return;
-                }
-            });
         });
-
     </script>
 }

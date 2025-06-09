@@ -20,12 +20,15 @@ namespace Service
         {
             return repo.GetDeletedProductionBins();
         }
+        public List<ProductionTracker> GetDeletedProductionBinByProdID(int prodID)
+        {
+            return repo.GetDeletedProductionBinByProdID(prodID);
+        }
 
         public List<Production30Pound> GetDeletedProduction30PoundPalletes()
         {
             return repo.GetDeletedProduction30PoundPalletes();
         }
-
         public bool RestoreBin(int prodID, string username, string ip)
         {
             return repo.RestoreBin(prodID, username, ip);

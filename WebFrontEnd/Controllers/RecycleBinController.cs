@@ -14,27 +14,26 @@ namespace WebFrontEnd.Controllers
     public class RecycleBinController : Controller
     {
         private readonly RecycleBinService service = new RecycleBinService();
-        private readonly ProductionService serviceP = new ProductionService();
-        private readonly Production30PoundService serviceP30 = new Production30PoundService();
 
-        public ActionResult RestoreBin()
+        public ActionResult RestoreBins()
         {
             if (Session["Username"] != null)
             {
                 List<ProductionTracker> productionTrackerInfo = service.GetDeletedProductionBins();
                 ViewBag.Count = productionTrackerInfo.Count;
-                ViewBag.ReportViewer = GenerateProductionTrackerReport(productionTrackerInfo);
+                ViewBag.ReportViewer = GenerateProductionTrackerReportRestore(productionTrackerInfo);
                 return View(productionTrackerInfo);
             }
                 return RedirectToAction("Index", "Login");
         }
-        public ActionResult RestoreBinDisplay(int id)
+        public ActionResult RestoreBinConfirm(int prodID)
         {
             if (Session["Username"] != null)
             {
-                List<ProductionTracker> productionTrackerInfo = serviceP.GetProductionTrackerInfoByProdID(id);
+                List<ProductionTracker> productionTrackerInfo = service.GetDeletedProductionBinByProdID(prodID);
                 ViewBag.Count = productionTrackerInfo.Count;
-                ViewBag.ReportViewer = GenerateProductionTrackerReport(productionTrackerInfo);
+                ViewBag.ReportViewer = GenerateBinReport(productionTrackerInfo);
+                ViewBag.ProdID = prodID;
                 return View(productionTrackerInfo);
             }
                 return RedirectToAction("Index", "Login");
@@ -52,38 +51,44 @@ namespace WebFrontEnd.Controllers
                     );
 
                 TempData["Success"] = "Bin restored successfully.";
-                return RedirectToAction("RestoreBin");
+                return RedirectToAction("RestoreBins");
             }
             catch (Exception ex)
             {
-                TempData["Error"] = "Bin not restored.";
-                return RedirectToAction("RestoreBinDisplay", new { prodID });
+                ViewBag.ProdID = prodID;
+                TempData["Error"] = "There was a problem restoring the bin, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.WriteLine(ex.Message);
+
+                return RedirectToAction("RestoreBinConfirm", new { prodID });
             }
         }
 
-        public ActionResult RestorePallete()
+        public ActionResult RestorePalletes()
         {
             if (Session["Username"] != null)
             {
                 List<Production30Pound> production30PoundInfo = service.GetDeletedProduction30PoundPalletes();
                 ViewBag.Count = production30PoundInfo.Count;
-                ViewBag.ReportViewer = GenerateProduction30PoundReport(production30PoundInfo);
+                ViewBag.ReportViewer = GenerateProduction30PoundReportToRestore(production30PoundInfo);
                 return View(production30PoundInfo);
             }
                 return RedirectToAction("Index", "Login");
         }
 
-        public ActionResult RestorePalleteDisplay(int id)
+        /*public ActionResult RestorePalleteConfirm(int id)
         {
             if (Session["Username"] != null)
             {
-                List<Production30Pound> production30PoundInfo = serviceP30.GetProduction30PoundInfoByID(id);
+                List<Production30Pound> production30PoundInfo = service.GetProduction30PoundInfoByID(id);
                 ViewBag.Count = production30PoundInfo.Count;
-                ViewBag.ReportViewer = GenerateProduction30PoundReport(production30PoundInfo);
+                ViewBag.ReportViewer = GenerateProduction30PoundReportToRestore(production30PoundInfo);
                 return View(production30PoundInfo);
             }
                 return RedirectToAction("Index", "Login");
-        }
+        }*/
+
         [HttpPost]
         public ActionResult RestorePallete(int id)
         {
@@ -104,21 +109,9 @@ namespace WebFrontEnd.Controllers
                 return RedirectToAction("RestorePalleteDisplay", new { id });
             }
         }
-        private ReportViewer GenerateProductionTrackerReport(List<ProductionTracker> productionTrackerInfo)
-        {
-            ReportViewer reportViewer = new ReportViewer
-            {
-                ProcessingMode = ProcessingMode.Local,
-                AsyncRendering = false,
-                SizeToReportContent = true
-            };
 
-            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ProductionTrackerReport.rdlc";
-            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProductionTrackerInfo", productionTrackerInfo));
-
-            return reportViewer;
-        }
-        private ReportViewer GenerateProduction30PoundReport(List<Production30Pound> production30PoundInfo)
+        #region Generate Reports
+        private ReportViewer GenerateProductionTrackerReportRestore(List<ProductionTracker> productionTrackerInfo)
         {
             ReportViewer reportViewer = new ReportViewer
             {
@@ -128,10 +121,41 @@ namespace WebFrontEnd.Controllers
             };
 
             reportViewer.LocalReport.EnableHyperlinks = true;
-            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\Production30PoundReport.rdlc";
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ProductionTrackerReportRestore.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProductionTrackerInfo", productionTrackerInfo));
+
+            return reportViewer;
+        }
+        private ReportViewer GenerateBinReport(List<ProductionTracker> productionTrackerInfo)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            reportViewer.LocalReport.EnableHyperlinks = true;
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ProductionBinReport.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProductionTrackerInfo", productionTrackerInfo));
+
+            return reportViewer;
+        }
+        private ReportViewer GenerateProduction30PoundReportToRestore(List<Production30Pound> production30PoundInfo)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            reportViewer.LocalReport.EnableHyperlinks = true;
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\Production30PoundReportToRestore.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("Production30PoundInfo", production30PoundInfo));
 
             return reportViewer;
         }
+        #endregion
     }
 }

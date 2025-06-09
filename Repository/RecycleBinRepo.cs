@@ -33,6 +33,25 @@ namespace Repository
             return productionTrackers;
         }
 
+        public List<ProductionTracker> GetDeletedProductionBinByProdID(int prodID)
+        {
+            List<ProductionTracker> production = new List<ProductionTracker>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ProdID", SqlDbType.Int, 0, prodID,
+                ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetDeletedProductionBinByProdID", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                production.Add(PopulateProductionTrackerObj(row));
+            }
+
+            return production;
+        }
         public List<Production30Pound> GetDeletedProduction30PoundPalletes()
         {
             List<Production30Pound> productions = new List<Production30Pound>();

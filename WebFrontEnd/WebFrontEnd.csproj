@@ -303,8 +303,11 @@
     <Content Include="Views\Receiving\ReceivingScaleEditLotPage.cshtml" />
     <Content Include="Views\Shared\_StatusMessage.cshtml" />
     <Content Include="Views\Shared\_ValidationScriptsPartial.cshtml" />
-    <Content Include="Views\RecycleBin\Index.cshtml" />
-    <Content Include="Views\Production\DeleteBinDisplay.cshtml" />
+    <Content Include="Views\RecycleBin\RestoreBins.cshtml" />
+    <Content Include="Views\Production\DeleteBinConfirm.cshtml" />
+    <Content Include="Views\RecycleBin\RestorePalletes.cshtml" />
+    <Content Include="Views\RecycleBin\RestoreBinConfirm.cshtml" />
+    <Content Include="Views\RecycleBin\RestorePalleteConfirm.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -361,6 +364,26 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Reports\Shipment.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Reports\ProductionBinReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Reports\ProductionTrackerReportRestore.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Reports\Production30PoundReportRestore.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Reports\Production30PoundPalleteReport.rdlc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
