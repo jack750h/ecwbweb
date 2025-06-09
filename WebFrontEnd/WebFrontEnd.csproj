@@ -132,6 +132,7 @@
     <Content Include="Content\Images\advatek systems.jpg" />
     <Content Include="Content\Images\advatek systems.png" />
     <Content Include="Content\Images\advatek systemsw.png" />
+    <Content Include="Content\Images\favicon.ico" />
     <Content Include="Content\Images\logo.png" />
     <Content Include="Content\Images\WhiteTriangle.svg" />
     <Content Include="Content\Site.css" />
