@@ -161,7 +161,7 @@ namespace Repository
         {
             List<Customer> customers = new List<Customer>();
 
-            DataTable dt = db.GetData("SELECT * FROM Customer", null, CommandType.Text);
+            DataTable dt = db.GetData("spGetCustomers", null, CommandType.StoredProcedure);
 
             foreach (DataRow row in dt.Rows)
             {

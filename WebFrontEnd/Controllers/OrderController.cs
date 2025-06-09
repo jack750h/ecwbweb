@@ -771,15 +771,7 @@ namespace WebFrontEnd.Controllers
             {
                 service.DeleteOrder(orderNo, Session["Username"].ToString());
 
-                OrderListVM vm = new OrderListVM()
-                {
-                    DisplayOrder = new Order(),
-                    OrderList = service.GetOrderList()
-                };
-
-                ViewBag.Customers = lookupsService.GetAllCustomers();
-
-                return View("ViewAllOrders", vm);
+                return RedirectToAction("ViewAllOrders");
             }
         }
 

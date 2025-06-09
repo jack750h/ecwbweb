@@ -36,7 +36,7 @@
         <div class="form-group mb-2">
             @Html.LabelFor(model => model.OrderItem.ProductID, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.DropDownList("OrderItem.ProductID", new SelectList(ViewBag.Products, "ProductID", "EnglishTitle"), "-- Select a Product --", new { @class = "form-control", id = "ProdDropdown" })
+                @Html.DropDownList("OrderItem.ProductID", new SelectList(ViewBag.Products, "ProductID", "EnglishTitle"), "-- Select a Product --", new { @class = "form-control", id = "prodDropdown" })
                 @Html.ValidationMessageFor(model => model.OrderItem.ProductID, "", new { @class = "text-danger" })
             </div>
         </div>
@@ -44,7 +44,7 @@
         <div class="form-group mb-2">
             @Html.LabelFor(model => model.OrderItem.ProductCode, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.DropDownList("OrderItem.ProductCode", new SelectList(ViewBag.ProductCodes, "ProductID", "ProductCodeName"), "-- Select a Product Code --", new { @class = "form-control", onchange = "doValidate(event)", id = "ProdCodeDropdown" })
+                @Html.DropDownList("OrderItem.ProductCode", new SelectList(ViewBag.ProductCodes, "ProductID", "ProductCodeName"), "-- Select a Product Code --", new { @class = "form-control", id = "prodCodeDropdown" })
                 @Html.ValidationMessageFor(model => model.OrderItem.ProductCode, "", new { @class = "text-danger" })
             </div>
         </div>
@@ -60,7 +60,7 @@
         <div class="form-group mb-2">
             @Html.LabelFor(model => model.OrderItem.BoxSize, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.DropDownList("OrderItem.BoxSize", new SelectList(ViewBag.BoxSizes, "BoxID", "BoxName"), "-- Select a Box Size --", new { @class = "form-control" })
+                @Html.DropDownList("OrderItem.BoxSize", new SelectList(ViewBag.BoxSizes, "BoxID", "BoxName"), "-- Select a Box Size --", new { @class = "form-control", id = "boxDropdown" })
                 @Html.ValidationMessageFor(model => model.OrderItem.BoxSize, "", new { @class = "text-danger" })
             </div>
         </div>
@@ -68,7 +68,7 @@
         <div class="form-group mb-2">
             @Html.LabelFor(model => model.OrderItem.BagSize, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.DropDownList("OrderItem.BagSize", new SelectList(ViewBag.BagSizes, "BagID", "BagName"), "-- Select a Bag Size --", new { @class = "form-control" })
+                @Html.DropDownList("OrderItem.BagSize", new SelectList(ViewBag.BagSizes, "BagID", "BagName"), "-- Select a Bag Size --", new { @class = "form-control", id = "bagDropdown" })
                 @Html.ValidationMessageFor(model => model.OrderItem.BagSize, "", new { @class = "text-danger" })
             </div>
         </div>
@@ -122,28 +122,29 @@
         }
     </div>
 </div>
-<script type="text/javascript">
-    @*function doValidate() {
-        //window.alert("This OnChange Function Works");
-        var ProdDropdown = document.getElementById("ProdDropdown");
-        var Prod = ProdDropdown.value;
+<script>
+    const prodCodeDropdown = document.querySelector("#prodCodeDropdown");
 
-        var ProdCodeDropdown = document.getElementById("ProdCodeDropdown");
-        var ProdCode = ProdCodeDropdown.value; 
+    const prodDropdown = document.querySelector("#prodDropdown");
+    const boxDropdown = document.querySelector("#boxDropdown");
+    const bagDropdown = document.querySelector("#bagDropdown");
 
-        var CustDropdown = document.getElementById("CustID");
-        var Cust_ID = CustDropdown.value;
+    prodCodeDropdown.addEventListener('change', (evt) => {
+        if (!!prodCodeDropdown.value) {
+            console.log(prodCodeDropdown.value);
+            const prodCodeID = prodCodeDropdown.value;
 
-        var DatePicker = document.getElementById("ProdDate");
-        var ProdDate = DatePicker.value;
+            const prodCodePromise = fetch(`/Order/GetSelectionsByProductCode?prodCodeID=${prodCodeID}`).then(res => res.json())
+                .then(data => {
+                    console.log(data);
 
-        var orderNo = '@ViewBag.OrderNo';
-        var orderBatch = '@ViewBag.OrderBatch';
-
-        var link = '@Html.Raw(@Url.Action("SelectBoxBag2", "Order"))' + '?Prod=' + Prod + '?' + ProdCode + '?' + orderNo + '?' + Cust_ID + '?' + ProdDate;
-
-        window.location.href = link;
-    }*@
-
-
+                    prodDropdown.value = data.ProductID;
+                    boxDropdown.value = data.BoxCodeID;
+                    bagDropdown.value = data.BagCodeID;
+                })
+                .catch(() => {
+                    console.log("An error occurred while fetching the product code info.");
+                });
+        }
+    });
 </script>
