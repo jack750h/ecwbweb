@@ -19,17 +19,19 @@ namespace Repository
             db = new DataAccess();
         }
 
-        public bool DeleteProductionRecord(int productionID, string username)
+        public bool DeleteBin(int prodID, string username, string ip)
         {
             List<ParmStruct> parms = new List<ParmStruct>
             {
-                new ParmStruct("@ProductionID", SqlDbType.Int, 0, productionID, ParameterDirection.Input),
+                new ParmStruct("@ProductionID", SqlDbType.VarChar, int.MaxValue, prodID, ParameterDirection.Input),
                 new ParmStruct("@DateTime", SqlDbType.DateTime, 0, DateTime.Now, ParameterDirection.Input),
                 new ParmStruct("@Username", SqlDbType.VarChar, 50, username, ParameterDirection.Input),
-                new ParmStruct("@Action", SqlDbType.VarChar, 50, $"DELETE ProdID {productionID}", ParameterDirection.Input)
+                new ParmStruct("@Action", SqlDbType.VarChar, 50, $"DELETE Bin with Production ID {prodID}", ParameterDirection.Input),
+                new ParmStruct("@IP", SqlDbType.VarChar, 50, ip, ParameterDirection.Input),
+
             };
 
-            return db.SendData("spDeleteProductionTrackerInfo", parms) > 0;
+            return db.SendData("spDeleteBinByProductionID", parms) > 0;
         }
 
         #region By-Product
@@ -61,7 +63,7 @@ namespace Repository
 
             DataTable dt = db.GetData("spGetByProductTotalProduced", parms);
 
-            foreach(DataRow row in dt.Rows)
+            foreach (DataRow row in dt.Rows)
             {
                 totals.Add(
                         PopulateByProductTotalsObj(row)
@@ -293,6 +295,25 @@ namespace Repository
             return (int)db.GetValue($"spGetAvailable", parms);
         }
 
+        public List<ProductionTracker> GetProductionTrackerInfoByProdID(int prodID)
+        {
+            List<ProductionTracker> production = new List<ProductionTracker>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ProdID", SqlDbType.Int, 0, prodID,
+                ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetProductionTrackerInfoByProdID", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                production.Add(PopulateProductionTrackerObj(row));
+            }
+
+            return production;
+        }
         public List<ProductionTracker> GetProductionTrackerInfoByBin(string binID)
         {
             List<ProductionTracker> production = new List<ProductionTracker>();

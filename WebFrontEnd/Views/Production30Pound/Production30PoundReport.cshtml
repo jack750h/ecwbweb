@@ -2,6 +2,9 @@
 @{
     ViewBag.Title = "Frozen Production Report";
 }
+
+@Html.Partial("_StatusMessage")
+
 <div class="card border-dark">
     <div class="card-body">
         @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })

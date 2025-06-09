@@ -17,6 +17,11 @@ namespace Service
             repo = new Production30PoundRepo();
         }
 
+        public bool DeletePallet(int id, string username, string ip)
+        {
+            return repo.DeletePallet(id, username, ip);
+        }
+
         #region Boxes
         public List<Box> GetAllBoxSizes()
         {
@@ -56,7 +61,6 @@ namespace Service
         {
             return repo.Get30PoundPalletInfo(palletNo);
         }
-
         public List<Bin> GetBinNumbers(string palletNo)
         {
             return repo.GetBinNumbers(palletNo);
@@ -72,6 +76,10 @@ namespace Service
             return repo.GetProduction30PoundInfo();
         }
 
+        public List<Production30Pound> GetProduction30PoundInfoByID(int id)
+        {
+            return repo.GetProduction30PoundInfoByID(id);
+        }
         public List<Production30Pound> GetProduction30PoundInfoByDates(DateTime startDate, DateTime endDate)
         {
             return repo.GetProduction30PoundInfoByDates(startDate, endDate);

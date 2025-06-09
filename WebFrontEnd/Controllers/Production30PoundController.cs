@@ -244,7 +244,7 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-      [HttpPost]
+        [HttpPost]
         public ActionResult Production30PoundPalletNumber(string palletNo)
         {
             if (Session["Username"] == null)
@@ -263,7 +263,7 @@ namespace WebFrontEnd.Controllers
                     ViewBag.Msg = "Pallet Number is invalid.";
                     return View();
                 }
-                if(!long.TryParse(palletNo, out long palletNoConv))
+                if (!long.TryParse(palletNo, out long palletNoConv))
                 {
                     ViewBag.Msg = "Pallet Number must be numeric.";
                     return View();
@@ -504,7 +504,7 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult BoxSizeList()
         {
-            if(Session["Username"] == null)
+            if (Session["Username"] == null)
             {
                 return RedirectToAction("CheckPermission", "Login");
             }
@@ -530,7 +530,7 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult CreateNewBoxSize()
         {
-            if(Session["Username"] == null)
+            if (Session["Username"] == null)
             {
                 return RedirectToAction("CheckPermission", "Login");
             }
@@ -550,17 +550,17 @@ namespace WebFrontEnd.Controllers
             else
             {
 
-                if(string.IsNullOrEmpty(box.BoxName) || string.IsNullOrWhiteSpace(box.BoxName))
+                if (string.IsNullOrEmpty(box.BoxName) || string.IsNullOrWhiteSpace(box.BoxName))
                 {
                     ViewBag.Msg = "Box name is requried";
                     return View();
                 }
-                if(box.BoxName.Length > 100)
+                if (box.BoxName.Length > 100)
                 {
                     ViewBag.Msg = "Box Name cannot be longer than 100 characters";
                     return View();
                 }
-                if(box.BoxWeightLB <= 0)
+                if (box.BoxWeightLB <= 0)
                 {
                     ViewBag.Msg = "Weight in Lbs cannot be 0 or less than 0";
                     return View();
@@ -570,7 +570,7 @@ namespace WebFrontEnd.Controllers
                     ViewBag.Msg = "Weight in KG cannot be 0 or less than 0";
                     return View();
                 }
-                if(box.BoxWeightLB < box.BoxWeightKG)
+                if (box.BoxWeightLB < box.BoxWeightKG)
                 {
                     ViewBag.Msg = "Somethings not right, Lbs can't be lower than KGs";
                     return View();
@@ -670,6 +670,55 @@ namespace WebFrontEnd.Controllers
                 return RedirectToAction("BagSizeList");
             }
         }
+
+        #region Delete Pallet
+        public ActionResult DeletePalletConfirm(int id)
+        {
+            if (Session["Username"] != null)
+            {
+                List<Production30Pound> production30PoundInfo =
+                    service.GetProduction30PoundInfoByID(id);
+                ViewBag.Count = production30PoundInfo.Count;
+                ViewBag.ReportViewer = GeneratePalletReport(production30PoundInfo);
+                ViewBag.ID = id;
+                return View(production30PoundInfo);
+            }
+
+            return RedirectToAction("Index", "Login");
+        }
+
+        [HttpPost]
+        public ActionResult DeletePallet(int id)
+        {
+            try
+            {
+                if (Session["Username"] != null)
+                {
+                    service.DeletePallet(
+                        id,
+                        (string)Session["Username"],
+                        IpAddressHelper.NormalizeToIPv4(Request.UserHostAddress)
+                    );
+
+                    TempData["Success"] = "Pallet deleted successfully.";
+
+                    return RedirectToAction("Production30Pound");
+                }
+                return RedirectToAction("Index", "Login");
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ProdID = id;
+                TempData["Error"] = "There was a problem deleting the pallet, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
+
+                return RedirectToAction("DeletePalletConfirm", new { id });
+            }
+        }
+        #endregion
+
         //_______________________
 
         private ReportViewer GenerateProduction30PoundReport(List<Production30Pound> production30PoundInfo)
@@ -683,6 +732,22 @@ namespace WebFrontEnd.Controllers
 
             reportViewer.LocalReport.EnableHyperlinks = true;
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\Production30PoundReport.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("Production30PoundInfo", production30PoundInfo));
+
+            return reportViewer;
+        }
+
+        private ReportViewer GeneratePalletReport(List<Production30Pound> production30PoundInfo)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            reportViewer.LocalReport.EnableHyperlinks = true;
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\Production30PoundPalletReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("Production30PoundInfo", production30PoundInfo));
 
             return reportViewer;

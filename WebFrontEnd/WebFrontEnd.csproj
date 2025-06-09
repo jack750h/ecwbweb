@@ -310,6 +310,7 @@
     <Compile Include="Controllers\Production30PoundController.cs" />
     <Compile Include="Controllers\ProductionController.cs" />
     <Compile Include="Controllers\ReceivingController.cs" />
+    <Compile Include="Controllers\RecycleBinController.cs" />
     <Compile Include="Controllers\SeasonReportController.cs" />
     <Compile Include="Controllers\SetupController.cs" />
     <Compile Include="Controllers\ShipmentController.cs" />
@@ -426,6 +427,14 @@
     <Content Include="Views\Receiving\ReceivingScaleEditLot.cshtml" />
     <Content Include="Views\Receiving\ReceivingScaleEditLotPage.cshtml" />
     <Content Include="Views\Order\ItemEditDetails.cshtml" />
+    <Content Include="Views\RecycleBin\RestoreBinConfirm.cshtml" />
+    <Content Include="Views\RecycleBin\RestoreBins.cshtml" />
+    <Content Include="Views\RecycleBin\RestorePalletConfirm.cshtml" />
+    <Content Include="Views\RecycleBin\RestorePallets.cshtml" />
+    <Content Include="Views\Production\DeleteBinConfirm.cshtml" />
+    <Content Include="Views\Production30Pound\DeletePalletConfirm.cshtml" />
+    <Content Include="Views\Shared\_StatusMessage.cshtml" />
+    <Content Include="Views\Shared\_ValidationScriptsPartial.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -484,6 +493,12 @@
     <Content Include="Reports\Shipment.rdlc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Reports\Production30PoundPalletReport.rdlc" />
+    <EmbeddedResource Include="Reports\Production30PoundReportRestore.rdlc" />
+    <EmbeddedResource Include="Reports\ProductionBinReport.rdlc" />
+    <EmbeddedResource Include="Reports\ProductionTrackerReportRestore.rdlc" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

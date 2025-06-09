@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Net;
 using System.Web;
 using System.Web.Mvc;
 
@@ -19,20 +20,6 @@ namespace WebFrontEnd.Controllers
             "2024", "2023", "2022", "2021"
         };
 
-        public ActionResult DeleteProductionRecord(int productionID)
-        {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                service.DeleteProductionRecord(productionID, (string)Session["Username"]);
-
-                return RedirectToAction("ProductionTracker");
-            }
-        }
-
         public ActionResult ProductionTracker()
         {
             if (Session["Username"] == null)
@@ -44,7 +31,7 @@ namespace WebFrontEnd.Controllers
                 List<ProductionTracker> productionTrackerInfo = service.GetProductionTrackerInfo();
                 ViewBag.Count = productionTrackerInfo.Count;
                 ViewBag.ReportViewer = GenerateProductionTrackerReport(productionTrackerInfo);
-                return View("ProductionTrackerReport");
+                return View("ProductionTrackerReport", productionTrackerInfo);
             }
         }
 
@@ -84,7 +71,7 @@ namespace WebFrontEnd.Controllers
                     List<ProductionTracker> productionInfo = service.GetProductionTrackerInfoByBin(binNo);
                     ViewBag.Count = productionInfo.Count;
                     ViewBag.ReportViewer = GenerateProductionTrackerReport(productionInfo);
-                    return View("ProductionTrackerReport");
+                    return View("ProductionTrackerReport", productionInfo);
                 }
                 catch (SqlException ex)
                 {
@@ -133,7 +120,7 @@ namespace WebFrontEnd.Controllers
                 List<ProductionTracker> productionTrackerInfo = service.GetProductionTrackerInfoByCust(customerID);
                 ViewBag.Count = productionTrackerInfo.Count;
                 ViewBag.ReportViewer = GenerateProductionTrackerReport(productionTrackerInfo);
-                return View("ProductionTrackerReport");
+                return View("ProductionTrackerReport", productionTrackerInfo);
             }
         }
 
@@ -199,7 +186,7 @@ namespace WebFrontEnd.Controllers
                 List<ProductionTracker> productionTrackerInfo = service.GetProductionTrackerInfoByDates(startDate, endDate);
                 ViewBag.Count = productionTrackerInfo.Count;
                 ViewBag.ReportViewer = GenerateProductionTrackerReport(productionTrackerInfo);
-                return View("ProductionTrackerReport");
+                return View("ProductionTrackerReport", productionTrackerInfo);
             }
         }
 
@@ -249,7 +236,7 @@ namespace WebFrontEnd.Controllers
                 List<ProductionTracker> productionTrackerInfo = service.GetProductionTrackerInfoByLotNumber(lotNumber);
                 ViewBag.Count = productionTrackerInfo.Count;
                 ViewBag.ReportViewer = GenerateProductionTrackerReport(productionTrackerInfo);
-                return View("ProductionTrackerReport");
+                return View("ProductionTrackerReport", productionTrackerInfo);
             }
         }
 
@@ -300,6 +287,53 @@ namespace WebFrontEnd.Controllers
             }
         }
 
+        #region Delete Bin
+        public ActionResult DeleteBinConfirm(int prodID)
+        {
+            if (Session["Username"] != null)
+            {
+                List<ProductionTracker> productionTrackerInfo = service.GetProductionTrackerInfoByProdID(prodID);
+                ViewBag.Count = productionTrackerInfo.Count;
+                ViewBag.ReportViewer = GenerateBinReport(productionTrackerInfo);
+                ViewBag.ProdID = prodID;
+                return View(productionTrackerInfo);
+            }
+
+            return RedirectToAction("Index", "Login");
+        }
+
+        [HttpPost]
+        public ActionResult DeleteBin(int prodID)
+        {
+            try
+            {
+                if (Session["Username"] != null)
+                {
+                    service.DeleteBin(
+                        prodID,
+                        (string)Session["Username"],
+                        IpAddressHelper.NormalizeToIPv4(Request.UserHostAddress)
+                    );
+
+                    TempData["Success"] = "Bin deleted successfully.";
+
+                    return RedirectToAction("ProductionTracker");
+                }
+                return RedirectToAction("Index", "Login");
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ProdID = prodID;
+                TempData["Error"] = "There was a problem deleting the bin, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
+
+                return RedirectToAction("DeleteBinConfirm", new { prodID });
+            }
+        }
+        #endregion
+
         private ReportViewer GenerateProductionTrackerReport(List<ProductionTracker> productionTrackerInfo)
         {
             ReportViewer reportViewer = new ReportViewer
@@ -309,7 +343,23 @@ namespace WebFrontEnd.Controllers
                 SizeToReportContent = true
             };
 
+            reportViewer.LocalReport.EnableHyperlinks = true;
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ProductionTrackerReport.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProductionTrackerInfo", productionTrackerInfo));
+
+            return reportViewer;
+        }
+        private ReportViewer GenerateBinReport(List<ProductionTracker> productionTrackerInfo)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            reportViewer.LocalReport.EnableHyperlinks = true;
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ProductionBinReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProductionTrackerInfo", productionTrackerInfo));
 
             return reportViewer;

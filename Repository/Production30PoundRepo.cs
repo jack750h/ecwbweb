@@ -19,6 +19,21 @@ namespace Repository
             db = new DataAccess();
         }
 
+        public bool DeletePallet(int id, string username, string ip)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ID", SqlDbType.VarChar, int.MaxValue, id, ParameterDirection.Input),
+                new ParmStruct("@DateTime", SqlDbType.DateTime, 0, DateTime.Now, ParameterDirection.Input),
+                new ParmStruct("@Username", SqlDbType.VarChar, 50, username, ParameterDirection.Input),
+                new ParmStruct("@Action", SqlDbType.VarChar, 50, $"DELETE Pallet with Production30PoundID {id}", ParameterDirection.Input),
+                new ParmStruct("@IP", SqlDbType.VarChar, 50, ip, ParameterDirection.Input),
+
+            };
+
+            return db.SendData("spDeletePalletByID", parms) > 0;
+        }
+
         #region Boxes
         public List<Box> GetAllBoxSizes()
         {
@@ -26,7 +41,7 @@ namespace Repository
 
             DataTable dt = db.GetData("spGetAllBoxSizes");
 
-            foreach(DataRow row in dt.Rows)
+            foreach (DataRow row in dt.Rows)
             {
                 boxes.Add(
                         PopulateBoxObj(row)
@@ -207,6 +222,25 @@ namespace Repository
             };
 
             DataTable dt = db.GetData("spGetProduction30PoundInfo", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                productions.Add(PopulateProduction30PoundObj(row));
+            }
+
+            return productions;
+        }
+
+        public List<Production30Pound> GetProduction30PoundInfoByID(int prodID)
+        {
+            List<Production30Pound> productions = new List<Production30Pound>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ID", SqlDbType.Int, 0, prodID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetProduction30PoundInfoByID", parms);
 
             foreach (DataRow row in dt.Rows)
             {

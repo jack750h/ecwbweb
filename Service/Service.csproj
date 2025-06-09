@@ -49,6 +49,7 @@
     <Compile Include="ProductionService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ReceivingService.cs" />
+    <Compile Include="RecycleBinService.cs" />
     <Compile Include="SeasonReportService.cs" />
     <Compile Include="SetupService.cs" />
     <Compile Include="ShipmentService.cs" />
