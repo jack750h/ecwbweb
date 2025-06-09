@@ -1,8 +1,7 @@
-﻿@model List<Model.ProductionTracker>
-@using ReportViewerForMvc;
+﻿@using ReportViewerForMvc;
 
 @{
-    ViewBag.Title = "Recycle Bin";
+    ViewBag.Title = "Restore Bins";
 }
 
 @Html.Partial("_StatusMessage")
@@ -50,10 +49,10 @@ else
                                 callback();
                             }
                         } catch (e) {
-                            console.log('Iframe load error:', e); // Log if there’s an issue accessing the iframe
+                            console.log('Iframe load error:', e);
                         }
                     }
-                }, 300); // Check every 300ms
+                }, 300);
             }
 
             waitForIframeLoad(function () {

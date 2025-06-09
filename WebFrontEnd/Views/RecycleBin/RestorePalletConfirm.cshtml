@@ -1,5 +1,4 @@
-﻿﻿@model List<Model.ProductionTracker>
-@using ReportViewerForMvc;
+﻿@using ReportViewerForMvc;
 
 @{
     ViewBag.Title = "Restore Bin";
@@ -7,14 +6,14 @@
 
 <div class="card border-dark">
     <div class="card-body">
-        @Html.ActionLink("Back", "RestoreBins", "RecycleBin", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
-        <h2 class="card-text text-center">Are you sure you want to restore this bin?</h2>
+        @Html.ActionLink("Back", "RestorePallets", "RecycleBin", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2 class="card-text text-center">Are you sure you want to restore this pallete?</h2>
         <div class="text-center">
-            @using (Html.BeginForm("DeleteBin", "RecycleBin", new { prodID = ViewBag.ProdID }
+            @using (Html.BeginForm("RestorePallet", "RecycleBin", new { id = ViewBag.ID }
             , FormMethod.Post))
             {
                 <button type="submit" class="btn btn-info" title="Restore">
-                    <i class="fas fa-trash"></i> Restore
+                    <i class="fas fa-undo me-2"></i> Restore
                 </button>
             }
         </div>

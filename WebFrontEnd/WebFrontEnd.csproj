@@ -305,9 +305,10 @@
     <Content Include="Views\Shared\_ValidationScriptsPartial.cshtml" />
     <Content Include="Views\RecycleBin\RestoreBins.cshtml" />
     <Content Include="Views\Production\DeleteBinConfirm.cshtml" />
-    <Content Include="Views\RecycleBin\RestorePalletes.cshtml" />
+    <Content Include="Views\RecycleBin\RestorePallets.cshtml" />
     <Content Include="Views\RecycleBin\RestoreBinConfirm.cshtml" />
-    <Content Include="Views\RecycleBin\RestorePalleteConfirm.cshtml" />
+    <Content Include="Views\RecycleBin\RestorePalletConfirm.cshtml" />
+    <Content Include="Views\Production30Pound\DeletePalleteConfirm.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

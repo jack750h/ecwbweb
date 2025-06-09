@@ -52,11 +52,11 @@ namespace Repository
 
             return production;
         }
-        public List<Production30Pound> GetDeletedProduction30PoundPalletes()
+        public List<Production30Pound> GetDeletedProduction30PoundPallets()
         {
             List<Production30Pound> productions = new List<Production30Pound>();
 
-            DataTable dt = db.GetData("spGetDeletedProduction30PoundPalletes");
+            DataTable dt = db.GetData("spGetDeletedProduction30PoundPallets");
 
             foreach (DataRow row in dt.Rows)
             {
@@ -65,7 +65,25 @@ namespace Repository
 
             return productions;
         }
+        public List<Production30Pound> GetDeletedProduction30PoundPalletByID(int id)
+        {
+            List<Production30Pound> productions = new List<Production30Pound>();
 
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ID", SqlDbType.Int, 0, id,
+                ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetDeletedProduction30PoundPalletByID", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                productions.Add(PopulateProduction30PoundObj(row));
+            }
+
+            return productions;
+        }
         public bool RestoreBin(int prodID, string username, string ip)
         {
             List<ParmStruct> parms = new List<ParmStruct>

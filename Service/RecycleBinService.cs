@@ -16,6 +16,8 @@ namespace Service
         {
             repo = new RecycleBinRepo();
         }
+
+        #region Bins
         public List<ProductionTracker> GetDeletedProductionBins()
         {
             return repo.GetDeletedProductionBins();
@@ -24,19 +26,25 @@ namespace Service
         {
             return repo.GetDeletedProductionBinByProdID(prodID);
         }
-
-        public List<Production30Pound> GetDeletedProduction30PoundPalletes()
-        {
-            return repo.GetDeletedProduction30PoundPalletes();
-        }
         public bool RestoreBin(int prodID, string username, string ip)
         {
             return repo.RestoreBin(prodID, username, ip);
         }
+        #endregion
 
-        public bool RestorePallete(int ID, string username, string ip)
+        #region Palletes
+        public List<Production30Pound> GetDeletedProduction30PoundPallets()
+        {
+            return repo.GetDeletedProduction30PoundPallets();
+        }
+        public List<Production30Pound> GetDeletedProduction30PoundPalletByID(int id)
+        {
+            return repo.GetDeletedProduction30PoundPalletByID(id);
+        }
+        public bool RestorePallet(int ID, string username, string ip)
         {
             return repo.RestorePallete(ID, username, ip);
         }
+        #endregion
     }
 }

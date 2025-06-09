@@ -995,7 +995,7 @@
                       <ActionInfo>
                         <Actions>
                           <Action>
-                            <Hyperlink>="http://localhost:52134/Production30Pound/DeleteBin?prodID=" + Fields!ID.Value.ToString()</Hyperlink>
+                            <Hyperlink>="http://localhost:52134/Production30Pound/DeletePalleteConfirm?id=" + Fields!ID.Value.ToString()</Hyperlink>
                           </Action>
                         </Actions>
                       </ActionInfo>

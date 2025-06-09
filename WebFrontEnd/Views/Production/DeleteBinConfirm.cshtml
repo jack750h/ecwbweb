@@ -1,5 +1,4 @@
-﻿﻿@model List<Model.ProductionTracker>
-@using ReportViewerForMvc;
+﻿@using ReportViewerForMvc;
 
 @{
     ViewBag.Title = "Delete Bin";
@@ -52,7 +51,7 @@ else
                     if (iframe.length > 0) {
                         try {
                             const iframeDoc = iframe[0].contentDocument || iframe[0].contentWindow.document;
-                            if (iframeDoc.readyState === 'complete' || iframeDoc.readyState === 'interactive') {
+                            if (iframeDoc.readyState === 'complete') {
                                 clearInterval(interval);
                                 callback();
                             }

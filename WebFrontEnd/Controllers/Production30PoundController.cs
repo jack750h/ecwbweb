@@ -671,13 +671,16 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        public ActionResult DeletePalleteDisplay(int id)
+        #region Delete Pallete
+        public ActionResult DeletePalleteConfirm(int id)
         {
             if (Session["Username"] != null)
             {
-                List<Production30Pound> production30PoundInfo = service.GetProduction30PoundInfoByID(id);
+                List<Production30Pound> production30PoundInfo = 
+                    service.GetProduction30PoundInfoByID(id);
                 ViewBag.Count = production30PoundInfo.Count;
-                ViewBag.ReportViewer = GenerateProduction30PoundReport(production30PoundInfo);
+                ViewBag.ReportViewer = GeneratePalleteReport(production30PoundInfo);
+                ViewBag.ID = id;
                 return View(production30PoundInfo);
             }
 
@@ -698,7 +701,8 @@ namespace WebFrontEnd.Controllers
                     );
 
                     TempData["Success"] = "Pallete deleted successfully.";
-                    return RedirectToAction("ProductionTracker");
+
+                    return RedirectToAction("Production30Pound");
                 }
                 return RedirectToAction("Index", "Login");
             }
@@ -710,9 +714,11 @@ namespace WebFrontEnd.Controllers
                     "https://advateksupport.azurewebsites.net/Home";
                 Console.Write(ex.ToString());
 
-                return RedirectToAction("DeletePalleteDisplay", new { id });
+                return RedirectToAction("DeletePalleteConfirm", new { id });
             }
         }
+        #endregion
+
         //_______________________
 
         private ReportViewer GenerateProduction30PoundReport(List<Production30Pound> production30PoundInfo)
@@ -726,6 +732,22 @@ namespace WebFrontEnd.Controllers
 
             reportViewer.LocalReport.EnableHyperlinks = true;
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\Production30PoundReport.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("Production30PoundInfo", production30PoundInfo));
+
+            return reportViewer;
+        }
+
+        private ReportViewer GeneratePalleteReport(List<Production30Pound> production30PoundInfo)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            reportViewer.LocalReport.EnableHyperlinks = true;
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\Production30PoundPalleteReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("Production30PoundInfo", production30PoundInfo));
 
             return reportViewer;

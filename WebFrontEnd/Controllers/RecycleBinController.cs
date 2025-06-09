@@ -15,6 +15,7 @@ namespace WebFrontEnd.Controllers
     {
         private readonly RecycleBinService service = new RecycleBinService();
 
+        #region Bins
         public ActionResult RestoreBins()
         {
             if (Session["Username"] != null)
@@ -64,51 +65,59 @@ namespace WebFrontEnd.Controllers
                 return RedirectToAction("RestoreBinConfirm", new { prodID });
             }
         }
+        #endregion
 
-        public ActionResult RestorePalletes()
+        #region Palletes
+        public ActionResult RestorePallets()
         {
             if (Session["Username"] != null)
             {
-                List<Production30Pound> production30PoundInfo = service.GetDeletedProduction30PoundPalletes();
+                List<Production30Pound> production30PoundInfo = service.GetDeletedProduction30PoundPallets();
                 ViewBag.Count = production30PoundInfo.Count;
-                ViewBag.ReportViewer = GenerateProduction30PoundReportToRestore(production30PoundInfo);
+                ViewBag.ReportViewer = GenerateProduction30PoundReportRestore(production30PoundInfo);
                 return View(production30PoundInfo);
             }
                 return RedirectToAction("Index", "Login");
         }
 
-        /*public ActionResult RestorePalleteConfirm(int id)
+        public ActionResult RestorePalletConfirm(int id)
         {
             if (Session["Username"] != null)
             {
-                List<Production30Pound> production30PoundInfo = service.GetProduction30PoundInfoByID(id);
+                List<Production30Pound> production30PoundInfo = service.GetDeletedProduction30PoundPalletByID(id);
                 ViewBag.Count = production30PoundInfo.Count;
-                ViewBag.ReportViewer = GenerateProduction30PoundReportToRestore(production30PoundInfo);
+                ViewBag.ReportViewer = GeneratePalletReport(production30PoundInfo);
+                ViewBag.ID = id;
                 return View(production30PoundInfo);
             }
                 return RedirectToAction("Index", "Login");
-        }*/
+        }
 
         [HttpPost]
-        public ActionResult RestorePallete(int id)
+        public ActionResult RestorePallet(int id)
         {
             try
             {
-                service.RestorePallete(
+                service.RestorePallet(
                         id,
                         (string)Session["Username"],
                         IpAddressHelper.NormalizeToIPv4(Request.UserHostAddress)
                     );
 
-                TempData["Success"] = "Pallete restored successfully.";
-                return RedirectToAction("RestorePallete");
+                TempData["Success"] = "Pallet restored successfully.";
+                return RedirectToAction("RestorePallets");
             }
             catch (Exception ex)
             {
-                TempData["Error"] = "Pallete not restored.";
-                return RedirectToAction("RestorePalleteDisplay", new { id });
+                ViewBag.ID = id;
+                TempData["Error"] = "There was a problem restoring the pallet, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.WriteLine(ex.Message);
+                return RedirectToAction("RestorePalleteConfirm", new { id });
             }
         }
+        #endregion
 
         #region Generate Reports
         private ReportViewer GenerateProductionTrackerReportRestore(List<ProductionTracker> productionTrackerInfo)
@@ -141,7 +150,7 @@ namespace WebFrontEnd.Controllers
 
             return reportViewer;
         }
-        private ReportViewer GenerateProduction30PoundReportToRestore(List<Production30Pound> production30PoundInfo)
+        private ReportViewer GenerateProduction30PoundReportRestore(List<Production30Pound> production30PoundInfo)
         {
             ReportViewer reportViewer = new ReportViewer
             {
@@ -151,7 +160,23 @@ namespace WebFrontEnd.Controllers
             };
 
             reportViewer.LocalReport.EnableHyperlinks = true;
-            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\Production30PoundReportToRestore.rdlc";
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\Production30PoundReportRestore.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("Production30PoundInfo", production30PoundInfo));
+
+            return reportViewer;
+        }
+
+        private ReportViewer GeneratePalletReport(List<Production30Pound> production30PoundInfo)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            reportViewer.LocalReport.EnableHyperlinks = true;
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\Production30PoundPalleteReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("Production30PoundInfo", production30PoundInfo));
 
             return reportViewer;
