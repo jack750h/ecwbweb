@@ -16,3 +16,13 @@ body {
 .card {
     box-shadow: 3px 3px 10px #1b213c;
 }
+
+.custom-user-dropdown {
+    margin-left: 0;
+}
+
+    .custom-user-dropdown .dropdown-menu {
+        position: absolute;
+        left: -2rem !important;
+        right: auto !important;
+    }
