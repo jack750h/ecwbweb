@@ -3,9 +3,11 @@
     ViewBag.Title = "Login";
 }
 <div class="card border-dark">
-    <div class="card-body">
-        <h2>Login</h2>
-        <br />
+    <div class="card-body text-center">
+        <span class="card d-inline-block my-4" style="background-color: white;">
+            <img src="~/Content/Images/logo.png" width="300" />
+        </span>
+
         @using (Html.BeginForm("Index", "Login", FormMethod.Post))
         {
             <div class="container">
@@ -27,7 +29,9 @@
                                     @ViewBag.Msg
                                 </div>
 
-                                <input class="btn btn-dark" type="submit" value="Let me in!">
+                                <button class="btn btn-dark" type="submit">
+                                    <i class="fas fa-sign-in-alt me-2"></i> Log in
+                                </button>
                             </div>
                         </div>
 
