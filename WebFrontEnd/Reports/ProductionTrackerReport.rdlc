@@ -1429,7 +1429,7 @@
                       <ActionInfo>
                         <Actions>
                           <Action>
-                            <Hyperlink>="http://localhost:52134/Production/DeleteBinConfirm?prodID=" + Fields!ProductionID.Value.ToString()</Hyperlink>
+                            <Hyperlink>="https://eastcoastwildblueberries.azurewebsites.net/Production/DeleteBinConfirm?prodID=" + Fields!ProductionID.Value.ToString()</Hyperlink>
                           </Action>
                         </Actions>
                       </ActionInfo>

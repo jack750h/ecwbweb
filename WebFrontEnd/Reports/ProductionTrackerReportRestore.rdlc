@@ -1429,7 +1429,7 @@
                       <ActionInfo>
                         <Actions>
                           <Action>
-                            <Hyperlink>="http://localhost:52134/RecycleBin/RestoreBinConfirm?prodID=" + Fields!ProductionID.Value.ToString()</Hyperlink>
+                            <Hyperlink>="https://eastcoastwildblueberries.azurewebsites.net/RecycleBin/RestoreBinConfirm?prodID=" + Fields!ProductionID.Value.ToString()</Hyperlink>
                           </Action>
                         </Actions>
                       </ActionInfo>
@@ -1444,6 +1444,7 @@
                         <PaddingBottom>2pt</PaddingBottom>
                       </Style>
                     </Textbox>
+                    <rd:Selected>true</rd:Selected>
                   </CellContents>
                 </TablixCell>
                 <TablixCell>
