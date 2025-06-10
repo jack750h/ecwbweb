@@ -1,0 +1,26 @@
+All Orders
+- Added Filter button instead of separate 'Filter' pages
+- Added Enable/Disable, View Bin List and Delete buttons for each order
+- Changed Details to Edit/Details
+- Added confirmation popup upon deletion
+- Table buttons are always visible regardless of screen size
+
+Create New Order
+- Improved formatting
+- Default placeholder values for dropdowns with validation
+
+Order Details / Edit
+- User is able to edit Customer (from dropdown), production date and notes
+- Best Before Date is automatically set to 2 years after production date
+- Success message appears only if data has been changed
+- Show list of Order Items with Enable/Disable, Edit and Delete buttons for each item
+- Added confirmation popup upon deletion
+- Table buttons are always visible regardless of screen size
+
+Add New Item / Edit Item
+- Fixed automatically setting properties depending on Product Code
+- Default placeholder values for dropdowns with validation
+
+Show All Bins
+- New page, added ability to go to bins directly from order
+- Shows table of basic bin info (bin #, pallet #, bin and pallet net weight)
