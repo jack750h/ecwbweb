@@ -12,66 +12,84 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.min.css" />
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
-        <div class="container-fluid">
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-center">
-                    <li class="nav-item">
-                        @*@Html.ActionLink("East Coast Wild Blueberries", "Index", "Home", new { area = "" }, new { @class = "navbar-brand nav-link active" })*@
-                        <div class="card">
-                            <a href="@Url.Action("Index", "Home")">
-                                <img style="width: 180px;" src="~/Content/Images/logo.png" />
+    @if (Session["Username"] != null)
+    {
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-center">
+                        <li class="nav-item">
+                            @*@Html.ActionLink("East Coast Wild Blueberries", "Index", "Home", new { area = "" }, new { @class = "navbar-brand nav-link active" })*@
+                            <div class="card">
+                                <a href="@Url.Action("Index", "Home")">
+                                    <img style="width: 180px;" src="~/Content/Images/logo.png" />
+                                </a>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Setup Module
                             </a>
-                        </div>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Setup Module
-                        </a>
-                        <ul class="dropdown-menu" style="z-index: 10;" aria-labelledby="navbarDropdown">
-                            <li>@Html.ActionLink("Setup", "Setup", "Setup", new { area = "" }, new { @class = "dropdown-item" })</li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li>@Html.ActionLink("Box Sizes", "BoxSizeList", "Production30Pound", new { area = "" }, new { @class = "dropdown-item" })</li>
-                            <li>@Html.ActionLink("Products", "ViewProducts", "Setup", new { area = "" }, new { @class = "dropdown-item" })</li>
-                            <li>@Html.ActionLink("Product Codes", "ViewProductCodes", "Setup", new { area = "" }, new { @class = "dropdown-item" })</li>
-                            <li>@Html.ActionLink("Berry Grades", "ViewBerryGrades", "Setup", new { area = "" }, new { @class = "dropdown-item" })</li>
-                            <li>@Html.ActionLink("Carriers", "ViewCarriers", "Setup", new { area = "" }, new { @class = "dropdown-item" })</li>
-                            <li>@Html.ActionLink("Suppliers", "ViewSuppliers", "Setup", new { area = "" }, new { @class = "dropdown-item" })</li>
-                            <li>@Html.ActionLink("Customers", "ViewCustomers", "Setup", new { area = "" }, new { @class = "dropdown-item" })</li>
-                            <li>@Html.ActionLink("Devices", "ViewDevices", "Setup", new { area = "" }, new { @class = "dropdown-item" })</li>
-                            <li>@Html.ActionLink("Receivers", "ViewReceivers", "Setup", new { area = "" }, new { @class = "dropdown-item" })</li>
-                        </ul>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Production
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown1">
-                            <li>@Html.ActionLink("Fresh Production", "ProductionTracker", "Production", new { area = "" }, new { @class = "dropdown-item" })</li>
-                            <li>@Html.ActionLink("Frozen Production", "Production30Pound", "Production30Pound", new { area = "" }, new { @class = "dropdown-item" })</li>
-                            <li>@Html.ActionLink("By-Product Tracker", "ByProducts", "ByProduct", new { area = "" }, new { @class = "dropdown-item" })</li>
-                        </ul>
-                    </li>
-                    <li class="nav-item">
-                        @Html.ActionLink("Receiving Scale", "ReceivingScale", "Receiving", new { area = "" }, new { @class = "nav-link" })
-                    </li>
-                    <li class="nav-item">
-                        @Html.ActionLink("Outgoing Tracker", "Index", "Shipment", new { area = "" }, new { @class = "nav-link" })
-                    </li>
-                    <li class="nav-item">
-                        @Html.ActionLink("Order Management", "OrderManagement", "Order", new { area = "" }, new { @class = "nav-link" })
-                    </li>
-                    <li class="nav-item">
-                        @Html.ActionLink("Season Reports", "Index", "SeasonReport", new { area = "" }, new { @class = "nav-link" })
-                    </li>
-                </ul>
+                            <ul class="dropdown-menu" style="z-index: 10;" aria-labelledby="navbarDropdown">
+                                <li>@Html.ActionLink("Setup", "Setup", "Setup", new { area = "" }, new { @class = "dropdown-item" })</li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>@Html.ActionLink("Box Sizes", "BoxSizeList", "Production30Pound", new { area = "" }, new { @class = "dropdown-item" })</li>
+                                <li>@Html.ActionLink("Products", "ViewProducts", "Setup", new { area = "" }, new { @class = "dropdown-item" })</li>
+                                <li>@Html.ActionLink("Product Codes", "ViewProductCodes", "Setup", new { area = "" }, new { @class = "dropdown-item" })</li>
+                                <li>@Html.ActionLink("Berry Grades", "ViewBerryGrades", "Setup", new { area = "" }, new { @class = "dropdown-item" })</li>
+                                <li>@Html.ActionLink("Carriers", "ViewCarriers", "Setup", new { area = "" }, new { @class = "dropdown-item" })</li>
+                                <li>@Html.ActionLink("Suppliers", "ViewSuppliers", "Setup", new { area = "" }, new { @class = "dropdown-item" })</li>
+                                <li>@Html.ActionLink("Customers", "ViewCustomers", "Setup", new { area = "" }, new { @class = "dropdown-item" })</li>
+                                <li>@Html.ActionLink("Devices", "ViewDevices", "Setup", new { area = "" }, new { @class = "dropdown-item" })</li>
+                                <li>@Html.ActionLink("Receivers", "ViewReceivers", "Setup", new { area = "" }, new { @class = "dropdown-item" })</li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Production
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown1">
+                                <li>@Html.ActionLink("Fresh Production", "ProductionTracker", "Production", new { area = "" }, new { @class = "dropdown-item" })</li>
+                                <li>@Html.ActionLink("Frozen Production", "Production30Pound", "Production30Pound", new { area = "" }, new { @class = "dropdown-item" })</li>
+                                <li>@Html.ActionLink("By-Product Tracker", "ByProducts", "ByProduct", new { area = "" }, new { @class = "dropdown-item" })</li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            @Html.ActionLink("Receiving Scale", "ReceivingScale", "Receiving", new { area = "" }, new { @class = "nav-link" })
+                        </li>
+                        <li class="nav-item">
+                            @Html.ActionLink("Outgoing Tracker", "Index", "Shipment", new { area = "" }, new { @class = "nav-link" })
+                        </li>
+                        <li class="nav-item">
+                            @Html.ActionLink("Order Management", "OrderManagement", "Order", new { area = "" }, new { @class = "nav-link" })
+                        </li>
+                        <li class="nav-item">
+                            @Html.ActionLink("Season Reports", "Index", "SeasonReport", new { area = "" }, new { @class = "nav-link" })
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav mb-2 mb-lg-0">
+                        <li class="nav-item dropdown custom-user-dropdown" style="margin: auto 0;">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-user-circle"></i> Hi, @Session["Username"]!
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <a href="@Url.Action("Index", "Login")"
+                                       class="dropdown-item">
+                                        <i class="fas fa-arrow-right-from-bracket"></i> Logout
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
             </div>
-        </div>
-    </nav>
-
+        </nav>
+    }
     <div class="container body-content">
         <br />
         @RenderBody()
