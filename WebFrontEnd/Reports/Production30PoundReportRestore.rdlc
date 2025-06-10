@@ -922,7 +922,7 @@
                       <ActionInfo>
                         <Actions>
                           <Action>
-                            <Hyperlink>="http://localhost:52134/RecycleBin/RestorePalletConfirm?id=" + Fields!ID.Value.ToString()</Hyperlink>
+                            <Hyperlink>="https://eastcoastwildblueberries.azurewebsites.net/RecycleBin/RestorePalletConfirm?id=" + Fields!ID.Value.ToString()</Hyperlink>
                           </Action>
                         </Actions>
                       </ActionInfo>

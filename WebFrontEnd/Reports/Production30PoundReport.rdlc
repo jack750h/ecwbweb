@@ -995,7 +995,7 @@
                       <ActionInfo>
                         <Actions>
                           <Action>
-                            <Hyperlink>="http://localhost:52134/Production30Pound/DeletePalletConfirm?id=" + Fields!ID.Value.ToString()</Hyperlink>
+                            <Hyperlink>="https://eastcoastwildblueberries.azurewebsites.net/Production30Pound/DeletePalletConfirm?id=" + Fields!ID.Value.ToString()</Hyperlink>
                           </Action>
                         </Actions>
                       </ActionInfo>
