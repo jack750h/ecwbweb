@@ -4,6 +4,8 @@
     ViewBag.Title = "Delete Pallet";
 }
 
+@Html.Partial("_StatusMessage")
+
 <div class="card border-dark">
     <div class="card-body">
         @Html.ActionLink("Back", "Production30Pound", "Production30Pound", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
