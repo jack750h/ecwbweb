@@ -1,0 +1,74 @@
+﻿@{
+    var tempError = TempData["Error"] as string;
+    var tempSuccess = TempData["Success"] as string;
+
+    if (!string.IsNullOrEmpty(tempError))
+    {
+        tempSuccess = null;
+    }
+}
+
+<script>
+    function errorMessage(error) {
+        Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: 'error',
+            iconColor: '#b52a2a',
+            title: `${error}`,
+            showConfirmButton: false,
+            timer: 8000,
+            timerProgressBar: true,
+            showCloseButton: true,
+            width: '500px',
+            showClass: {
+                popup: 'animate__fadeSlideScaleIn'
+            },
+            hideClass: {
+                popup: 'animate__fadeSlideScaleOut'
+            },
+            didOpen: (toast) => {
+                toast.addEventListener('mouseenter', Swal.stopTimer);
+                toast.addEventListener('mouseleave', Swal.resumeTimer);
+            }
+        });
+    }
+
+    function successMessage(success) {
+        Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: 'success',
+            iconColor: '#218838',
+            title: `${success}`,
+            showConfirmButton: false,
+            timer: 3500,
+            timerProgressBar: true,
+            showCloseButton: true,
+            showClass: {
+                popup: 'animate__fadeSlideScaleIn'
+            },
+            hideClass: {
+                popup: 'animate__fadeSlideScaleOut'
+            },
+            didOpen: (toast) => {
+                toast.addEventListener('mouseenter', Swal.stopTimer);
+                toast.addEventListener('mouseleave', Swal.resumeTimer);
+            }
+        });
+    }
+</script>
+
+@if (!string.IsNullOrEmpty(tempError))
+{
+    <script>
+        errorMessage("@tempError");
+    </script>
+}
+
+@if (!string.IsNullOrEmpty(tempSuccess))
+{
+    <script>
+        successMessage("@tempSuccess");
+    </script>
+}

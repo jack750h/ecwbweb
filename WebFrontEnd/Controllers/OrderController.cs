@@ -55,42 +55,19 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        public ActionResult ViewAllOrders(string? orderNoQuery, int? customerIDQuery, string? completedQuery)
+        public ActionResult ViewAllOrders()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
+            if (true)
+            //if (Session["Username"] == null)
+            //{
+            //    return RedirectToAction("Index", "Login");
+            //}
+            //else
             {
                 var orders = service.GetOrderList();
 
-                if (!string.IsNullOrWhiteSpace(orderNoQuery))
-                {
-                    orders = orders.Where(order => order.OrderNo == orderNoQuery).ToList();
-                }
-
-                if (customerIDQuery != null)
-                {
-                    orders = orders.Where(order => order.CustomerID == customerIDQuery).ToList();
-                }
-
-                if (!string.IsNullOrWhiteSpace(completedQuery))
-                {
-                    orders = orders.Where(order => order.OrderCompleted == (completedQuery == "Y")).ToList();
-                }
-
-                if (orders.Count == 1 && !string.IsNullOrWhiteSpace(orderNoQuery))
-                {
-                    return RedirectToAction("OrderEditDetails", new { orderNo = orderNoQuery });
-                }
-
                 OrderListVM vm = new OrderListVM()
                 {
-                    OrderNoQuery = orderNoQuery,
-                    CustomerIDQuery = customerIDQuery,
-                    CompletedQuery = completedQuery,
-
                     DisplayOrder = new Order(),
                     OrderList = orders,
                 };
@@ -266,26 +243,25 @@ namespace WebFrontEnd.Controllers
             );
         }
 
-        public ActionResult FlipCompleted(string orderNo, string? orderNoQuery, int? customerIDQuery, string? completedQuery)
+        [HttpPut]
+        public JsonResult FlipCompleted(string orderNo)
         {
-            if (Session["Username"] == null)
+            if (service.FlipCompleted(orderNo))
             {
-                return RedirectToAction("Index", "Login");
+                var _order = service.GetOrderDetails(orderNo);
+                return Json(_order);
             }
-            else
+
+            var errorResponse = new
             {
-                service.FlipCompleted(orderNo);
+                Success = false,
+                Message = "Failed to update order status."
+            };
 
-                OrderListVM vm = new OrderListVM()
-                {
-                    DisplayOrder = new Order(),
-                    OrderList = service.GetOrderList()
-                };
+            Response.StatusCode = 500;
+            return Json(errorResponse, JsonRequestBehavior.AllowGet);
 
-                ViewBag.Customers = lookupsService.GetAllCustomers();
 
-                return Redirect(Url.RouteUrl(new { action = "ViewAllOrders", orderNoQuery, customerIDQuery, completedQuery }) + "#row-" + orderNo);
-            }
         }
 
         public ActionResult FlipItemCompleted(string orderNo, int orderItemsID)
