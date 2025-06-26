@@ -6,9 +6,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
+    [AllUsersAuthorize]
     public class SeasonReportController : Controller
     {
         private readonly SeasonReportService service = new SeasonReportService();
@@ -19,156 +21,93 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult Index()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                return View();
-            }
+            return View();
         }
 
         public ActionResult ViewSeasonReceivingReport()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                List<SeasonReceivingReport> info = service.GetSeasonReceivingReport(DateTime.Now.Year.ToString());
-                ViewBag.Years = years;
-                ViewBag.Count = info.Count();
-                ViewBag.ReportViewer = GenerateReceivingReport(info);
+            List<SeasonReceivingReport> info = service.GetSeasonReceivingReport(DateTime.Now.Year.ToString());
+            ViewBag.Years = years;
+            ViewBag.Count = info.Count();
+            ViewBag.ReportViewer = GenerateReceivingReport(info);
 
-                return View();
-            }
+            return View();
         }
 
         [HttpPost]
         public ActionResult ViewSeasonReceivingReport(string year)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                List<SeasonReceivingReport> info = service.GetSeasonReceivingReport(year);
-                ViewBag.Years = years;
-                ViewBag.Count = info.Count();
-                ViewBag.ReportViewer = GenerateReceivingReport(info);
+            List<SeasonReceivingReport> info = service.GetSeasonReceivingReport(year);
+            ViewBag.Years = years;
+            ViewBag.Count = info.Count();
+            ViewBag.ReportViewer = GenerateReceivingReport(info);
 
-                return View();
-            }
+            return View();
         }
 
         public ActionResult ViewSeasonGrowersReport()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                List<SeasonGrowerReport> info = service.GetGrowerReport(DateTime.Now.Year.ToString());
-                List<SeasonGrowersTotal> totalInfo = service.GetGrowerReceptionTotals(DateTime.Now.Year.ToString());
-                ViewBag.Years = years;
-                ViewBag.Count = info.Count();
-                ViewBag.ReportViewer = GenerateGrowersReport(info, totalInfo);
+            List<SeasonGrowerReport> info = service.GetGrowerReport(DateTime.Now.Year.ToString());
+            List<SeasonGrowersTotal> totalInfo = service.GetGrowerReceptionTotals(DateTime.Now.Year.ToString());
+            ViewBag.Years = years;
+            ViewBag.Count = info.Count();
+            ViewBag.ReportViewer = GenerateGrowersReport(info, totalInfo);
 
-                return View();
-            }
+            return View();
         }
 
         [HttpPost]
         public ActionResult ViewSeasonGrowersReport(string year)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                List<SeasonGrowerReport> info = service.GetGrowerReport(year);
-                List<SeasonGrowersTotal> totalInfo = service.GetGrowerReceptionTotals(year);
-                ViewBag.Years = years;
-                ViewBag.Count = info.Count();
-                ViewBag.ReportViewer = GenerateGrowersReport(info, totalInfo);
+            List<SeasonGrowerReport> info = service.GetGrowerReport(year);
+            List<SeasonGrowersTotal> totalInfo = service.GetGrowerReceptionTotals(year);
+            ViewBag.Years = years;
+            ViewBag.Count = info.Count();
+            ViewBag.ReportViewer = GenerateGrowersReport(info, totalInfo);
 
-                return View();
-            }
+            return View();
         }
 
         public ActionResult ViewSeasonProductionReport()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                List<SeasonProductionReport> info = service.GetSeasonProductionReport(DateTime.Now.Year.ToString());
-                ViewBag.Years = years;
-                ViewBag.Count = info.Count();
-                ViewBag.ReportViewer = GenerateProductionReport(info);
+            List<SeasonProductionReport> info = service.GetSeasonProductionReport(DateTime.Now.Year.ToString());
+            ViewBag.Years = years;
+            ViewBag.Count = info.Count();
+            ViewBag.ReportViewer = GenerateProductionReport(info);
 
-                return View();
-            }
+            return View();
         }
 
         [HttpPost]
         public ActionResult ViewSeasonProductionReport(string year)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                List<SeasonProductionReport> info = service.GetSeasonProductionReport(year);
-                ViewBag.Years = years;
-                ViewBag.Count = info.Count();
-                ViewBag.ReportViewer = GenerateProductionReport(info);
+            List<SeasonProductionReport> info = service.GetSeasonProductionReport(year);
+            ViewBag.Years = years;
+            ViewBag.Count = info.Count();
+            ViewBag.ReportViewer = GenerateProductionReport(info);
 
-                return View();
-            }
+            return View();
         }
 
         public ActionResult ViewSeasonShipmentReport()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                List<SeasonShipmentInfo> info = service.GetSeasonShipmentInfo(DateTime.Now.Year.ToString());
-                ViewBag.Years = years;
-                ViewBag.Count = info.Count();
-                ViewBag.ReportViewer = GenerateShipmentReport(info);
+            List<SeasonShipmentInfo> info = service.GetSeasonShipmentInfo(DateTime.Now.Year.ToString());
+            ViewBag.Years = years;
+            ViewBag.Count = info.Count();
+            ViewBag.ReportViewer = GenerateShipmentReport(info);
 
-                return View();
-            }
+            return View();
         }
 
         [HttpPost]
         public ActionResult ViewSeasonShipmentReport(string year)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                List<SeasonShipmentInfo> info = service.GetSeasonShipmentInfo(year);
-                ViewBag.Years = years;
-                ViewBag.Count = info.Count();
-                ViewBag.ReportViewer = GenerateShipmentReport(info);
+            List<SeasonShipmentInfo> info = service.GetSeasonShipmentInfo(year);
+            ViewBag.Years = years;
+            ViewBag.Count = info.Count();
+            ViewBag.ReportViewer = GenerateShipmentReport(info);
 
-                return View();
-            }
+            return View();
         }
 
         private ReportViewer GenerateReceivingReport(List<SeasonReceivingReport> info)
@@ -235,33 +174,19 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult ViewQF26BReport()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                ViewBag.Count = 0;
-                return View();
-            }
+            ViewBag.Count = 0;
+            return View();
         }
 
         [HttpPost]
         public ActionResult ViewQF26BReport(string lotNo)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                List<QF26BReport> info = service.GetQF26BReport(lotNo);
-                ViewBag.Years = years;
-                ViewBag.Count = info.Count();
-                ViewBag.ReportViewer = GenerateQF26BReport(info);
+            List<QF26BReport> info = service.GetQF26BReport(lotNo);
+            ViewBag.Years = years;
+            ViewBag.Count = info.Count();
+            ViewBag.ReportViewer = GenerateQF26BReport(info);
 
-                return View();
-            }
+            return View();
         }
 
         private ReportViewer GenerateQF26BReport(List<QF26BReport> info)

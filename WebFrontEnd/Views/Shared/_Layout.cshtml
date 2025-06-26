@@ -15,7 +15,7 @@
     <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.min.js" integrity="sha256-AlTido85uXPlSyyaZNsjJXeCs07eSv3r43kyCVc8ChI=" crossorigin="anonymous"></script>
 </head>
 <body>
-    @if (Session["Username"] != null)
+    @if (User.Identity.IsAuthenticated)
     {
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
             <div class="container-fluid">
@@ -77,11 +77,11 @@
                         <li class="nav-item dropdown custom-user-dropdown" style="margin: auto 0;">
                             <a class="nav-link dropdown-toggle" href="#" role="button"
                                data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="fas fa-user-circle"></i> Hi, @Session["Username"]!
+                                <i class="fas fa-user-circle"></i> Hi, @User.Identity.Name!
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end">
                                 <li>
-                                    <a href="@Url.Action("Index", "Login")"
+                                    <a href="@Url.Action("Logout", "Login")"
                                        class="dropdown-item">
                                         <i class="fas fa-arrow-right-from-bracket"></i> Logout
                                     </a>

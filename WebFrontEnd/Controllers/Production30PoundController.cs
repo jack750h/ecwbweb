@@ -8,9 +8,11 @@ using System.Linq;
 using System.Net;
 using System.Web;
 using System.Web.Mvc;
+using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
+    [AllUsersAuthorize]
     public class Production30PoundController : Controller
     {
         private readonly Production30PoundService service = new Production30PoundService();
@@ -38,45 +40,24 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult EditBinNumbers(string palletNo)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                ViewBag.Pallet = palletNo;
-                return View(service.GetBinNumbers(palletNo));
-            }
+            ViewBag.Pallet = palletNo;
+            return View(service.GetBinNumbers(palletNo));
         }
 
         public ActionResult Production30Pound()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                List<Production30Pound> production30PoundInfo = service.GetProduction30PoundInfo();
-                ViewBag.Count = production30PoundInfo.Count;
-                ViewBag.ReportViewer = GenerateProduction30PoundReport(production30PoundInfo);
-                return View("Production30PoundReport");
-            }
+            List<Production30Pound> production30PoundInfo = service.GetProduction30PoundInfo();
+            ViewBag.Count = production30PoundInfo.Count;
+            ViewBag.ReportViewer = GenerateProduction30PoundReport(production30PoundInfo);
+            return View("Production30PoundReport");
         }
 
         public ActionResult DeleteBinNoo(string binNo, string pallet)
         {
             try
             {
-                if (Session["Username"] == null)
-                {
-                    return RedirectToAction("Index", "Login");
-                }
-                else
-                {
-                    service.DeleteBinNoo(binNo, pallet, Session["Username"].ToString(), GetIPAddress());
-                    return RedirectToAction("Production30PoundDetailsDisplay", new { palletNo = pallet });
-                }
+                service.DeleteBinNoo(binNo, pallet, User.Identity.Name, GetIPAddress());
+                return RedirectToAction("Production30PoundDetailsDisplay", new { palletNo = pallet });
             }
             catch (SqlException ex)
             {
@@ -87,15 +68,8 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult CreateBinNo(string palletNo)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                ViewBag.Pallet = palletNo;
-                return View();
-            }
+            ViewBag.Pallet = palletNo;
+            return View();
         }
 
         [HttpPost]
@@ -103,27 +77,20 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
-                if (Session["Username"] == null)
+                ViewBag.Pallet = palletNo;
+                Production30Pound data = service.Get30PoundPalletInfo(Convert.ToInt64(palletNo));
+                if (string.IsNullOrEmpty(scan) || string.IsNullOrWhiteSpace(scan))
                 {
-                    return RedirectToAction("Index", "Login");
+                    ViewBag.Msg = "Bin Number is required!";
+                    return View();
                 }
-                else
+                if (service.ValidateBinHasntBeenUsed(scan) > 0)
                 {
-                    ViewBag.Pallet = palletNo;
-                    Production30Pound data = service.Get30PoundPalletInfo(Convert.ToInt64(palletNo));
-                    if (string.IsNullOrEmpty(scan) || string.IsNullOrWhiteSpace(scan))
-                    {
-                        ViewBag.Msg = "Bin Number is required!";
-                        return View();
-                    }
-                    if (service.ValidateBinHasntBeenUsed(scan) > 0)
-                    {
-                        ViewBag.Msg = "Bin number has been used already!";
-                        return View();
-                    }
-                    service.AddNewBin(scan, data.PalletNo, data.OrderNo, data.BatchNo);
-                    return RedirectToAction("Production30PoundDetailsDisplay", new { palletNo = palletNo });
+                    ViewBag.Msg = "Bin number has been used already!";
+                    return View();
                 }
+                service.AddNewBin(scan, data.PalletNo, data.OrderNo, data.BatchNo);
+                return RedirectToAction("Production30PoundDetailsDisplay", new { palletNo = palletNo });
             }
             catch (SqlException err)
             {
@@ -137,15 +104,8 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
-                if (Session["Username"] == null)
-                {
-                    return RedirectToAction("Index", "Login");
-                }
-                else
-                {
-                    ViewBag.Pallet = PalletNumber;
-                    return View("PalletLookupInfo", service.GetPalletInfo(PalletNumber));
-                }
+                ViewBag.Pallet = PalletNumber;
+                return View("PalletLookupInfo", service.GetPalletInfo(PalletNumber));
             }
             catch (SqlException err)
             {
@@ -156,535 +116,332 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult Production30PoundDetails(string palletNo)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                return RedirectToAction("Production30PoundDetailsDisplay", new { palletNo });
-            }
+            return RedirectToAction("Production30PoundDetailsDisplay", new { palletNo });
         }
 
         public ActionResult Production30PoundDetailsDisplay(string palletNo)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                List<Bin> bins = service.GetBinNumbers(palletNo);
-                ViewBag.Pallet = palletNo;
-                ViewBag.Count = bins.Count;
-                ViewBag.ReportViewer = GenerateBinNumberReport(bins);
-                return View();
-            }
+            List<Bin> bins = service.GetBinNumbers(palletNo);
+            ViewBag.Pallet = palletNo;
+            ViewBag.Count = bins.Count;
+            ViewBag.ReportViewer = GenerateBinNumberReport(bins);
+            return View();
         }
 
         public ActionResult Production30PoundBatchNumber()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                return View();
-            }
+            return View();
         }
 
         [HttpPost]
         public ActionResult Production30PoundBatchNumber(string batchNumber)
         {
-            if (Session["Username"] == null)
+            if (string.IsNullOrEmpty(batchNumber))
             {
-                return RedirectToAction("Index", "Login");
+                ViewBag.Msg = "Batch Number is required.";
+                return View();
             }
-            else
+            if (batchNumber.Length > 20)
             {
-                if (string.IsNullOrEmpty(batchNumber))
-                {
-                    ViewBag.Msg = "Batch Number is required.";
-                    return View();
-                }
-                if (batchNumber.Length > 20)
-                {
-                    ViewBag.Msg = "Batch Number is invalid.";
-                    return View();
-                }
-                return RedirectToAction("Production30PoundByBatchNumber", new { batchNumber });
+                ViewBag.Msg = "Batch Number is invalid.";
+                return View();
             }
+            return RedirectToAction("Production30PoundByBatchNumber", new { batchNumber });
         }
 
         public ActionResult Production30PoundByBatchNumber(string batchNumber)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                List<Production30Pound> production30PoundInfo = service.GetProduction30PoundInfoByBatchNumber(batchNumber);
-                ViewBag.Count = production30PoundInfo.Count;
-                ViewBag.ReportViewer = GenerateProduction30PoundReport(production30PoundInfo);
-                return View("Production30PoundReport");
-            }
+            List<Production30Pound> production30PoundInfo = service.GetProduction30PoundInfoByBatchNumber(batchNumber);
+            ViewBag.Count = production30PoundInfo.Count;
+            ViewBag.ReportViewer = GenerateProduction30PoundReport(production30PoundInfo);
+            return View("Production30PoundReport");
         }
 
         public ActionResult Production30PoundPalletNumber()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                return View();
-            }
+            return View();
         }
 
         [HttpPost]
         public ActionResult Production30PoundPalletNumber(string palletNo)
         {
-            if (Session["Username"] == null)
+            if (string.IsNullOrEmpty(palletNo))
             {
-                return RedirectToAction("Index", "Login");
+                ViewBag.Msg = "Pallet Number is required.";
+                return View();
             }
-            else
+            if (palletNo.Length != 10)
             {
-                if (string.IsNullOrEmpty(palletNo))
-                {
-                    ViewBag.Msg = "Pallet Number is required.";
-                    return View();
-                }
-                if (palletNo.Length != 10)
-                {
-                    ViewBag.Msg = "Pallet Number is invalid.";
-                    return View();
-                }
-                if (!long.TryParse(palletNo, out long palletNoConv))
-                {
-                    ViewBag.Msg = "Pallet Number must be numeric.";
-                    return View();
-                }
-                return RedirectToAction("Production30PoundByPalletNumber", new { palletNo = palletNoConv });
+                ViewBag.Msg = "Pallet Number is invalid.";
+                return View();
             }
+            if (!long.TryParse(palletNo, out long palletNoConv))
+            {
+                ViewBag.Msg = "Pallet Number must be numeric.";
+                return View();
+            }
+            return RedirectToAction("Production30PoundByPalletNumber", new { palletNo = palletNoConv });
         }
 
         public ActionResult Production30PoundByPalletNumber(long palletNo)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                List<Production30Pound> production30PoundInfo = service.GetProduction30PoundInfoByPalletNo(palletNo);
-                ViewBag.Count = production30PoundInfo.Count;
-                ViewBag.ReportViewer = GenerateProduction30PoundReport(production30PoundInfo);
-                return View("Production30PoundReport");
-            }
+            List<Production30Pound> production30PoundInfo = service.GetProduction30PoundInfoByPalletNo(palletNo);
+            ViewBag.Count = production30PoundInfo.Count;
+            ViewBag.ReportViewer = GenerateProduction30PoundReport(production30PoundInfo);
+            return View("Production30PoundReport");
         }
 
         public ActionResult Production30PoundOrderNumber()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                return View();
-            }
+            return View();
         }
 
         [HttpPost]
         public ActionResult Production30PoundOrderNumber(string orderNumber)
         {
-            if (Session["Username"] == null)
+            if (string.IsNullOrEmpty(orderNumber))
             {
-                return RedirectToAction("Index", "Login");
+                ViewBag.Msg = "Order Number is required.";
+                return View();
             }
-            else
+            if (orderNumber.Length > 20)
             {
-                if (string.IsNullOrEmpty(orderNumber))
-                {
-                    ViewBag.Msg = "Order Number is required.";
-                    return View();
-                }
-                if (orderNumber.Length > 20)
-                {
-                    ViewBag.Msg = "Order Number is invalid.";
-                    return View();
-                }
-                return RedirectToAction("Production30PoundByOrderNumber", new { orderNumber });
+                ViewBag.Msg = "Order Number is invalid.";
+                return View();
             }
+            return RedirectToAction("Production30PoundByOrderNumber", new { orderNumber });
         }
 
         public ActionResult Production30PoundByOrderNumber(string orderNumber)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                List<Production30Pound> production30PoundInfo = service.GetProduction30PoundInfoByOrderNumber(orderNumber);
-                ViewBag.Count = production30PoundInfo.Count;
-                ViewBag.ReportViewer = GenerateProduction30PoundReport(production30PoundInfo);
-                return View("Production30PoundReport");
-            }
+            List<Production30Pound> production30PoundInfo = service.GetProduction30PoundInfoByOrderNumber(orderNumber);
+            ViewBag.Count = production30PoundInfo.Count;
+            ViewBag.ReportViewer = GenerateProduction30PoundReport(production30PoundInfo);
+            return View("Production30PoundReport");
         }
 
         public ActionResult Production30PoundDateTime()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                ViewBag.StartDate = DateTime.Today.ToString("yyyy-MM-ddTHH:mm");
-                ViewBag.EndDate = DateTime.Today.AddHours(23).AddMinutes(59).ToString("yyyy-MM-ddTHH:mm");
+            ViewBag.StartDate = DateTime.Today.ToString("yyyy-MM-ddTHH:mm");
+            ViewBag.EndDate = DateTime.Today.AddHours(23).AddMinutes(59).ToString("yyyy-MM-ddTHH:mm");
 
-                return View();
-            }
+            return View();
         }
 
         [HttpPost]
         public ActionResult Production30PoundDateTime(string startDate, string endDate)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                ViewBag.StartDate = DateTime.Today.ToString("yyyy-MM-ddTHH:mm");
-                ViewBag.EndDate = DateTime.Today.AddHours(23).AddMinutes(59).ToString("yyyy-MM-ddTHH:mm");
+            ViewBag.StartDate = DateTime.Today.ToString("yyyy-MM-ddTHH:mm");
+            ViewBag.EndDate = DateTime.Today.AddHours(23).AddMinutes(59).ToString("yyyy-MM-ddTHH:mm");
 
-                if (string.IsNullOrEmpty(startDate) || string.IsNullOrEmpty(endDate))
-                {
-                    ViewBag.Msg = "Both dates are required.";
-                    return View();
-                }
-                if (!DateTime.TryParse(startDate, out DateTime startDateConv))
-                {
-                    ViewBag.Msg = "Start Date is not valid.";
-                    return View();
-                }
-                if (!DateTime.TryParse(endDate, out DateTime endDateConv))
-                {
-                    ViewBag.Msg = "End Date is not valid.";
-                    return View();
-                }
-                if (endDateConv < startDateConv)
-                {
-                    ViewBag.Msg = "End Date cannot be before Start Date.";
-                    return View();
-                }
-                return RedirectToAction("Production30PoundByDates", new { startDate = startDateConv, endDate = endDateConv });
+            if (string.IsNullOrEmpty(startDate) || string.IsNullOrEmpty(endDate))
+            {
+                ViewBag.Msg = "Both dates are required.";
+                return View();
             }
+            if (!DateTime.TryParse(startDate, out DateTime startDateConv))
+            {
+                ViewBag.Msg = "Start Date is not valid.";
+                return View();
+            }
+            if (!DateTime.TryParse(endDate, out DateTime endDateConv))
+            {
+                ViewBag.Msg = "End Date is not valid.";
+                return View();
+            }
+            if (endDateConv < startDateConv)
+            {
+                ViewBag.Msg = "End Date cannot be before Start Date.";
+                return View();
+            }
+            return RedirectToAction("Production30PoundByDates", new { startDate = startDateConv, endDate = endDateConv });
         }
 
         public ActionResult Production30PoundByDates(DateTime startDate, DateTime endDate)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                List<Production30Pound> production30PoundInfo = service.GetProduction30PoundInfoByDates(startDate, endDate);
-                ViewBag.Count = production30PoundInfo.Count;
-                ViewBag.ReportViewer = GenerateProduction30PoundReport(production30PoundInfo);
-                return View("Production30PoundReport");
-            }
+            List<Production30Pound> production30PoundInfo = service.GetProduction30PoundInfoByDates(startDate, endDate);
+            ViewBag.Count = production30PoundInfo.Count;
+            ViewBag.ReportViewer = GenerateProduction30PoundReport(production30PoundInfo);
+            return View("Production30PoundReport");
         }
 
         public ActionResult Production30PoundLotNumber()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                return View();
-            }
+            return View();
         }
 
         [HttpPost]
         public ActionResult Production30PoundLotNumber(string lotNumber)
         {
-            if (Session["Username"] == null)
+            if (string.IsNullOrEmpty(lotNumber))
             {
-                return RedirectToAction("Index", "Login");
+                ViewBag.Msg = "Bin Number is required.";
+                return View();
             }
-            else
+            if (lotNumber.Length > 10)
             {
-                if (string.IsNullOrEmpty(lotNumber))
-                {
-                    ViewBag.Msg = "Bin Number is required.";
-                    return View();
-                }
-                if (lotNumber.Length > 10)
-                {
-                    ViewBag.Msg = "Bin Number is invalid.";
-                    return View();
-                }
-                return RedirectToAction("Production30PoundByLotNumber", new { lotNumber });
+                ViewBag.Msg = "Bin Number is invalid.";
+                return View();
             }
+            return RedirectToAction("Production30PoundByLotNumber", new { lotNumber });
         }
 
         public ActionResult Production30PoundByLotNumber(string lotNumber)
         {
-            if (Session["Username"] == null)
+            try
             {
-                return RedirectToAction("Index", "Login");
+                List<Production30Pound> production30PoundInfo = service.GetProduction30PoundInfoByLotNumber(lotNumber);
+                ViewBag.Count = production30PoundInfo.Count;
+                ViewBag.ReportViewer = GenerateProduction30PoundReport(production30PoundInfo);
+                return View("Production30PoundReport");
             }
-            else
+            catch (SqlException ex)
             {
-                try
-                {
-                    List<Production30Pound> production30PoundInfo = service.GetProduction30PoundInfoByLotNumber(lotNumber);
-                    ViewBag.Count = production30PoundInfo.Count;
-                    ViewBag.ReportViewer = GenerateProduction30PoundReport(production30PoundInfo);
-                    return View("Production30PoundReport");
-                }
-                catch (SqlException ex)
-                {
-                    ViewBag.Msg = "No Pallet with that Bin Number was found.";
-                    return View("Production30PoundLotNumber");
-                }
+                ViewBag.Msg = "No Pallet with that Bin Number was found.";
+                return View("Production30PoundLotNumber");
             }
         }
 
         public ActionResult Production30PoundReport()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                return View();
-            }
+            return View();
         }
 
         public ActionResult GetProduction30PoundSeasonTotals()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                ViewBag.Years = years;
+            ViewBag.Years = years;
 
-                return View(service.GetProduction30PoundSeasonTotals(DateTime.Now.Year.ToString()));
-            }
+            return View(service.GetProduction30PoundSeasonTotals(DateTime.Now.Year.ToString()));
         }
 
         [HttpPost]
         public ActionResult GetProduction30PoundSeasonTotals(string year)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                ViewBag.Years = years;
+            ViewBag.Years = years;
 
-                return View(service.GetProduction30PoundSeasonTotals(year));
-            }
+            return View(service.GetProduction30PoundSeasonTotals(year));
         }
 
         public ActionResult BoxSizeList()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("CheckPermission", "Login");
-            }
-            else
-            {
-                return View(service.GetAllBoxSizes());
-            }
+            return View(service.GetAllBoxSizes());
         }
 
         public ActionResult DeleteBoxSize(int boxID)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("CheckPermission", "Login");
-            }
-            else
-            {
-                service.DeleteBox(boxID);
+            service.DeleteBox(boxID);
 
-                return RedirectToAction("BoxSizeList");
-            }
+            return RedirectToAction("BoxSizeList");
         }
 
         public ActionResult CreateNewBoxSize()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("CheckPermission", "Login");
-            }
-            else
-            {
-                return View();
-            }
+            return View();
         }
 
         [HttpPost]
         public ActionResult CreateNewBoxSize(Box box)
         {
-            if (Session["Username"] == null)
+            if (string.IsNullOrEmpty(box.BoxName) || string.IsNullOrWhiteSpace(box.BoxName))
             {
-                return RedirectToAction("CheckPermission", "Login");
+                ViewBag.Msg = "Box name is requried";
+                return View();
             }
-            else
+            if (box.BoxName.Length > 100)
             {
-
-                if (string.IsNullOrEmpty(box.BoxName) || string.IsNullOrWhiteSpace(box.BoxName))
-                {
-                    ViewBag.Msg = "Box name is requried";
-                    return View();
-                }
-                if (box.BoxName.Length > 100)
-                {
-                    ViewBag.Msg = "Box Name cannot be longer than 100 characters";
-                    return View();
-                }
-                if (box.BoxWeightLB <= 0)
-                {
-                    ViewBag.Msg = "Weight in Lbs cannot be 0 or less than 0";
-                    return View();
-                }
-                if (box.BoxWeightKG <= 0)
-                {
-                    ViewBag.Msg = "Weight in KG cannot be 0 or less than 0";
-                    return View();
-                }
-                if (box.BoxWeightLB < box.BoxWeightKG)
-                {
-                    ViewBag.Msg = "Somethings not right, Lbs can't be lower than KGs";
-                    return View();
-                }
-
-                if (!service.AddNewBox(box))
-                {
-                    ViewBag.Msg = "There was a problem saving that box, please try again or contact your systems administrator!";
-                    return View();
-                }
-
-                return RedirectToAction("BoxSizeList");
+                ViewBag.Msg = "Box Name cannot be longer than 100 characters";
+                return View();
             }
+            if (box.BoxWeightLB <= 0)
+            {
+                ViewBag.Msg = "Weight in Lbs cannot be 0 or less than 0";
+                return View();
+            }
+            if (box.BoxWeightKG <= 0)
+            {
+                ViewBag.Msg = "Weight in KG cannot be 0 or less than 0";
+                return View();
+            }
+            if (box.BoxWeightLB < box.BoxWeightKG)
+            {
+                ViewBag.Msg = "Somethings not right, Lbs can't be lower than KGs";
+                return View();
+            }
+
+            if (!service.AddNewBox(box))
+            {
+                ViewBag.Msg = "There was a problem saving that box, please try again or contact your systems administrator!";
+                return View();
+            }
+
+            return RedirectToAction("BoxSizeList");
         }
 
         //___________________________________________
         public ActionResult BagSizeList()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("CheckPermission", "Login");
-            }
-            else
-            {
-                return View(service.GetAllBagSizes());
-            }
+            return View(service.GetAllBagSizes());
         }
 
         public ActionResult DeleteBagSize(int bagID)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("CheckPermission", "Login");
-            }
-            else
-            {
-                service.DeleteBag(bagID);
+            service.DeleteBag(bagID);
 
-                return RedirectToAction("BagSizeList");
-            }
+            return RedirectToAction("BagSizeList");
         }
 
         public ActionResult CreateNewBagSize()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("CheckPermission", "Login");
-            }
-            else
-            {
-                return View();
-            }
+            return View();
         }
 
         [HttpPost]
         public ActionResult CreateNewBagSize(Bag bag)
         {
-            if (Session["Username"] == null)
+            if (string.IsNullOrEmpty(bag.BagName) || string.IsNullOrWhiteSpace(bag.BagName))
             {
-                return RedirectToAction("CheckPermission", "Login");
+                ViewBag.Msg = "Bag name is requried";
+                return View();
             }
-            else
+            if (bag.BagName.Length > 100)
             {
-
-                if (string.IsNullOrEmpty(bag.BagName) || string.IsNullOrWhiteSpace(bag.BagName))
-                {
-                    ViewBag.Msg = "Bag name is requried";
-                    return View();
-                }
-                if (bag.BagName.Length > 100)
-                {
-                    ViewBag.Msg = "Bag Name cannot be longer than 100 characters";
-                    return View();
-                }
-                if (bag.BagWeightLB <= 0)
-                {
-                    ViewBag.Msg = "Weight in Lbs cannot be 0 or less than 0";
-                    return View();
-                }
-                if (bag.BagWeightKG <= 0)
-                {
-                    ViewBag.Msg = "Weight in KG cannot be 0 or less than 0";
-                    return View();
-                }
-                if (bag.BagWeightLB < bag.BagWeightKG)
-                {
-                    ViewBag.Msg = "Somethings not right, Lbs can't be lower than KGs";
-                    return View();
-                }
-
-                if (!service.AddNewBag(bag))
-                {
-                    ViewBag.Msg = "There was a problem saving that bag, please try again or contact your systems administrator!";
-                    return View();
-                }
-
-                return RedirectToAction("BagSizeList");
+                ViewBag.Msg = "Bag Name cannot be longer than 100 characters";
+                return View();
             }
+            if (bag.BagWeightLB <= 0)
+            {
+                ViewBag.Msg = "Weight in Lbs cannot be 0 or less than 0";
+                return View();
+            }
+            if (bag.BagWeightKG <= 0)
+            {
+                ViewBag.Msg = "Weight in KG cannot be 0 or less than 0";
+                return View();
+            }
+            if (bag.BagWeightLB < bag.BagWeightKG)
+            {
+                ViewBag.Msg = "Somethings not right, Lbs can't be lower than KGs";
+                return View();
+            }
+
+            if (!service.AddNewBag(bag))
+            {
+                ViewBag.Msg = "There was a problem saving that bag, please try again or contact your systems administrator!";
+                return View();
+            }
+
+            return RedirectToAction("BagSizeList");
         }
 
         #region Delete Pallet
         public ActionResult DeletePalletConfirm(int id)
         {
-            if (Session["Username"] != null)
-            {
-                List<Production30Pound> production30PoundInfo =
+            List<Production30Pound> production30PoundInfo =
                     service.GetProduction30PoundInfoByID(id);
-                ViewBag.Count = production30PoundInfo.Count;
-                ViewBag.ReportViewer = GeneratePalletReport(production30PoundInfo);
-                ViewBag.ID = id;
-                return View(production30PoundInfo);
-            }
-
-            return RedirectToAction("Index", "Login");
+            ViewBag.Count = production30PoundInfo.Count;
+            ViewBag.ReportViewer = GeneratePalletReport(production30PoundInfo);
+            ViewBag.ID = id;
+            return View(production30PoundInfo);
         }
 
         [HttpPost]
@@ -692,19 +449,15 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
-                if (Session["Username"] != null)
-                {
-                    service.DeletePallet(
+                service.DeletePallet(
                         id,
-                        (string)Session["Username"],
+                        User.Identity.Name,
                         IpAddressHelper.NormalizeToIPv4(Request.UserHostAddress)
                     );
 
-                    TempData["Success"] = "Pallet deleted successfully.";
+                TempData["Success"] = "Pallet deleted successfully.";
 
-                    return RedirectToAction("Production30Pound");
-                }
-                return RedirectToAction("Index", "Login");
+                return RedirectToAction("Production30Pound");
             }
             catch (Exception ex)
             {
@@ -770,14 +523,7 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult PalletLookup()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                return View();
-            }
+            return View();
         }
 
     }

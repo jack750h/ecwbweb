@@ -1,4 +1,10 @@
 ﻿/* Set padding to keep content from hitting the edges */
+
+:root {
+    --site-color: #1E6DA8;
+    --site-color-focus: #113D5E;
+}
+
 .body-content {
     padding-left: 15px;
     padding-right: 15px;
@@ -21,8 +27,18 @@ body {
     margin-left: 0;
 }
 
-    .custom-user-dropdown .dropdown-menu {
-        position: absolute;
-        left: -2rem !important;
-        right: auto !important;
-    }
+.custom-user-dropdown .dropdown-menu {
+    position: absolute;
+    left: -2rem !important;
+    right: auto !important;
+}
+
+.btn-sitecolor {
+    background-color: var(--site-color);
+    color: white;
+}
+
+.btn-sitecolor:hover {
+    background-color: var(--site-color-focus);
+    color: white;
+}

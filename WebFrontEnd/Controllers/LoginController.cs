@@ -1,10 +1,14 @@
-﻿using Model;
+﻿using Microsoft.Owin.Security;
+using Model;
 using Service;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Claims;
+using System.Text.RegularExpressions;
 using System.Web;
 using System.Web.Mvc;
+using WebFrontEnd.Models;
 
 namespace WebFrontEnd.Controllers
 {
@@ -19,16 +23,14 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult Index()
         {
-            try
-            {
-                Session["Username"] = null;
-                Session["Access"] = null;
-                return View();
-            }
-            catch (Exception ex)
-            {
-                return View("Error", new HandleErrorInfo(ex, "Login", "Index"));
-            }
+            return View();
+        }
+
+        public ActionResult Logout()
+        {
+            Request.GetOwinContext().Authentication.SignOut("ApplicationCookie");
+
+            return RedirectToAction("Index", "Login");
         }
 
         [HttpPost]
@@ -49,9 +51,24 @@ namespace WebFrontEnd.Controllers
                 }
                 else
                 {
-                    Session["Username"] = log.Username;
-                    Session["Access"] = log.Access;
-                    return RedirectToAction("Index", "Home", new { area = "" });
+                    TempData["Login"] = log;
+
+                    var claims = new List<Claim>
+                    {
+                        new Claim(ClaimTypes.NameIdentifier, log.UserID.ToString()),
+                        new Claim(ClaimTypes.Name, log.Username),
+                        new Claim(ClaimTypes.Role, log.Access == 2 ? "Admin" : "User")
+                    };
+
+                    var identity = new ClaimsIdentity(claims, "ApplicationCookie");
+                    var ctx = Request.GetOwinContext();
+                    var authManager = ctx.Authentication;
+
+                    authManager.SignOut("ApplicationCookie");
+                    authManager.SignIn(new AuthenticationProperties
+                    { IsPersistent = false }, identity);
+
+                    return RedirectToAction("Index", "Home");
                 }
             }
             catch (Exception ex)

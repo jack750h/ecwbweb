@@ -8,9 +8,11 @@ using System.Linq;
 using System.Net;
 using System.Web;
 using System.Web.Mvc;
+using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
+    [AllUsersAuthorize]
     public class RecycleBinController : Controller
     {
         private readonly RecycleBinService service = new RecycleBinService();
@@ -18,26 +20,18 @@ namespace WebFrontEnd.Controllers
         #region Bins
         public ActionResult RestoreBins()
         {
-            if (Session["Username"] != null)
-            {
-                List<ProductionTracker> productionTrackerInfo = service.GetDeletedProductionBins();
-                ViewBag.Count = productionTrackerInfo.Count;
-                ViewBag.ReportViewer = GenerateProductionTrackerReportRestore(productionTrackerInfo);
-                return View(productionTrackerInfo);
-            }
-                return RedirectToAction("Index", "Login");
+            List<ProductionTracker> productionTrackerInfo = service.GetDeletedProductionBins();
+            ViewBag.Count = productionTrackerInfo.Count;
+            ViewBag.ReportViewer = GenerateProductionTrackerReportRestore(productionTrackerInfo);
+            return View(productionTrackerInfo);
         }
         public ActionResult RestoreBinConfirm(int prodID)
         {
-            if (Session["Username"] != null)
-            {
-                List<ProductionTracker> productionTrackerInfo = service.GetDeletedProductionBinByProdID(prodID);
-                ViewBag.Count = productionTrackerInfo.Count;
-                ViewBag.ReportViewer = GenerateBinReport(productionTrackerInfo);
-                ViewBag.ProdID = prodID;
-                return View(productionTrackerInfo);
-            }
-                return RedirectToAction("Index", "Login");
+            List<ProductionTracker> productionTrackerInfo = service.GetDeletedProductionBinByProdID(prodID);
+            ViewBag.Count = productionTrackerInfo.Count;
+            ViewBag.ReportViewer = GenerateBinReport(productionTrackerInfo);
+            ViewBag.ProdID = prodID;
+            return View(productionTrackerInfo);
         }
 
         [HttpPost]
@@ -47,7 +41,7 @@ namespace WebFrontEnd.Controllers
             {
                 service.RestoreBin(
                         prodID,
-                        (string)Session["Username"],
+                        User.Identity.Name,
                         IpAddressHelper.NormalizeToIPv4(Request.UserHostAddress)
                     );
 
@@ -70,27 +64,19 @@ namespace WebFrontEnd.Controllers
         #region Pallets
         public ActionResult RestorePallets()
         {
-            if (Session["Username"] != null)
-            {
-                List<Production30Pound> production30PoundInfo = service.GetDeletedProduction30PoundPallets();
-                ViewBag.Count = production30PoundInfo.Count;
-                ViewBag.ReportViewer = GenerateProduction30PoundReportRestore(production30PoundInfo);
-                return View(production30PoundInfo);
-            }
-                return RedirectToAction("Index", "Login");
+            List<Production30Pound> production30PoundInfo = service.GetDeletedProduction30PoundPallets();
+            ViewBag.Count = production30PoundInfo.Count;
+            ViewBag.ReportViewer = GenerateProduction30PoundReportRestore(production30PoundInfo);
+            return View(production30PoundInfo);
         }
 
         public ActionResult RestorePalletConfirm(int id)
         {
-            if (Session["Username"] != null)
-            {
-                List<Production30Pound> production30PoundInfo = service.GetDeletedProduction30PoundPalletByID(id);
-                ViewBag.Count = production30PoundInfo.Count;
-                ViewBag.ReportViewer = GeneratePalletReport(production30PoundInfo);
-                ViewBag.ID = id;
-                return View(production30PoundInfo);
-            }
-                return RedirectToAction("Index", "Login");
+            List<Production30Pound> production30PoundInfo = service.GetDeletedProduction30PoundPalletByID(id);
+            ViewBag.Count = production30PoundInfo.Count;
+            ViewBag.ReportViewer = GeneratePalletReport(production30PoundInfo);
+            ViewBag.ID = id;
+            return View(production30PoundInfo);
         }
 
         [HttpPost]
@@ -100,7 +86,7 @@ namespace WebFrontEnd.Controllers
             {
                 service.RestorePallet(
                         id,
-                        (string)Session["Username"],
+                        User.Identity.Name,
                         IpAddressHelper.NormalizeToIPv4(Request.UserHostAddress)
                     );
 

@@ -1,12 +1,27 @@
-﻿
+﻿<link href="~/Content/Site.css" rel="stylesheet" type="text/css" />
+
 @{
     ViewBag.Title = "Check Permission";
 }
+
 <div class="card border-dark">
-    <div class="card-body">
-        <div class="text-center">
-            <h2>You do not have permission to do that</h2>
-        </div>
-        @Html.ActionLink("Home", "Index", "Home", null, new { @class = "btn btn-danger" })
+    <div class="card-body text-center">
+        <h2>You do not have permission.</h2>
+        @if (User.Identity.IsAuthenticated)
+        {
+            <div class="text-center my-3">
+                <a href="@Url.Action("Index", "Home")" class="btn btn-sitecolor">
+                    <i class="fas fa-home me-2"></i>Return Home
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="text-center my-3">
+                <a href="@Url.Action("Index", "Login")" class="btn btn-sitecolor">
+                    <i class="fas fa-sign-in-alt me-2"></i> Login
+                </a>
+            </div>
+        }
     </div>
 </div>

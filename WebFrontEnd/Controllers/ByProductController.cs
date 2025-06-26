@@ -7,9 +7,11 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
+    [AllUsersAuthorize]
     public class ByProductController : Controller
     {
         private readonly ProductionService service = new ProductionService();
@@ -21,133 +23,84 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult ByProducts()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                List<ProductionTracker> productionTrackerInfo = service.GetByProductInfo();
-                ViewBag.Count = productionTrackerInfo.Count;
-                ViewBag.ReportViewer = GenerateByProductReport(productionTrackerInfo);
-                return View("ByProductReport");
-            }
+            List<ProductionTracker> productionTrackerInfo = service.GetByProductInfo();
+            ViewBag.Count = productionTrackerInfo.Count;
+            ViewBag.ReportViewer = GenerateByProductReport(productionTrackerInfo);
+            return View("ByProductReport");
         }
 
         public ActionResult ByProductLotNumber()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                return View();
-            }
+            return View();
         }
 
         [HttpPost]
         public ActionResult ByProductLotNumber(string lotNumber)
         {
-            if (Session["Username"] == null)
+            if (string.IsNullOrEmpty(lotNumber))
             {
-                return RedirectToAction("Index", "Login");
+                ViewBag.Msg = "Lot Number is required.";
+                return View();
             }
-            else
+            if (lotNumber.Length > 10)
             {
-                if (string.IsNullOrEmpty(lotNumber))
-                {
-                    ViewBag.Msg = "Lot Number is required.";
-                    return View();
-                }
-                if (lotNumber.Length > 10)
-                {
-                    ViewBag.Msg = "Lot Number is invalid.";
-                    return View();
-                }
-                return RedirectToAction("ByProductByLotNumber", new { lotNumber });
+                ViewBag.Msg = "Lot Number is invalid.";
+                return View();
             }
+            return RedirectToAction("ByProductByLotNumber", new { lotNumber });
         }
 
         public ActionResult ByProductByLotNumber(string lotNumber)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                List<ProductionTracker> productionTrackerInfo = service.GetByProductInfoByLotNumber(lotNumber);
-                ViewBag.Count = productionTrackerInfo.Count;
-                ViewBag.ReportViewer = GenerateByProductReport(productionTrackerInfo);
-                return View("ByProductReport");
-            }
+            List<ProductionTracker> productionTrackerInfo = service.GetByProductInfoByLotNumber(lotNumber);
+            ViewBag.Count = productionTrackerInfo.Count;
+            ViewBag.ReportViewer = GenerateByProductReport(productionTrackerInfo);
+            return View("ByProductReport");
         }
 
         public ActionResult ByProductDateTime()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                ViewBag.StartDate = DateTime.Today.ToString("yyyy-MM-ddTHH:mm");
-                ViewBag.EndDate = DateTime.Today.AddHours(23).AddMinutes(59).ToString("yyyy-MM-ddTHH:mm");
+            ViewBag.StartDate = DateTime.Today.ToString("yyyy-MM-ddTHH:mm");
+            ViewBag.EndDate = DateTime.Today.AddHours(23).AddMinutes(59).ToString("yyyy-MM-ddTHH:mm");
 
-                return View();
-            }
+            return View();
         }
 
         [HttpPost]
         public ActionResult ByProductDateTime(string startDate, string endDate)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                ViewBag.StartDate = DateTime.Today.ToString("yyyy-MM-ddTHH:mm");
-                ViewBag.EndDate = DateTime.Today.AddHours(23).AddMinutes(59).ToString("yyyy-MM-ddTHH:mm");
+            ViewBag.StartDate = DateTime.Today.ToString("yyyy-MM-ddTHH:mm");
+            ViewBag.EndDate = DateTime.Today.AddHours(23).AddMinutes(59).ToString("yyyy-MM-ddTHH:mm");
 
-                if (string.IsNullOrEmpty(startDate) || string.IsNullOrEmpty(endDate))
-                {
-                    ViewBag.Msg = "Both dates are required.";
-                    return View();
-                }
-                if (!DateTime.TryParse(startDate, out DateTime startDateConv))
-                {
-                    ViewBag.Msg = "Start Date is not valid.";
-                    return View();
-                }
-                if (!DateTime.TryParse(endDate, out DateTime endDateConv))
-                {
-                    ViewBag.Msg = "End Date is not valid.";
-                    return View();
-                }
-                if (endDateConv < startDateConv)
-                {
-                    ViewBag.Msg = "End Date cannot be before Start Date.";
-                    return View();
-                }
-                return RedirectToAction("ByProductByDates", new { startDate = startDateConv, endDate = endDateConv });
+            if (string.IsNullOrEmpty(startDate) || string.IsNullOrEmpty(endDate))
+            {
+                ViewBag.Msg = "Both dates are required.";
+                return View();
             }
+            if (!DateTime.TryParse(startDate, out DateTime startDateConv))
+            {
+                ViewBag.Msg = "Start Date is not valid.";
+                return View();
+            }
+            if (!DateTime.TryParse(endDate, out DateTime endDateConv))
+            {
+                ViewBag.Msg = "End Date is not valid.";
+                return View();
+            }
+            if (endDateConv < startDateConv)
+            {
+                ViewBag.Msg = "End Date cannot be before Start Date.";
+                return View();
+            }
+            return RedirectToAction("ByProductByDates", new { startDate = startDateConv, endDate = endDateConv });
         }
 
         public ActionResult ByProductByDates(DateTime startDate, DateTime endDate)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                List<ProductionTracker> productionTrackerInfo = service.GetByProductInfoByDates(startDate, endDate);
-                ViewBag.Count = productionTrackerInfo.Count;
-                ViewBag.ReportViewer = GenerateByProductReport(productionTrackerInfo);
-                return View("ByProductReport");
-            }
+            List<ProductionTracker> productionTrackerInfo = service.GetByProductInfoByDates(startDate, endDate);
+            ViewBag.Count = productionTrackerInfo.Count;
+            ViewBag.ReportViewer = GenerateByProductReport(productionTrackerInfo);
+            return View("ByProductReport");
         }
 
         public ActionResult ByProductBinNo()
@@ -158,194 +111,117 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult ByProductBinNo(string binNo)
         {
-            if (Session["Username"] == null)
+            if (string.IsNullOrEmpty(binNo))
             {
-                return RedirectToAction("Index", "Login");
+                ViewBag.Msg = "Bin Number is required.";
+                return View();
             }
-            else
-            {
-                if (string.IsNullOrEmpty(binNo))
-                {
-                    ViewBag.Msg = "Bin Number is required.";
-                    return View();
-                }
-                return RedirectToAction("ByProductByBinNo", new { binNo });
-            }
+            return RedirectToAction("ByProductByBinNo", new { binNo });
         }
 
         public ActionResult ByProductByBinNo(string binNo)
         {
-            if (Session["Username"] == null)
+            try
             {
-                return RedirectToAction("Index", "Login");
+                List<ProductionTracker> productionInfo = service.GetByProductInfoByBin(binNo);
+                ViewBag.Count = productionInfo.Count;
+                ViewBag.ReportViewer = GenerateByProductReport(productionInfo);
+                return View("ByProductReport");
             }
-            else
+            catch (SqlException ex)
             {
-                try
-                {
-                    List<ProductionTracker> productionInfo = service.GetByProductInfoByBin(binNo);
-                    ViewBag.Count = productionInfo.Count;
-                    ViewBag.ReportViewer = GenerateByProductReport(productionInfo);
-                    return View("ByProductReport");
-                }
-                catch (SqlException ex)
-                {
-                    ViewBag.Msg = "No production record with that Bin Number was found.";
-                    return View("ByProductBinNo");
-                }
+                ViewBag.Msg = "No production record with that Bin Number was found.";
+                return View("ByProductBinNo");
             }
         }
 
         public ActionResult ByProductDateTimeProductCode()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                ViewBag.Codes = lookupsService.GetCodesForBP();
-                return View();
-            }
+            ViewBag.Codes = lookupsService.GetCodesForBP();
+            return View();
         }
 
         [HttpPost]
         public ActionResult ByProductDateTimeProductCode(string startDate, string endDate, string productCode)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                ViewBag.Codes = lookupsService.GetCodesForBP();
+            ViewBag.Codes = lookupsService.GetCodesForBP();
 
-                if (string.IsNullOrEmpty(startDate) || string.IsNullOrEmpty(endDate))
-                {
-                    ViewBag.Msg = "Both dates are required.";
-                    return View();
-                }
-                if (!DateTime.TryParse(startDate, out DateTime startDateConv))
-                {
-                    ViewBag.Msg = "Start Date is not valid.";
-                    return View();
-                }
-                if (!DateTime.TryParse(endDate, out DateTime endDateConv))
-                {
-                    ViewBag.Msg = "End Date is not valid.";
-                    return View();
-                }
-                if (endDateConv < startDateConv)
-                {
-                    ViewBag.Msg = "End Date cannot be before Start Date.";
-                    return View();
-                }
-
-                return RedirectToAction("ByProductByDateTimeProductCode", new { startDate = startDateConv, endDate = endDateConv, productCode });
+            if (string.IsNullOrEmpty(startDate) || string.IsNullOrEmpty(endDate))
+            {
+                ViewBag.Msg = "Both dates are required.";
+                return View();
             }
+            if (!DateTime.TryParse(startDate, out DateTime startDateConv))
+            {
+                ViewBag.Msg = "Start Date is not valid.";
+                return View();
+            }
+            if (!DateTime.TryParse(endDate, out DateTime endDateConv))
+            {
+                ViewBag.Msg = "End Date is not valid.";
+                return View();
+            }
+            if (endDateConv < startDateConv)
+            {
+                ViewBag.Msg = "End Date cannot be before Start Date.";
+                return View();
+            }
+
+            return RedirectToAction("ByProductByDateTimeProductCode", new { startDate = startDateConv, endDate = endDateConv, productCode });
         }
 
         public ActionResult ByProductByDateTimeProductCode(DateTime startDate, DateTime endDate, string productCode)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                List<ProductionTracker> productionTrackerInfo = service.GetByProductInfoByDatesAndCode(startDate, endDate, productCode);
-                ViewBag.Count = productionTrackerInfo.Count;
-                ViewBag.ReportViewer = GenerateByProductReport(productionTrackerInfo);
-                return View("ByProductReport");
-            }
+            List<ProductionTracker> productionTrackerInfo = service.GetByProductInfoByDatesAndCode(startDate, endDate, productCode);
+            ViewBag.Count = productionTrackerInfo.Count;
+            ViewBag.ReportViewer = GenerateByProductReport(productionTrackerInfo);
+            return View("ByProductReport");
         }
 
         public ActionResult ByProductProductCode()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                ViewBag.Codes = lookupsService.GetCodesForBP();
-                return View();
-            }
+            ViewBag.Codes = lookupsService.GetCodesForBP();
+            return View();
         }
 
         [HttpPost]
         public ActionResult ByProductProductCode(string productCode)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                return RedirectToAction("ByProductByProductCode", new { productCode });
-            }
+            return RedirectToAction("ByProductByProductCode", new { productCode });
         }
 
         public ActionResult ByProductByProductCode(string productCode)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                List<ProductionTracker> productionTrackerInfo = service.GetByProductCode(productCode);
-                ViewBag.Count = productionTrackerInfo.Count;
-                ViewBag.ReportViewer = GenerateByProductReport(productionTrackerInfo);
-                return View("ByProductReport");
-            }
+            List<ProductionTracker> productionTrackerInfo = service.GetByProductCode(productCode);
+            ViewBag.Count = productionTrackerInfo.Count;
+            ViewBag.ReportViewer = GenerateByProductReport(productionTrackerInfo);
+            return View("ByProductReport");
         }
 
         public ActionResult GetByProductSeasonTotals()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                ViewBag.Totals = service.GetByProductTotals(DateTime.Now.Year.ToString());
-                ViewBag.Shipped = service.GetByProductShipped(DateTime.Now.Year.ToString());
-                ViewBag.Available = service.GetByProductAvailable(DateTime.Now.Year.ToString());
-                ViewBag.Years = years;
+            ViewBag.Totals = service.GetByProductTotals(DateTime.Now.Year.ToString());
+            ViewBag.Shipped = service.GetByProductShipped(DateTime.Now.Year.ToString());
+            ViewBag.Available = service.GetByProductAvailable(DateTime.Now.Year.ToString());
+            ViewBag.Years = years;
 
-                return View(service.GetByProductSeasonTotals(DateTime.Now.Year.ToString()));
-            }
+            return View(service.GetByProductSeasonTotals(DateTime.Now.Year.ToString()));
         }
 
         [HttpPost]
         public ActionResult GetByProductSeasonTotals(string year)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                ViewBag.Totals = service.GetByProductTotals(year);
-                ViewBag.Shipped = service.GetByProductShipped(year);
-                ViewBag.Available = service.GetByProductAvailable(year);
-                ViewBag.Years = years;
+            ViewBag.Totals = service.GetByProductTotals(year);
+            ViewBag.Shipped = service.GetByProductShipped(year);
+            ViewBag.Available = service.GetByProductAvailable(year);
+            ViewBag.Years = years;
 
-                return View(service.GetByProductSeasonTotals(year));
-            }
+            return View(service.GetByProductSeasonTotals(year));
         }
 
         public ActionResult ByProductReport()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-            else
-            {
-                return View();
-            }
+            return View();
         }
 
         private ReportViewer GenerateByProductReport(List<ProductionTracker> productionTrackerInfo)
