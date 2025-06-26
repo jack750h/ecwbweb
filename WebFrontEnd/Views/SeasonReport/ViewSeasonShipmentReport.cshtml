@@ -8,7 +8,7 @@
         <h2 class="card-text text-center">Season Shipment Report</h2>
         @using (Html.BeginForm())
         {
-            @Html.DropDownList("year", new SelectList(ViewBag.Years), new { @class = "form-control mb-3 mt-3", @onchange = "this.form.submit()" })
+            @Html.DropDownList("year", new SelectList(ViewBag.Years), "-- Select a Year --", new { @class = "form-control mb-3 mt-3", @onchange = "this.form.submit()", @id = "yearSelect" })
         }
     </div>
 </div>
@@ -25,9 +25,13 @@
 }
 else
 {
-    <div class="card border-dark">
-        <div class="card-body text-center">
-            <h3>There are no results.</h3>
-        </div>
-    </div>
+    <script>
+        if ($("#yearSelect").val() != "-- Select a Year --") {
+            <div class="card border-dark">
+                <div class="card-body text-center">
+                    <h3>There are no results.</h3>
+                </div>
+            </div>
+        }
+    </script>
 }

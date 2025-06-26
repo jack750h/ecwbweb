@@ -1,4 +1,5 @@
-﻿@model WebFrontEnd.Models.OrderListVM
+﻿@using Newtonsoft.Json
+@model WebFrontEnd.Models.OrderListVM
 
 @{
     ViewBag.Title = "All Orders";
@@ -12,68 +13,41 @@
             <a href="@Url.Action("CreateNewOrder")" class="btn btn-success">
                 <i class="fas fa-plus"></i> New
             </a>
-            <a href="#" data-bs-toggle="modal" data-bs-target="#filterModal" class="btn btn-secondary">
+            <button id="toggleFiltersBtn" class="btn btn-secondary">
                 <i class="fas fa-filter"></i> Filter
-            </a>
+            </button>
         </div>
 
-        <div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="filterModalLabel">
-                            <i class="fas fa-filter me-2 text-secondary"></i><b>Filter Products</b>
-                        </h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <form action="" method="get" id="searchForm">
-                            <div class="d-flex flex-column align-items-center">
-                                <div class="form-group w-75 mx-auto">
-                                    @Html.LabelFor(model => model.OrderNoQuery, htmlAttributes: new { @class = "control-label mx-auto" })
-                                    <div class=" mx-auto mb-2">
-                                        @Html.EditorFor(model => model.OrderNoQuery, new { htmlAttributes = new { @class = "form-control search-text" } })
-                                        @Html.ValidationMessageFor(model => model.OrderNoQuery, "", new { @class = "text-danger" })
-                                    </div>
-                                </div>
-                                <div class="form-group w-75 mx-auto">
-                                    @Html.LabelFor(model => model.CustomerIDQuery, htmlAttributes: new { @class = "control-label mx-auto" })
-                                    <div class=" mx-auto mb-2">
-                                        @Html.DropDownList("CustomerIDQuery", new SelectList(ViewBag.Customers, "CustomerID", "CustomerName"), "-- Select a Customer --", new { @class = "form-control search-text" })
-                                        @Html.ValidationMessageFor(model => model.CustomerIDQuery, "", new { @class = "text-danger" })
-                                    </div>
-                                </div>
-                                <div class="form-group w-75 mx-auto">
-                                    @Html.LabelFor(model => model.CompletedQuery, htmlAttributes: new { @class = "control-label mx-auto" })
-                                    <div class=" mx-auto mb-2">
-                                        @Html.DropDownListFor(model => model.CompletedQuery,
-                                            new List<SelectListItem> {
-                                                new SelectListItem { Text = "Yes", Value = "Y" },
-                                                new SelectListItem { Text = "No", Value = "N" }
-                                            }, "-- Select a Status --", new { @class = "form-control search-text" })
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="d-flex justify-content-center" style="margin: 0 auto;">
-                                    <button type="submit" class="btn btn-primary" style="margin: 8px;">
-                                        <i class="fas fa-search me-2"></i>Search
-                                    </button>
-                                    <button id="clearFiltersBtn" type="button" class="btn btn-secondary" style="margin: 8px;">
-                                        <i class="fas fa-broom me-2"></i>Clear Filters
-                                    </button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
+        <div id="filterDropdown" style="display: none;">
+            <div class="d-flex flex-row card border-dark p-3 mb-3">
+                <div class="col me-4">
+                    @Html.Label("Order No", htmlAttributes: new { @class = "control-label mb-1" })
+                    @Html.Editor("OrderNoQuery", new { htmlAttributes = new { @class = "form-control search-text border-dark", @id = "orderNoQuery" } })
+                </div>
+                <div class="col me-4">
+                    @Html.Label("Customer", htmlAttributes: new { @class = "control-label mb-1" })
+                    @Html.DropDownList("CustomerIDQuery", new SelectList(ViewBag.Customers, "CustomerID", "CustomerName"), "-- Select a Customer --", new { @class = "form-control search-text border-dark", @id = "customerQuery" })
+                </div>
+                <div class="col me-4">
+                    @Html.Label("Completed?", htmlAttributes: new { @class = "control-label mb-1" })
+                    @Html.DropDownList("CompletedQuery",
+                    new List<SelectListItem>
+                        {
+                        new SelectListItem { Text = "Yes", Value = "Y" },
+                        new SelectListItem { Text = "No", Value = "N" }
+                        }, "-- Select a Status --", new { @class = "form-control search-text border-dark", @id = "completedQuery" })
+                </div>
+                <div class="m-auto px-4">
+                    <button id="clearFiltersBtn" type="button" class="btn btn-secondary">
+                        <i class="fas fa-broom"></i><span class="d-none d-md-inline-block ms-2">Clear Filters</span>
+                    </button>
                 </div>
             </div>
         </div>
+
         @if (Model.OrderList.Count > 0)
         {
-            @*<div style="max-height: 65vh; overflow: scroll;">*@
-            <div style="max-height: 62vh;" class="overflow-scroll">
+            <div id="ordersTable" style="max-height: 62vh;" class="overflow-scroll">
                 <table class="table table-striped table-dark">
                     <thead class="sticky-top">
                         <tr>
@@ -101,13 +75,16 @@
                             <th>
                                 @Html.DisplayNameFor(model => model.DisplayOrder.Notes)
                             </th>
-                            <th></th>
+                            <th style="position: sticky; right: 0;"></th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach (var item in Model.OrderList)
                         {
-                            <tr id="row-@item.OrderNo">
+                            <tr id="row-@item.OrderNo"
+                                data-orderno="@item.OrderNo"
+                                data-customerid="@item.CustomerID"
+                                data-completed="@item.OrderCompleted">
                                 <td>
                                     @Html.DisplayFor(modelItem => item.OrderNo)
                                 </td>
@@ -123,18 +100,9 @@
                                 <td>
                                     @item.BestBeforeDate.ToString("yyyy-MM-dd")
                                 </td>
-                                @if (item.OrderCompleted)
-                                {
-                                    <td>
-                                        Yes
-                                    </td>
-                                }
-                                else
-                                {
-                                    <td>
-                                        No
-                                    </td>
-                                }
+                                <td id="orderCompletedText-@item.OrderNo">
+                                    @(item.OrderCompleted ? "Yes" : "No")
+                                </td>
                                 <td>
                                     @item.CreatedDate.ToString("yyyy-MM-dd")
                                 </td>
@@ -143,14 +111,13 @@
                                 </td>
                                 <td style="position: sticky; right: 0;">
                                     <div class="d-flex flex-row gap-1 z-3">
-                                        <a href="@Url.Action("FlipCompleted", new { orderNo = item.OrderNo,
-                                        orderNoQuery = Model.OrderNoQuery, customerIDQuery = Model.CustomerIDQuery, completedQuery = Model.CompletedQuery
-                                    })"
-                                           class="btn btn-sm @(!item.OrderCompleted ? "btn-success" : "btn-danger")"
-                                           title="@(!item.OrderCompleted ? "Mark as Complete" : "Mark as Incomplete")"
-                                           data-toggle="tooltip">
+                                        <button class="btn btn-sm @(!item.OrderCompleted ? "btn-success" : "btn-danger") btn-complete"
+                                                title="@(!item.OrderCompleted ? "Mark as Complete" : "Mark as Incomplete")"
+                                                data-toggle="tooltip"
+                                                data-orderno="@item.OrderNo"
+                                                data-completed="@item.OrderCompleted">
                                             <i class="fas @(!item.OrderCompleted ? "fa-check" : "fa-ban")"></i>
-                                        </a>
+                                        </button>
                                         <a href="@Url.Action("OrderEditDetails", new { orderNo = item.OrderNo })"
                                            class="btn btn-sm btn-warning"
                                            title="Order Details / Edit"
@@ -178,27 +145,118 @@
                 </table>
             </div>
         }
-        else
-            {
-                <div class="alert alert-primary text-center">
-                    No orders found with the given criteria. Update your filters <a href="#" data-bs-toggle="modal" data-bs-target="#filterModal" class="text-primary">here.</a>
-                </div>
-            }
+
+        <div id="noResultsFoundMsg" class="alert alert-primary text-center" style="display: none;">
+            No orders found with the given criteria.
+        </div>
     </div>
 </div>
 
 <script>
-    var clearFiltersBtn = document.querySelector("#clearFiltersBtn");
+    $(document).ready(() => {
+        console.log("jQuery loaded!");
 
-    function clearFilters() {
-        var searchTextInputs = document.querySelectorAll(".search-text");
+        $(document).on("click", "#toggleFiltersBtn", function (e) {
+            e.preventDefault();
+            var dropdownVisible = $("#filterDropdown").is(":visible");
 
-        for (input of searchTextInputs) {
-            input.value = "";
+            $("#filterDropdown").slideToggle("fast");
+        })
+
+        $(document).on("click", "#clearFiltersBtn", function (e) {
+            e.preventDefault();
+            $(".search-text").val('');
+            filterOrders();
+        });
+
+        $(document).on("input", ".search-text", filterOrders);
+
+        $(document).on("click", ".btn-complete", function (e) {
+            e.preventDefault();
+
+            var btn = $(this);
+            var orderNo = btn.data("orderno");
+            var isComplete = btn.attr("data-completed").toLowerCase() === "true";
+
+            var formData = new FormData();
+            formData.append("orderNo", orderNo);
+
+            $.ajax({
+                type: 'PUT',
+                url: '@Url.Action("FlipCompleted", "Order")',
+                contentType: false,
+                processData: false,
+                cache: false,
+                data: formData,
+                success: function () {
+                    isComplete = !isComplete;
+                    btn.attr("data-completed", isComplete);
+                    changeCompleted(btn);
+                    successMessage(`Order #${orderNo} was successfully marked as ${isComplete ? 'complete' : 'incomplete'}!`);
+                },
+                error: function (response) {
+                    errorMessage(`Failed to mark Order #${orderNo} as ${isComplete ? 'incomplete' : 'complete'}.`);
+                    console.log(response);
+                }
+            });
+        });
+    });
+
+    function changeCompleted(btn) {
+        var orderNo = btn.data("orderno")
+        var isComplete = btn.attr("data-completed").toLowerCase() === "true";
+        console.log(isComplete);
+        btn.empty();
+        if (isComplete) {
+            btn.addClass("btn-danger");
+            btn.removeClass("btn-success");
+        }
+        else {
+            btn.addClass("btn-success");
+            btn.removeClass("btn-danger");
         }
 
-        searchForm.submit();
+        $(`#row-${orderNo}`).attr("data-completed", isComplete);
+        $(`#orderCompletedText-${orderNo}`).html(`${isComplete ? "Yes" : "No"}`)
+        btn.attr('title', `Mark as ${isComplete ? "Incomplete" : "Complete"}`);
+        btn.append(`<i class="fas fa-${isComplete ? "ban" : "check"}"></i>`)
     }
 
-    clearFiltersBtn.addEventListener("click", clearFilters)
+    function filterOrders() {
+        var orderCount = 0;
+
+        var orderNoQuery = $("#orderNoQuery").val().toLowerCase();
+        var customerQuery = $("#customerQuery").val();
+        var completedQuery = null;
+        if ($("#completedQuery").val() != "") {
+            completedQuery = $("#completedQuery").val() === "Y" ? "True" : "False"
+        }
+
+        $("tbody tr").each(function () {
+            var $row = $(this);
+            var orderNo = $row.data("orderno").toString().toLowerCase();
+            var customerId = $row.data("customerid").toString();
+            var completed = $row.data("completed").toString();
+
+            var matchesOrder = orderNo.includes(orderNoQuery);
+            var matchesCustomer = customerQuery === "" || customerId === customerQuery;
+            var matchesCompleted = completedQuery === null || completed === completedQuery;
+
+            if (matchesOrder && matchesCustomer && matchesCompleted) {
+                $row.show();
+                orderCount++;
+            } else {
+                $row.hide();
+            }
+        });
+
+        if (orderCount == 0) {
+            $("#ordersTable").hide();
+            $("#noResultsFoundMsg").show();
+        }
+        else {
+            $("#ordersTable").show();
+            $("#noResultsFoundMsg").hide();
+        }
+    }
 </script>
