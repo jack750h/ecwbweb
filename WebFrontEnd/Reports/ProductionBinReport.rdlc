@@ -1962,7 +1962,7 @@
   <Width>19.46419in</Width>
   <Page>
     <PageHeader>
-      <Height>1.69334cm</Height>
+      <Height>1.64042cm</Height>
       <PrintOnFirstPage>true</PrintOnFirstPage>
       <PrintOnLastPage>true</PrintOnLastPage>
       <ReportItems>
@@ -1973,30 +1973,34 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>Bin Report</Value>
-                  <Style>
-                    <FontSize>24pt</FontSize>
-                    <FontWeight>Bold</FontWeight>
-                  </Style>
+                  <Value>=Globals!OverallPageNumber</Value>
+                  <Style />
+                </TextRun>
+                <TextRun>
+                  <Value> of </Value>
+                  <Style />
+                </TextRun>
+                <TextRun>
+                  <Value>=Globals!OverallTotalPages</Value>
+                  <Style />
                 </TextRun>
               </TextRuns>
-              <Style>
-                <TextAlign>Center</TextAlign>
-              </Style>
+              <Style />
             </Paragraph>
           </Paragraphs>
-          <rd:DefaultName>Textbox4</rd:DefaultName>
-          <Height>1.65806cm</Height>
-          <Width>49.43904cm</Width>
+          <rd:DefaultName>Textbox2</rd:DefaultName>
+          <Top>0.30854cm</Top>
+          <Left>0.28458cm</Left>
+          <Height>0.6cm</Height>
+          <Width>7.42125cm</Width>
           <Style>
             <Border>
               <Style>None</Style>
             </Border>
-            <VerticalAlign>Middle</VerticalAlign>
-            <PaddingLeft>8pt</PaddingLeft>
-            <PaddingRight>8pt</PaddingRight>
-            <PaddingTop>8pt</PaddingTop>
-            <PaddingBottom>8pt</PaddingBottom>
+            <PaddingLeft>2pt</PaddingLeft>
+            <PaddingRight>2pt</PaddingRight>
+            <PaddingTop>2pt</PaddingTop>
+            <PaddingBottom>2pt</PaddingBottom>
           </Style>
         </Textbox>
         <Textbox Name="Textbox3">
@@ -2006,47 +2010,31 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>Page </Value>
+                  <Value>Bin Information</Value>
                   <Style>
-                    <FontSize>14pt</FontSize>
-                  </Style>
-                </TextRun>
-                <TextRun>
-                  <Value>=Globals!OverallPageNumber</Value>
-                  <Style>
-                    <FontSize>14pt</FontSize>
-                  </Style>
-                </TextRun>
-                <TextRun>
-                  <Value> of </Value>
-                  <Style>
-                    <FontSize>14pt</FontSize>
-                  </Style>
-                </TextRun>
-                <TextRun>
-                  <Value>=Globals!OverallTotalPages</Value>
-                  <Style>
-                    <FontSize>14pt</FontSize>
+                    <FontSize>16pt</FontSize>
+                    <FontWeight>Bold</FontWeight>
                   </Style>
                 </TextRun>
               </TextRuns>
               <Style>
-                <TextAlign>Right</TextAlign>
+                <TextAlign>Center</TextAlign>
               </Style>
             </Paragraph>
           </Paragraphs>
-          <rd:DefaultName>Textbox3</rd:DefaultName>
-          <Top>0.03528cm</Top>
-          <Left>43.45945cm</Left>
-          <Height>0.7232cm</Height>
-          <Width>5.97959cm</Width>
+          <rd:DefaultName>Textbox1</rd:DefaultName>
+          <Top>0.3175cm</Top>
+          <Left>11.93809cm</Left>
+          <Height>1.18208cm</Height>
+          <Width>16.9324cm</Width>
           <ZIndex>1</ZIndex>
           <Style>
             <Border>
               <Style>None</Style>
             </Border>
+            <VerticalAlign>Middle</VerticalAlign>
             <PaddingLeft>2pt</PaddingLeft>
-            <PaddingRight>10pt</PaddingRight>
+            <PaddingRight>2pt</PaddingRight>
             <PaddingTop>2pt</PaddingTop>
             <PaddingBottom>2pt</PaddingBottom>
           </Style>

@@ -1405,11 +1405,6 @@
               <TablixCells>
                 <TablixCell>
                   <CellContents>
-<<<<<<< HEAD
-=======
-<<<<<<< Updated upstream
-=======
->>>>>>> dev_shane
                     <Textbox Name="Textbox35">
                       <CanGrow>true</CanGrow>
                       <KeepTogether>true</KeepTogether>
@@ -1434,11 +1429,7 @@
                       <ActionInfo>
                         <Actions>
                           <Action>
-<<<<<<< HEAD
                             <Hyperlink>="https://eastcoastwildblueberries.azurewebsites.net/Production/DeleteBinConfirm?prodID=" + Fields!ProductionID.Value.ToString()</Hyperlink>
-=======
-                            <Hyperlink>="http://localhost:52134/Production/DeleteBinConfirm?prodID=" + Fields!ProductionID.Value.ToString()</Hyperlink>
->>>>>>> dev_shane
                           </Action>
                         </Actions>
                       </ActionInfo>
@@ -1453,18 +1444,11 @@
                         <PaddingBottom>2pt</PaddingBottom>
                       </Style>
                     </Textbox>
-<<<<<<< HEAD
                     <rd:Selected>true</rd:Selected>
-=======
->>>>>>> dev_shane
                   </CellContents>
                 </TablixCell>
                 <TablixCell>
                   <CellContents>
-<<<<<<< HEAD
-=======
->>>>>>> Stashed changes
->>>>>>> dev_shane
                     <Textbox Name="ProductName">
                       <CanGrow>true</CanGrow>
                       <KeepTogether>true</KeepTogether>
@@ -2096,7 +2080,7 @@
   <Width>19.46419in</Width>
   <Page>
     <PageHeader>
-      <Height>1.65806cm</Height>
+      <Height>1.64042cm</Height>
       <PrintOnFirstPage>true</PrintOnFirstPage>
       <PrintOnLastPage>true</PrintOnLastPage>
       <ReportItems>
@@ -2107,30 +2091,34 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>Tracker Report</Value>
-                  <Style>
-                    <FontSize>24pt</FontSize>
-                    <FontWeight>Bold</FontWeight>
-                  </Style>
+                  <Value>=Globals!OverallPageNumber</Value>
+                  <Style />
+                </TextRun>
+                <TextRun>
+                  <Value> of </Value>
+                  <Style />
+                </TextRun>
+                <TextRun>
+                  <Value>=Globals!OverallTotalPages</Value>
+                  <Style />
                 </TextRun>
               </TextRuns>
-              <Style>
-                <TextAlign>Center</TextAlign>
-              </Style>
+              <Style />
             </Paragraph>
           </Paragraphs>
-          <rd:DefaultName>Textbox4</rd:DefaultName>
-          <Height>1.65806cm</Height>
-          <Width>49.43904cm</Width>
+          <rd:DefaultName>Textbox2</rd:DefaultName>
+          <Top>0.30854cm</Top>
+          <Left>0.28458cm</Left>
+          <Height>0.6cm</Height>
+          <Width>7.42125cm</Width>
           <Style>
             <Border>
               <Style>None</Style>
             </Border>
-            <VerticalAlign>Middle</VerticalAlign>
-            <PaddingLeft>8pt</PaddingLeft>
-            <PaddingRight>8pt</PaddingRight>
-            <PaddingTop>8pt</PaddingTop>
-            <PaddingBottom>8pt</PaddingBottom>
+            <PaddingLeft>2pt</PaddingLeft>
+            <PaddingRight>2pt</PaddingRight>
+            <PaddingTop>2pt</PaddingTop>
+            <PaddingBottom>2pt</PaddingBottom>
           </Style>
         </Textbox>
         <Textbox Name="Textbox3">
@@ -2140,46 +2128,31 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>Page </Value>
+                  <Value>ECWB Production</Value>
                   <Style>
-                    <FontSize>14pt</FontSize>
-                  </Style>
-                </TextRun>
-                <TextRun>
-                  <Value>=Globals!OverallPageNumber</Value>
-                  <Style>
-                    <FontSize>14pt</FontSize>
-                  </Style>
-                </TextRun>
-                <TextRun>
-                  <Value> of </Value>
-                  <Style>
-                    <FontSize>14pt</FontSize>
-                  </Style>
-                </TextRun>
-                <TextRun>
-                  <Value>=Globals!OverallTotalPages</Value>
-                  <Style>
-                    <FontSize>14pt</FontSize>
+                    <FontSize>16pt</FontSize>
+                    <FontWeight>Bold</FontWeight>
                   </Style>
                 </TextRun>
               </TextRuns>
               <Style>
-                <TextAlign>Right</TextAlign>
+                <TextAlign>Center</TextAlign>
               </Style>
             </Paragraph>
           </Paragraphs>
-          <rd:DefaultName>Textbox3</rd:DefaultName>
-          <Left>43.45945cm</Left>
-          <Height>0.74966cm</Height>
-          <Width>5.97959cm</Width>
+          <rd:DefaultName>Textbox1</rd:DefaultName>
+          <Top>0.3175cm</Top>
+          <Left>11.93809cm</Left>
+          <Height>1.18208cm</Height>
+          <Width>16.9324cm</Width>
           <ZIndex>1</ZIndex>
           <Style>
             <Border>
               <Style>None</Style>
             </Border>
+            <VerticalAlign>Middle</VerticalAlign>
             <PaddingLeft>2pt</PaddingLeft>
-            <PaddingRight>10pt</PaddingRight>
+            <PaddingRight>2pt</PaddingRight>
             <PaddingTop>2pt</PaddingTop>
             <PaddingBottom>2pt</PaddingBottom>
           </Style>
