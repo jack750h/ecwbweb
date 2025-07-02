@@ -57,6 +57,30 @@
             }
         });
     }
+
+    function infoMessage(info) {
+        Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: 'info',
+            iconColor: '#007bff',
+            title: `${info}`,
+            showConfirmButton: false,
+            timer: 1500,
+            timerProgressBar: true,
+            showCloseButton: true,
+            showClass: {
+                popup: 'animate__fadeSlideScaleIn'
+            },
+            hideClass: {
+                popup: 'animate__fadeSlideScaleOut'
+            },
+            didOpen: (toast) => {
+                toast.addEventListener('mouseenter', Swal.stopTimer);
+                toast.addEventListener('mouseleave', Swal.resumeTimer);
+            }
+        });
+    }
 </script>
 
 @if (!string.IsNullOrEmpty(tempError))
