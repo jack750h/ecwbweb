@@ -235,7 +235,7 @@ namespace WebFrontEnd.Controllers
 
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ProductionTrackerReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProductionTrackerInfo", productionTrackerInfo));
-
+            reportViewer.LocalReport.EnableHyperlinks = true;
             return reportViewer;
         }
     }
