@@ -24,9 +24,8 @@ namespace Repository
             List<ParmStruct> parms = new List<ParmStruct>
             {
                 new ParmStruct("@SerialNo", SqlDbType.VarChar, 20, serialNo, ParameterDirection.Input),
-                new ParmStruct("@DateTime", SqlDbType.DateTime, 20, serialNo, ParameterDirection.Input),
                 new ParmStruct("@Username", SqlDbType.VarChar, 50, username, ParameterDirection.Input),
-                new ParmStruct("@Action", SqlDbType.VarChar, 50, $"DELETE SerialNo {serialNo}", ParameterDirection.Input),
+                new ParmStruct("@Action", SqlDbType.VarChar, 50, $"DELETE SerialNo {serialNo}", ParameterDirection.Input)
             };
 
             return db.SendData("spDeleteReceivingScaleInfo", parms) > 0;
