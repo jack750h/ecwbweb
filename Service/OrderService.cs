@@ -62,6 +62,11 @@ namespace Service
         {
             return repo.GetOrderDetails(orderNo);
         }
+
+        public List<OrderItem> GetOrderItemsForOrder(string orderNo)
+        {
+            return repo.GetOrderItemsForOrder(orderNo);
+        }
         
         public OrderItem GetOrderItem(int orderItemID)
         {

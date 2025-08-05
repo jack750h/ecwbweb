@@ -454,6 +454,7 @@
     <Content Include="Views\Production30Pound\DeletePalletConfirm.cshtml" />
     <Content Include="Views\Shared\_StatusMessage.cshtml" />
     <Content Include="Views\Shared\_ValidationScriptsPartial.cshtml" />
+    <Content Include="Views\Order\OrderItemsReport.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -518,6 +519,9 @@
     <EmbeddedResource Include="Reports\Production30PoundReportRestore.rdlc" />
     <EmbeddedResource Include="Reports\ProductionBinReport.rdlc" />
     <EmbeddedResource Include="Reports\ProductionTrackerReportRestore.rdlc" />
+    <Content Include="Reports\OrderItemsReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

@@ -223,6 +223,28 @@ namespace Repository
             return order;
         }
 
+        public List<OrderItem> GetOrderItemsForOrder(string orderNo)
+        {
+            var orderItems = new List<OrderItem>();
+
+            List<ParmStruct> itemParms = new List<ParmStruct>
+            {
+                new ParmStruct("@OrderNo", SqlDbType.VarChar, 50, orderNo, ParameterDirection.Input)
+            };
+
+            DataTable dtItems = db.GetData("spGetItemsForOrder", itemParms);
+
+            foreach (DataRow itemRow in dtItems.Rows)
+            {
+                //each item
+                orderItems.Add(
+                        PopulateOrderItemObj(itemRow)
+                    );
+            }
+
+            return orderItems;
+        }
+
         public OrderItem GetOrderItem(int orderItemID)
         {
 

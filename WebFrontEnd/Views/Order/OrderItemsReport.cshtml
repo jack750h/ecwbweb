@@ -1,0 +1,35 @@
+﻿@using ReportViewerForMvc;
+
+@{
+    ViewBag.Title = "Order Items Report";
+}
+
+<div class="container-fluid mt-2">
+    <div class="card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between">
+                <div class="position-relative">
+                    <a href="@Url.Action("ViewAllOrders")" class="btn btn-secondary" style="display:inline-flex; align-items:center;">
+                        <i class="fas fa-arrow-left me-2"></i> Go Back
+                    </a>
+                </div>
+            </div>
+            <div class="text-center my-4">
+                <h1 class="fw-bold">Order Items Report</h1>
+            </div>
+
+            <div class="text-center">
+                @if (ViewBag.Count != null && (int)ViewBag.Count > 0)
+                {
+                    @Html.ReportViewer(ViewBag.ReportViewer as
+                   Microsoft.Reporting.WebForms.ReportViewer,
+                   new { @class = "w-75 mx-auto", @style = "background-color:white;max-height:60vh;overflow:scroll;" })
+                }
+                else
+                {
+                    <p class="text-center my-3">No results could be found for this Report.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

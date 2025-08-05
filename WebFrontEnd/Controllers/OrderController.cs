@@ -89,6 +89,24 @@ namespace WebFrontEnd.Controllers
             return View(order);
         }
 
+        public ActionResult OrderItemsReport(string orderNo)
+        {
+            if (orderNo == null)
+                return RedirectToAction("ViewAllOrders");
+
+            var order = service.GetOrderDetails(orderNo);
+
+            if (order == null)
+                return RedirectToAction("ViewAllOrders");
+
+            var orderItems = service.GetOrderItemsForOrder(orderNo);
+
+            ViewBag.ReportViewer = GenerateOrderItemsReport(orderNo, orderItems);
+            ViewBag.Count = orderItems.Count;
+
+            return View();
+        }
+
         public ActionResult ItemEditDetails(string orderNo, int orderItemsID)
         {
             if (service.DoesOrderExist(orderNo) == 0)
@@ -388,6 +406,28 @@ namespace WebFrontEnd.Controllers
             }
 
             return View(item);
+        }
+
+        private ReportViewer GenerateOrderItemsReport(string orderNo, List<OrderItem> orderItems)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            reportViewer.LocalReport.EnableHyperlinks = true;
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\OrderItemsReport.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("OrderItemsList", orderItems));
+
+            ReportParameter genDateTime = new ReportParameter("genDateTime", DateTime.Now.ToString("dddd, MMMM dd, yyyy"));
+            ReportParameter orderNumber = new ReportParameter("orderNumber", orderNo);
+
+            reportViewer.LocalReport.SetParameters(genDateTime);
+            reportViewer.LocalReport.SetParameters(orderNumber);
+
+            return reportViewer;
         }
 
         private ReportViewer GenerateProduction30PoundReport(List<OrderProduction> orders)
