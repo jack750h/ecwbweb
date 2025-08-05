@@ -483,10 +483,10 @@ namespace WebFrontEnd.Controllers
                 SizeToReportContent = true
             };
 
-            reportViewer.LocalReport.EnableHyperlinks = true;
+            
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\Production30PoundReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("Production30PoundInfo", production30PoundInfo));
-
+            reportViewer.LocalReport.EnableHyperlinks = true;
             return reportViewer;
         }
 
@@ -499,10 +499,10 @@ namespace WebFrontEnd.Controllers
                 SizeToReportContent = true
             };
 
-            reportViewer.LocalReport.EnableHyperlinks = true;
+            
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\Production30PoundPalletReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("Production30PoundInfo", production30PoundInfo));
-
+            reportViewer.LocalReport.EnableHyperlinks = true;
             return reportViewer;
         }
 
@@ -517,7 +517,7 @@ namespace WebFrontEnd.Controllers
 
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\BinNumberReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("BinNumberInfo", bins));
-
+            reportViewer.LocalReport.EnableHyperlinks = true;
             return reportViewer;
         }
 

@@ -224,7 +224,7 @@ namespace WebFrontEnd.Controllers
         }
 
         [HttpPost]
-        public ActionResult EditProductCode(ProductCode item)
+        public ActionResult EditProductCode(ProductCode item, string enab)
         {
             ViewBag.UsedIn = lookups.GetUsedInValues();
             ViewBag.Boxes = lookups.GetBoxSizes();
@@ -241,6 +241,9 @@ namespace WebFrontEnd.Controllers
                 ViewBag.Msg = "Product Code is required and cannot be more than 50 characters.";
                 return View(item);
             }
+
+            item.Enabledd = enab;
+
             if (!service.EditProductCode(item))
             {
                 ViewBag.Msg = "There was a problem editing that product code, please try again or contact your System Administrator.";
