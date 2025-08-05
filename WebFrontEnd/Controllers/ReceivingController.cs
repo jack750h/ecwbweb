@@ -81,6 +81,22 @@ namespace WebFrontEnd.Controllers
             return RedirectToAction("ReceivingScaleByLotNumber", new { lotNumber });
         }
 
+        public ActionResult DeleteSerialConfirm(string id, string lotNo)
+        {
+
+            service.DeleteReceivingRecord(id, User.Identity.Name);
+            if (string.IsNullOrEmpty(lotNo))
+            {
+                ViewBag.Msg = "Lot Number is required.";
+                return View();
+            }
+            if (lotNo.Length > 10)
+            {
+                ViewBag.Msg = "Lot Number is invalid.";
+                return View();
+            }
+            return RedirectToAction("ReceivingScaleByLotNumber", new { lotNo });
+        }
 
         public ActionResult ReceivingScaleEditLot()
         {
@@ -209,6 +225,7 @@ namespace WebFrontEnd.Controllers
 
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ReceivingScaleReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ReceivingScaleInfo", receivingScaleInfo));
+            reportViewer.LocalReport.EnableHyperlinks = true;
 
             return reportViewer;
         }
