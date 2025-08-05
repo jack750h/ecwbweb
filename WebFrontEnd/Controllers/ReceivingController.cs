@@ -95,7 +95,7 @@ namespace WebFrontEnd.Controllers
                 ViewBag.Msg = "Lot Number is invalid.";
                 return View();
             }
-            return RedirectToAction("ReceivingScaleByLotNumber", new { lotNo });
+            return RedirectToAction("ReceivingScaleByLotNumber", new { lotNumber = lotNo });
         }
 
         public ActionResult ReceivingScaleEditLot()
