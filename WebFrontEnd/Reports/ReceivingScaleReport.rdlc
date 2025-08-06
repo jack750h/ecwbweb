@@ -952,7 +952,7 @@
                       <ActionInfo>
                         <Actions>
                           <Action>
-                            <Hyperlink>="http://localhost:52134/Receiving/DeleteSerialConfirm?id=" + Fields!SerialNo.Value.ToString() + "&amp;lotNo=" + Fields!LotNo.Value.ToString()</Hyperlink>
+                            <Hyperlink>="https://eastcoastwildblueberries.azurewebsites.net//Receiving/DeleteSerialConfirm?id=" + Fields!SerialNo.Value.ToString() + "&amp;lotNo=" + Fields!LotNo.Value.ToString()</Hyperlink>
                           </Action>
                         </Actions>
                       </ActionInfo>
