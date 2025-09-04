@@ -72,6 +72,8 @@ namespace WebFrontEnd.Controllers
             return View();
         }
 
+
+
         [HttpPost]
         public ActionResult CreateBinNo(string palletNo, string scan)
         {

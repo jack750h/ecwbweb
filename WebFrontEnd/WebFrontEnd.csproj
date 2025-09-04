@@ -512,10 +512,18 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Reports\Production30PoundPalletReport.rdlc" />
-    <EmbeddedResource Include="Reports\Production30PoundReportRestore.rdlc" />
-    <EmbeddedResource Include="Reports\ProductionBinReport.rdlc" />
-    <EmbeddedResource Include="Reports\ProductionTrackerReportRestore.rdlc" />
+    <Content Include="Reports\Production30PoundPalletReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\Production30PoundReportRestore.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\ProductionBinReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\ProductionTrackerReportRestore.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Reports\OrderItemsReport.rdlc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
