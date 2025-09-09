@@ -73,7 +73,7 @@ namespace WebFrontEnd.Controllers
 
                 if (DbOrderDifferent(orderInDb, order))
                 {
-                    order.BestBeforeDate = order.ProductionDate.Value.AddYears(2);
+                    order.BestBeforeDate = order.ProductionDate.AddYears(2);
 
                     if (service.EditOrder(order, User.Identity.Name))
                     {
@@ -339,7 +339,7 @@ namespace WebFrontEnd.Controllers
 
             if (ModelState.IsValid)
             {
-                order.BestBeforeDate = order.ProductionDate.Value.AddYears(2);
+                order.BestBeforeDate = order.ProductionDate.AddYears(2);
                 order.CreatedDate = DateTime.Now;
 
                 string count = service.GetOrderCountForDay().ToString().PadLeft(3, '0');

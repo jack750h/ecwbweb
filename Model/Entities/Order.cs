@@ -34,7 +34,7 @@ namespace Model
         [Display(Name = "Production Date")]
         //[DisplayFormat(DataFormatString = "{0:MMMM dd, yyyy}")]
         [DataType(DataType.Date)]
-        public DateTime? ProductionDate { get; set; }
+        public DateTime ProductionDate { get; set; }
 
         [Display(Name = "Best Before Date")]
         public DateTime BestBeforeDate { get; set; }
