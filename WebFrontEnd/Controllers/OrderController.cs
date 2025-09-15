@@ -344,7 +344,10 @@ namespace WebFrontEnd.Controllers
 
                 string count = service.GetOrderCountForDay().ToString().PadLeft(3, '0');
 
-                order.OrderBatch = $"{GetNewFinishedLotCode(ViewBag.Products[1].EnglishTitle)}{count}";
+                string ProdName = service.GetProdName(orderItem.ProductID);
+
+                //order.OrderBatch = $"{GetNewFinishedLotCode(ViewBag.Products[1].EnglishTitle)}{count}";
+                order.OrderBatch = $"{GetNewFinishedLotCode(ProdName)}{count}";
                 order.SemiLotCode = $"{GetNewSemiFinishedLotCode()}{count}";
 
                 orderItem.OrderNo = order.OrderNo;
@@ -468,7 +471,10 @@ namespace WebFrontEnd.Controllers
                     ProdCode = "BL";
                     break;
                 case true when ProdName.Contains("CRANBERR"):
-                    ProdCode = "BL";
+                    ProdCode = "CR";
+                    break;
+                case true when ProdName.Contains("CULTIVATED BLUE"):
+                    ProdCode = "CB";
                     break;
                 case true when ProdName.Contains("STRAW"):
                     ProdCode = "ST";

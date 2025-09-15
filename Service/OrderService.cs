@@ -127,6 +127,11 @@ namespace Service
             return repo.GetProductCodeSelectionDTO(prodCodeID);
         }
 
+        public string GetProdName(int ProdID)
+        {
+            return repo.GetProdName(ProdID);
+        }
+
         #endregion
     }
 }

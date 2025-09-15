@@ -443,6 +443,18 @@ namespace Repository
             return db.SendData("spFlipCompletedOrderStatus", parms) > 0;
         }
 
+        public string GetProdName(int ProdID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+        {
+            new ParmStruct("@ProdID", SqlDbType.Int, 0, ProdID, ParameterDirection.Input),
+            new ParmStruct("@ProductName", SqlDbType.VarChar, 255, "", ParameterDirection.Output)
+        };
+
+            db.SendData("spGetProductName", parms);
+            return parms[1].Value?.ToString() ?? "Product not found";
+        }
+
         public bool AddNewItem(OrderItem item)
         {
             List<ParmStruct> parms = new List<ParmStruct>
