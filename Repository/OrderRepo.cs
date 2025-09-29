@@ -470,7 +470,9 @@ namespace Repository
                 new ParmStruct("@CasesPerPallet", SqlDbType.Int, 0, item.CasesPerPallet, ParameterDirection.Input),
                 new ParmStruct("@TotalCassesQty", SqlDbType.Int, 0, item.TotalCassesQty, ParameterDirection.Input),
                 new ParmStruct("@CustomerItemCode", SqlDbType.VarChar, 50, item.CustomerItemCode, ParameterDirection.Input),
-                new ParmStruct("@CustomerMaterialDescription", SqlDbType.VarChar, 0, item.CustomerMaterialDescription, ParameterDirection.Input)
+                new ParmStruct("@ItemCompleted", SqlDbType.VarChar, 1, "N", ParameterDirection.Input),
+                new ParmStruct("@CustomerMaterialDescription", SqlDbType.VarChar, 0, item.CustomerMaterialDescription, ParameterDirection.Input),
+
             };
 
             return db.SendData("spAddItem", parms) > 0;
