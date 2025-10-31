@@ -21,7 +21,13 @@
 <div class="card-group">
     <div class="card border-dark">
         <div class="card-body">
-            <h5 class="card-title text-center">Date and Time</h5>
+            <h5 class="card-title text-center">Inserted Date</h5>
+            @Html.ActionLink("Go", "Production30PoundInsertedDate", "Production30Pound", null, new { @class = "btn btn-dark mt-3", @style = "display:block;" })
+        </div>
+    </div>
+    <div class="card border-dark">
+        <div class="card-body">
+            <h5 class="card-title text-center">Production Date</h5>
             @Html.ActionLink("Go", "Production30PoundDateTime", "Production30Pound", null, new { @class = "btn btn-dark mt-3", @style = "display:block;" })
         </div>
     </div>

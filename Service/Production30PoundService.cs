@@ -84,6 +84,11 @@ namespace Service
         {
             return repo.GetProduction30PoundInfoByDates(startDate, endDate);
         }
+        
+        public List<Production30Pound> GetProduction30PoundInfoByInsertedDates(DateTime startDate, DateTime endDate)
+        {
+            return repo.GetProduction30PoundInfoByInsertedDates(startDate, endDate);
+        }
 
         public List<Production30Pound> GetProduction30PoundInfoByLotNumber(string lotNumber)
         {

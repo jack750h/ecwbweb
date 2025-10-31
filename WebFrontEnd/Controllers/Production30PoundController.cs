@@ -18,7 +18,7 @@ namespace WebFrontEnd.Controllers
         private readonly Production30PoundService service = new Production30PoundService();
         private List<string> years = new List<string>
         {
-            "2024", "2023", "2022", "2021"
+            "2024", "2023", "2022", "2021" // JB 2025-10-31 - The **** is this??? Mike Wilson?? Anyway, I don't have time to fix this right now 
         };
 
         public string GetIPAddress()
@@ -230,6 +230,14 @@ namespace WebFrontEnd.Controllers
             return View();
         }
 
+        public ActionResult Production30PoundInsertedDate()
+        {
+            ViewBag.StartDate = DateTime.Today.ToString("yyyy-MM-ddTHH:mm");
+            ViewBag.EndDate = DateTime.Today.AddHours(23).AddMinutes(59).ToString("yyyy-MM-ddTHH:mm");
+
+            return View();
+        }
+
         [HttpPost]
         public ActionResult Production30PoundDateTime(string startDate, string endDate)
         {
@@ -259,9 +267,46 @@ namespace WebFrontEnd.Controllers
             return RedirectToAction("Production30PoundByDates", new { startDate = startDateConv, endDate = endDateConv });
         }
 
+        [HttpPost]
+        public ActionResult Production30PoundInsertedDate(string startDate, string endDate)
+        {
+            ViewBag.StartDate = DateTime.Today.ToString("yyyy-MM-ddTHH:mm");
+            ViewBag.EndDate = DateTime.Today.AddHours(23).AddMinutes(59).ToString("yyyy-MM-ddTHH:mm");
+
+            if (string.IsNullOrEmpty(startDate) || string.IsNullOrEmpty(endDate))
+            {
+                ViewBag.Msg = "Both dates are required.";
+                return View();
+            }
+            if (!DateTime.TryParse(startDate, out DateTime startDateConv))
+            {
+                ViewBag.Msg = "Start Date is not valid.";
+                return View();
+            }
+            if (!DateTime.TryParse(endDate, out DateTime endDateConv))
+            {
+                ViewBag.Msg = "End Date is not valid.";
+                return View();
+            }
+            if (endDateConv < startDateConv)
+            {
+                ViewBag.Msg = "End Date cannot be before Start Date.";
+                return View();
+            }
+            return RedirectToAction("Production30PoundByInsertedDates", new { startDate = startDateConv, endDate = endDateConv });
+        }
+
         public ActionResult Production30PoundByDates(DateTime startDate, DateTime endDate)
         {
             List<Production30Pound> production30PoundInfo = service.GetProduction30PoundInfoByDates(startDate, endDate);
+            ViewBag.Count = production30PoundInfo.Count;
+            ViewBag.ReportViewer = GenerateProduction30PoundReport(production30PoundInfo);
+            return View("Production30PoundReport");
+        }
+
+        public ActionResult Production30PoundByInsertedDates(DateTime startDate, DateTime endDate)
+        {
+            List<Production30Pound> production30PoundInfo = service.GetProduction30PoundInfoByInsertedDates(startDate, endDate);
             ViewBag.Count = production30PoundInfo.Count;
             ViewBag.ReportViewer = GenerateProduction30PoundReport(production30PoundInfo);
             return View("Production30PoundReport");

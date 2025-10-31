@@ -1,6 +1,6 @@
 ﻿
 @{
-    ViewBag.Title = "Search by Date and Time";
+    ViewBag.Title = "Search By Production Date";
 }
 
 @using (Html.BeginForm())
@@ -8,7 +8,7 @@
     <div class="card border-dark">
         <div class="card-body text-center">
             @Html.ActionLink("Back", "Production30Pound", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
-            <h2>Search By Date and Time</h2>
+            <h2>Search By Production Date</h2>
             <div class="container">
                 <div class="row">
                     <div class="col">
@@ -26,7 +26,7 @@
                 </div>
             </div>
             <p class="text-danger">@ViewBag.Msg</p>
-            <input type="submit" value="Search by Date and Time" class="btn btn-dark">
+            <input type="submit" value="Search By Production Date" class="btn btn-dark">
         </div>
     </div>
 }

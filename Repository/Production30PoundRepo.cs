@@ -269,6 +269,26 @@ namespace Repository
 
             return productions;
         }
+        
+        public List<Production30Pound> GetProduction30PoundInfoByInsertedDates(DateTime startDate, DateTime endDate)
+        {
+            List<Production30Pound> productions = new List<Production30Pound>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@StartDate", SqlDbType.DateTime, 0, startDate, ParameterDirection.Input),
+                new ParmStruct("@EndDate", SqlDbType.DateTime, 0, endDate, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetProduction30PoundInfoByInsertedDates", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                productions.Add(PopulateProduction30PoundObj(row));
+            }
+
+            return productions;
+        }
 
         public List<Production30Pound> GetProduction30PoundInfoByLotNumber(string lotNumber)
         {
