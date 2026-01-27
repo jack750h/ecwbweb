@@ -17,5 +17,6 @@ namespace Model.DTO
         public bool OrderCompleted { get; set; }
         public DateTime CreatedDate { get; set; }
         public string? Notes { get; set; }
+        public string? CustLotNo { get; set; }
     }
 }

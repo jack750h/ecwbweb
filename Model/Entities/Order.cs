@@ -51,6 +51,9 @@ namespace Model
 
         [Display(Name = "Order Items")]
         public List<OrderItem> OrderItems { get; set; }
+
+        [Display(Name = "Customer Lot Number")]
+        public string CustLotNo { get; set; }
     }
 
     public class OrderItem

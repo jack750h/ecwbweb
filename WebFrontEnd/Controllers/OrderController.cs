@@ -313,7 +313,7 @@ namespace WebFrontEnd.Controllers
         }
 
         [HttpPost]
-        public ActionResult CreateNewOrder(Order order, OrderItem orderItem, int BestBeforeDate)
+        public ActionResult CreateNewOrder(Order order, OrderItem orderItem, int? BestBeforeDate)
         {
             ViewBag.Customers = lookupsService.GetCustomers();
             ViewBag.Products = lookupsService.GetProducts();
@@ -323,17 +323,19 @@ namespace WebFrontEnd.Controllers
             ViewBag.BagSizes = lookupsService.GetBagSizes();
             ViewBag.OrderNo = order.OrderNo;
 
-            //if (!BestBeforeDate.HasValue || BestBeforeDate.Value < 1)
-            //{
-            //    ViewBag.Msg = "Best Before date cannot be less than 1 and needs to be an integer";
-            //    return View(vm);
-            //}
+
 
             Model.ViewModel vm = new Model.ViewModel
             {
                 Order = order,
                 OrderItem = orderItem
             };
+
+            if (!BestBeforeDate.HasValue || BestBeforeDate.Value < 1)
+            {
+                ViewBag.Msg = "Best Before date cannot be less than 1 and needs to be an integer";
+                return View(vm);
+            }
 
             if (service.DoesOrderExist(order.OrderNo) > 0)
             {
@@ -344,7 +346,7 @@ namespace WebFrontEnd.Controllers
             if (ModelState.IsValid)
             {
 
-                order.BestBeforeDate = order.ProductionDate.AddYears(2);
+                order.BestBeforeDate = order.ProductionDate.AddYears(BestBeforeDate.Value);
                 order.CreatedDate = DateTime.Now;
 
                 string count = service.GetOrderCountForDay().ToString().PadLeft(3, '0');

@@ -116,7 +116,8 @@ namespace Repository
                 BestBeforeDate = Convert.ToDateTime(row["BestBeforeDate"]),
                 OrderCompleted = row["OrderCompleted"].ToString().ToUpper() == "Y",
                 CreatedDate = Convert.ToDateTime(row["CreatedDate"]),
-                Notes = row["Notes"] == DBNull.Value ? null : row["Notes"].ToString()
+                Notes = row["Notes"] == DBNull.Value ? null : row["Notes"].ToString(),
+                CustLotNo = row["CustLotNo"].ToString(),
             };
         }
 
@@ -392,7 +393,8 @@ namespace Repository
                 new ParmStruct("@TotalCassesQty", SqlDbType.Int, 0, item.TotalCassesQty, ParameterDirection.Input),
                 new ParmStruct("@Notes", SqlDbType.VarChar, 500, order.Notes, ParameterDirection.Input),
                 new ParmStruct("@CustomerItemCode", SqlDbType.VarChar, 50, item.CustomerItemCode, ParameterDirection.Input),
-                new ParmStruct("@CustomerMaterialDescription", SqlDbType.VarChar, 0, item.CustomerMaterialDescription, ParameterDirection.Input)
+                new ParmStruct("@CustomerMaterialDescription", SqlDbType.VarChar, 0, item.CustomerMaterialDescription, ParameterDirection.Input),
+                new ParmStruct("@CustLotNo", SqlDbType.VarChar, 25, order.CustLotNo, ParameterDirection.Input)
             };
             
             return db.SendData("spCreateOrder", parms) > 0;
@@ -407,7 +409,8 @@ namespace Repository
                 new ParmStruct("@CustomerID", SqlDbType.Int, 0, order.CustomerID, ParameterDirection.Input),
                 new ParmStruct("@ProductionDate", SqlDbType.DateTime, 0, order.ProductionDate, ParameterDirection.Input),
                 new ParmStruct("@BestBeforeDate", SqlDbType.DateTime, 0, order.BestBeforeDate, ParameterDirection.Input),
-                new ParmStruct("@Notes", SqlDbType.VarChar, 500, order.Notes, ParameterDirection.Input)
+                new ParmStruct("@Notes", SqlDbType.VarChar, 500, order.Notes, ParameterDirection.Input),
+                new ParmStruct("@CustLotNo", SqlDbType.VarChar, 25, order.CustLotNo, ParameterDirection.Input)
             };
 
             return db.SendData("spEditOrder", parms) > 0;
@@ -493,7 +496,8 @@ namespace Repository
                 BestBeforeDate = Convert.ToDateTime(row["BestBeforeDate"]),
                 OrderCompleted = row["OrderCompleted"].ToString(),
                 CreatedDate = Convert.ToDateTime(row["CreatedDate"]),
-                Notes = row["Notes"].ToString()
+                Notes = row["Notes"].ToString(),
+                CustLotNo = row["CustLotNo"].ToString()
             };
         }
 
